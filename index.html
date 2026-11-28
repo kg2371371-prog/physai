@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <style>
     :root {
@@ -104,42 +105,15 @@
       font-weight: 600;
     }
 
-    .role-box {
+    .profile-box {
       background: var(--navy-800);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 0.7rem;
+      padding: 0.85rem;
     }
 
-    .role-label {
-      font-size: 0.7rem;
-      color: var(--slate-400);
-      text-transform: uppercase;
-      margin-bottom: 0.45rem;
-      display: block;
-    }
-
-    .role-toggle {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.3rem;
-      background: var(--navy-950);
-      padding: 0.25rem;
-      border-radius: 8px;
-    }
-
-    .role-toggle button {
-      padding: 0.45rem;
-      border: none;
-      border-radius: 6px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      background: transparent;
-      color: var(--slate-400);
-    }
-
-    .role-toggle button.active { background: var(--cyan-500); color: var(--navy-950); }
+    .profile-name { font-size: 0.9rem; font-weight: 700; color: var(--white); }
+    .profile-sub { font-size: 0.76rem; color: var(--slate-400); margin-top: 0.15rem; }
 
     .page-header {
       display: flex;
@@ -217,6 +191,14 @@
       font-family: inherit;
     }
 
+    .field-label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--slate-300);
+      margin-bottom: 0.35rem;
+      font-weight: 600;
+    }
+
     .badge {
       display: inline-flex;
       align-items: center;
@@ -266,6 +248,46 @@
 
     .option-btn.selected { border-color: var(--cyan-400); background: var(--cyan-glow); }
 
+    .onboarding-wrap {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 1.25rem;
+    }
+
+    .onboarding-card {
+      width: 100%;
+      max-width: 520px;
+      background: var(--navy-900);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.6rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .role-choice {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+    }
+
+    .role-choice button {
+      padding: 0.8rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--navy-950);
+      color: var(--slate-300);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .role-choice button.active {
+      border-color: var(--cyan-400);
+      background: var(--cyan-glow);
+      color: var(--cyan-400);
+    }
+
     .mobile-topbar {
       display: none;
       background: var(--navy-900);
@@ -296,38 +318,15 @@
   </style>
 </head>
 <body>
-  <div class="mobile-topbar">
-    <strong>⚛️ PhysAI</strong>
-    <button class="btn btn-outline btn-sm" onclick="toggleMobileMenu()">Menyu</button>
-  </div>
-  <div id="overlay" class="overlay" onclick="toggleMobileMenu()"></div>
-
-  <div class="app-shell">
-    <aside id="sidebar" class="sidebar">
-      <div>
-        <div class="brand">
-          <div class="brand-icon">⚛️</div>
-          <div>
-            <h1>PhysAI</h1>
-            <span>Learn Physics. Think Smarter.</span>
-          </div>
-        </div>
-        <nav id="navList" class="nav-list"></nav>
-      </div>
-
-      <div class="role-box">
-        <span class="role-label">Platforma rejimi</span>
-        <div class="role-toggle">
-          <button id="roleStudentBtn" class="active" onclick="switchRole('student')">O‘quvchi</button>
-          <button id="roleTeacherBtn" onclick="switchRole('teacher')">O‘qituvchi</button>
-        </div>
-      </div>
-    </aside>
-
-    <main id="app" class="main-area"></main>
-  </div>
+  <div id="root"></div>
 
   <script>
+    // Backend API sozlamasi (server ulansa avtomatik ishlaydi)
+    window.PHYSAI_CONFIG = {
+      apiBaseUrl: '', // masalan: 'https://your-backend.vercel.app'
+      teacherInviteCode: 'PHYSAITEACH2026'
+    };
+
     const TOPICS = ['Mexanika', 'Elektr va magnetizm', 'Optika', 'Termodinamika'];
 
     const LABS = [
@@ -377,16 +376,69 @@
       }
     ];
 
+    function initTelegramWebApp() {
+      const tg = window.Telegram?.WebApp;
+      if (tg) {
+        tg.ready();
+        tg.expand();
+        return {
+          initData: tg.initData || '',
+          tgUser: tg.initDataUnsafe?.user || null
+        };
+      }
+      return { initData: '', tgUser: null };
+    }
+
+    const tgCtx = initTelegramWebApp();
+
+    function getSessionKey() {
+      if (tgCtx.tgUser?.id) return 'tg_' + tgCtx.tgUser.id;
+      let localUid = localStorage.getItem('physai_device_uid');
+      if (!localUid) {
+        localUid = 'dev_' + Math.random().toString(36).slice(2, 10);
+        localStorage.setItem('physai_device_uid', localUid);
+      }
+      return localUid;
+    }
+
+    const sessionKey = getSessionKey();
+
+    function loadUsersMap() {
+      try {
+        return JSON.parse(localStorage.getItem('physai_users_v1') || '{}');
+      } catch {
+        return {};
+      }
+    }
+
+    function saveUsersMap(map) {
+      localStorage.setItem('physai_users_v1', JSON.stringify(map));
+    }
+
+    const usersMap = loadUsersMap();
+    const existingUser = usersMap[sessionKey] || null;
+
     const state = {
-      role: 'student',
-      tab: 'dashboard',
-      students: [
-        { id: 's1', name: 'Azizbek Karimov', grade: '10-A sinf', points: 420, completed: 6, avg: 88 },
-        { id: 's2', name: 'Madina Rahimova', grade: '10-A sinf', points: 510, completed: 8, avg: 94 },
-        { id: 's3', name: 'Jasur Toshmatov', grade: '10-A sinf', points: 360, completed: 5, avg: 79 }
-      ],
-      questions: JSON.parse(localStorage.getItem('physai_html_q') || 'null') || DEFAULT_QUESTIONS,
-      history: JSON.parse(localStorage.getItem('physai_html_h') || '[]'),
+      sessionKey,
+      isRegistered: Boolean(existingUser && existingUser.firstName && existingUser.lastName && existingUser.role),
+      editingProfile: false,
+      formRole: existingUser?.role || 'student',
+      formError: '',
+      currentUser: existingUser || {
+        id: sessionKey,
+        firstName: tgCtx.tgUser?.first_name || '',
+        lastName: tgCtx.tgUser?.last_name || '',
+        role: 'student',
+        grade: '9-sinf',
+        school: '',
+        subject: 'Fizika',
+        points: 0,
+        completed: 0,
+        avg: 0
+      },
+      tab: existingUser?.role === 'teacher' ? 'admin' : 'dashboard',
+      questions: JSON.parse(localStorage.getItem('physai_html_q_' + sessionKey) || 'null') || DEFAULT_QUESTIONS,
+      history: JSON.parse(localStorage.getItem('physai_html_h_' + sessionKey) || '[]'),
       assignments: [
         { id: 'a1', title: 'Mexanika nazorat testi', type: 'test', target: 'Mexanika', due: '2026-12-05' },
         { id: 'a2', title: 'Erkin tushish tajribasi', type: 'lab', target: 'free-fall', due: '2026-12-08' }
@@ -396,60 +448,254 @@
       labRunning: true,
       labParams: { h: 50, g: 9.8, f: 30, m: 5, mu: 0.2, l: 1.5, u: 12, r: 4, mode: 'series', r1: 6, r2: 6, angle: 40, n2: 1.33 },
       quiz: { active: false, idx: 0, answers: {}, submitted: false },
-      chat: [{ sender: 'system', text: 'Assalomu alaykum! PhysAI Repetitor suhbat oynasi tayyor. Eslatma: haqiqiy AI API hali ulanmagan (soxta javoblar chiqarilmaydi).' }],
+      chat: [{ sender: 'system', text: 'Assalomu alaykum! PhysAI Repetitor suhbat oynasi tayyor. Haqiqiy AI API backend orqali ulanganda javoblar shu yerda chiqadi.' }],
       editingId: null,
       importMsg: ''
     };
 
     let animTimer = null;
 
-    function saveState() {
-      localStorage.setItem('physai_html_q', JSON.stringify(state.questions));
-      localStorage.setItem('physai_html_h', JSON.stringify(state.history));
+    function saveUserData() {
+      const map = loadUsersMap();
+      map[state.sessionKey] = state.currentUser;
+      saveUsersMap(map);
+      localStorage.setItem('physai_html_q_' + state.sessionKey, JSON.stringify(state.questions));
+      localStorage.setItem('physai_html_h_' + state.sessionKey, JSON.stringify(state.history));
+    }
+
+    function getFullName(u = state.currentUser) {
+      return `${u.firstName || ''} ${u.lastName || ''}`.trim() || 'Foydalanuvchi';
+    }
+
+    async function handleRegistrationSubmit(e) {
+      e.preventDefault();
+      const firstName = document.getElementById('regFirstName').value.trim();
+      const lastName = document.getElementById('regLastName').value.trim();
+      const role = state.formRole;
+
+      if (!firstName || !lastName) {
+        state.formError = 'Iltimos, ismingiz va familiyangizni to‘liq kiriting.';
+        render();
+        return;
+      }
+
+      let grade = '';
+      let school = '';
+      let subject = '';
+
+      if (role === 'student') {
+        grade = document.getElementById('regGrade').value.trim();
+        school = document.getElementById('regSchool').value.trim();
+        if (!grade) {
+          state.formError = 'O‘quvchi uchun sinfni ko‘rsating (masalan: 10-A sinf).';
+          render();
+          return;
+        }
+      } else {
+        subject = document.getElementById('regSubject').value.trim() || 'Fizika';
+        school = document.getElementById('regTeacherSchool').value.trim();
+        const inviteCode = document.getElementById('regInviteCode').value.trim();
+        if (!school) {
+          state.formError = 'O‘qituvchi uchun maktab yoki o‘quv muassasasi nomini kiriting.';
+          render();
+          return;
+        }
+        if (inviteCode !== window.PHYSAI_CONFIG.teacherInviteCode) {
+          state.formError = 'O‘qituvchi huquqi uchun noto‘g‘ri taklif kodi kiritildi. (Sinov kodi: PHYSAITEACH2026)';
+          render();
+          return;
+        }
+      }
+
+      const prevStats = loadUsersMap()[state.sessionKey] || {};
+      state.currentUser = {
+        ...state.currentUser,
+        id: state.sessionKey,
+        firstName,
+        lastName,
+        role,
+        grade: role === 'student' ? grade : '',
+        school,
+        subject: role === 'teacher' ? subject : '',
+        points: prevStats.points ?? 0,
+        completed: prevStats.completed ?? 0,
+        avg: prevStats.avg ?? 0
+      };
+
+      // Agar backend API mavjud bo'lsa, profilni serverga yuborish
+      if (window.PHYSAI_CONFIG.apiBaseUrl) {
+        try {
+          await fetch(window.PHYSAI_CONFIG.apiBaseUrl + '/api/auth/telegram', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              initData: tgCtx.initData,
+              profile: state.currentUser
+            })
+          });
+        } catch (err) {
+          console.warn('Backend vaqtincha javob bermadi:', err);
+        }
+      }
+
+      state.isRegistered = true;
+      state.editingProfile = false;
+      state.formError = '';
+      state.tab = role === 'teacher' ? 'admin' : 'dashboard';
+      saveUserData();
+      render();
+    }
+
+    function openProfileEditor() {
+      state.editingProfile = true;
+      state.formRole = state.currentUser.role || 'student';
+      state.formError = '';
+      render();
+    }
+
+    function renderOnboarding() {
+      const isTeacher = state.formRole === 'teacher';
+      const u = state.currentUser;
+
+      document.getElementById('root').innerHTML = `
+        <div class="onboarding-wrap">
+          <div class="onboarding-card">
+            <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem;">
+              <div class="brand-icon">⚛️</div>
+              <div>
+                <h2 style="font-size:1.35rem;font-weight:800;">${state.editingProfile ? 'Profilni tahrirlash' : 'PhysAI ro‘yxatdan o‘tish'}</h2>
+                <p style="font-size:0.82rem;color:var(--slate-400);">Har bir foydalanuvchi o‘z shaxsiy ma’lumotlari bilan kiradi</p>
+              </div>
+            </div>
+
+            ${state.formError ? `<div style="background:rgba(239,68,68,0.14);border:1px solid rgba(239,68,68,0.4);color:#fca5a5;padding:0.7rem 0.85rem;border-radius:10px;margin-bottom:1rem;font-size:0.85rem;">${state.formError}</div>` : ''}
+
+            <form onsubmit="handleRegistrationSubmit(event)" style="display:flex;flex-direction:column;gap:0.85rem;">
+              <div>
+                <label class="field-label">Kim sifatida kirasiz?</label>
+                <div class="role-choice">
+                  <button type="button" class="${!isTeacher ? 'active' : ''}" onclick="state.formRole='student';state.formError='';render()">🎓 O‘quvchi</button>
+                  <button type="button" class="${isTeacher ? 'active' : ''}" onclick="state.formRole='teacher';state.formError='';render()">👨‍🏫 O‘qituvchi</button>
+                </div>
+              </div>
+
+              <div class="grid-2" style="gap:0.7rem;margin-bottom:0;">
+                <div>
+                  <label class="field-label" for="regFirstName">Ism</label>
+                  <input id="regFirstName" class="input" placeholder="Masalan: Jasur" value="${u.firstName || ''}" required />
+                </div>
+                <div>
+                  <label class="field-label" for="regLastName">Familiya</label>
+                  <input id="regLastName" class="input" placeholder="Masalan: Aliyev" value="${u.lastName || ''}" required />
+                </div>
+              </div>
+
+              ${!isTeacher ? `
+                <div>
+                  <label class="field-label" for="regGrade">Sinf</label>
+                  <input id="regGrade" class="input" placeholder="Masalan: 10-A sinf" value="${u.grade || ''}" required />
+                </div>
+                <div>
+                  <label class="field-label" for="regSchool">Maktab / Litsey (ixtiyoriy)</label>
+                  <input id="regSchool" class="input" placeholder="Masalan: 15-maktab" value="${u.school || ''}" />
+                </div>
+              ` : `
+                <div>
+                  <label class="field-label" for="regSubject">Fan</label>
+                  <input id="regSubject" class="input" placeholder="Masalan: Fizika" value="${u.subject || 'Fizika'}" required />
+                </div>
+                <div>
+                  <label class="field-label" for="regTeacherSchool">Maktab / Muassasa</label>
+                  <input id="regTeacherSchool" class="input" placeholder="Masalan: 15-maktab" value="${u.school || ''}" required />
+                </div>
+                <div>
+                  <label class="field-label" for="regInviteCode">O‘qituvchi taklif kodi</label>
+                  <input id="regInviteCode" class="input" type="password" placeholder="Taklif kodini kiriting" required />
+                  <small style="color:var(--slate-400);font-size:0.75rem;">Sinov taklif kodi: <b>PHYSAITEACH2026</b></small>
+                </div>
+              `}
+
+              <div style="display:flex;gap:0.65rem;margin-top:0.4rem;">
+                ${state.editingProfile ? `<button type="button" class="btn btn-outline" style="flex:1;" onclick="state.editingProfile=false;state.formError='';render()">Bekor qilish</button>` : ''}
+                <button type="submit" class="btn btn-primary" style="flex:2;">${state.editingProfile ? 'O‘zgarishlarni saqlash' : 'Ro‘yxatdan o‘tish va kirish →'}</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      `;
     }
 
     function toggleMobileMenu() {
-      document.getElementById('sidebar').classList.toggle('open');
-      document.getElementById('overlay').classList.toggle('open');
-    }
-
-    function switchRole(role) {
-      state.role = role;
-      state.tab = role === 'student' ? 'dashboard' : 'admin';
-      document.getElementById('roleStudentBtn').classList.toggle('active', role === 'student');
-      document.getElementById('roleTeacherBtn').classList.toggle('active', role === 'teacher');
-      render();
+      document.getElementById('sidebar')?.classList.toggle('open');
+      document.getElementById('overlay')?.classList.toggle('open');
     }
 
     function navigate(tab) {
       state.tab = tab;
-      document.getElementById('sidebar').classList.remove('open');
-      document.getElementById('overlay').classList.remove('open');
+      document.getElementById('sidebar')?.classList.remove('open');
+      document.getElementById('overlay')?.classList.remove('open');
       render();
     }
 
-    function renderNav() {
-      const items = state.role === 'student'
+    function renderShell(mainHtml) {
+      const u = state.currentUser;
+      const isTeacher = u.role === 'teacher';
+      const navItems = isTeacher
         ? [
+            ['admin', '🛡️ O‘qituvchi boshqaruvi'],
+            ['lab', '🔬 Laboratoriya ko‘rigi'],
+            ['tests', '📝 Testlarni sinash']
+          ]
+        : [
             ['dashboard', '📊 O‘quvchi paneli'],
             ['tests', '📝 Fizika testlari'],
             ['lab', '🔬 Virtual laboratoriya'],
             ['tutor', '🤖 AI Repetitor']
-          ]
-        : [
-            ['admin', '🛡️ O‘qituvchi boshqaruvi'],
-            ['lab', '🔬 Laboratoriya ko‘rigi'],
-            ['tests', '📝 Testlarni sinash']
           ];
 
-      document.getElementById('navList').innerHTML = items
-        .map(([id, label]) => `<button class="nav-btn ${state.tab === id ? 'active' : ''}" onclick="navigate('${id}')">${label}</button>`)
-        .join('');
+      document.getElementById('root').innerHTML = `
+        <div class="mobile-topbar">
+          <strong>⚛️ PhysAI</strong>
+          <div style="display:flex;gap:0.45rem;">
+            <button class="btn btn-outline btn-sm" onclick="openProfileEditor()">✏️ Tahrirlash</button>
+            <button class="btn btn-outline btn-sm" onclick="toggleMobileMenu()">Menyu</button>
+          </div>
+        </div>
+        <div id="overlay" class="overlay" onclick="toggleMobileMenu()"></div>
+
+        <div class="app-shell">
+          <aside id="sidebar" class="sidebar">
+            <div>
+              <div class="brand">
+                <div class="brand-icon">⚛️</div>
+                <div>
+                  <h1>PhysAI</h1>
+                  <span>Learn Physics. Think Smarter.</span>
+                </div>
+              </div>
+              <nav class="nav-list">
+                ${navItems.map(([id, label]) => `<button class="nav-btn ${state.tab === id ? 'active' : ''}" onclick="navigate('${id}')">${label}</button>`).join('')}
+              </nav>
+            </div>
+
+            <div class="profile-box">
+              <div class="profile-name">${getFullName(u)}</div>
+              <div class="profile-sub">${isTeacher ? `O‘qituvchi • ${u.subject || 'Fizika'}` : `${u.grade || 'Sinf ko‘rsatilmagan'}`}</div>
+              <button class="btn btn-outline btn-sm" style="width:100%;margin-top:0.65rem;" onclick="openProfileEditor()">✏️ Profilni tahrirlash</button>
+            </div>
+          </aside>
+
+          <main class="main-area">${mainHtml}</main>
+        </div>
+      `;
     }
 
     function renderDashboard() {
-      const me = state.students[0];
-      const board = [...state.students].sort((a, b) => b.points - a.points);
+      const me = state.currentUser;
+      const avgPct = state.history.length
+        ? Math.round(state.history.reduce((acc, h) => acc + (h.score / h.total) * 100, 0) / state.history.length)
+        : 0;
+
       const topicCards = TOPICS.map((t) => {
         const qCount = state.questions.filter((q) => q.topic === t).length;
         const last = state.history.find((h) => h.topic === t);
@@ -466,19 +712,22 @@
         `;
       }).join('');
 
-      document.getElementById('app').innerHTML = `
+      renderShell(`
         <div class="page-header">
           <div>
-            <h2 class="page-title">Xush kelibsiz, ${me.name}!</h2>
-            <p class="page-subtitle">${me.grade} • Shaxsiy fizika o‘quv ko‘rsatkichlari</p>
+            <h2 class="page-title">Xush kelibsiz, ${getFullName(me)}!</h2>
+            <p class="page-subtitle">${me.grade || ''}${me.school ? ' • ' + me.school : ''} • Shaxsiy fizika o‘quv ko‘rsatkichlari</p>
           </div>
-          <span class="badge">🏆 Reyting: #${board.findIndex((x) => x.id === me.id) + 1}</span>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" onclick="openProfileEditor()">✏️ Profilni tahrirlash</button>
+            <span class="badge">🎓 O‘quvchi akkaunti</span>
+          </div>
         </div>
 
         <div class="grid-4">
-          <div class="card"><div style="color:var(--slate-400);font-size:0.8rem;">Jami ball</div><div style="font-size:1.8rem;font-weight:800;color:var(--cyan-400);">${me.points} XP</div></div>
-          <div class="card"><div style="color:var(--slate-400);font-size:0.8rem;">Yakunlangan testlar</div><div style="font-size:1.8rem;font-weight:800;">${me.completed} ta</div></div>
-          <div class="card"><div style="color:var(--slate-400);font-size:0.8rem;">O‘rtacha ko‘rsatkich</div><div style="font-size:1.8rem;font-weight:800;">${me.avg}%</div></div>
+          <div class="card"><div style="color:var(--slate-400);font-size:0.8rem;">Jami ball</div><div style="font-size:1.8rem;font-weight:800;color:var(--cyan-400);">${me.points || 0} XP</div></div>
+          <div class="card"><div style="color:var(--slate-400);font-size:0.8rem;">Yakunlangan testlar</div><div style="font-size:1.8rem;font-weight:800;">${me.completed || 0} ta</div></div>
+          <div class="card"><div style="color:var(--slate-400);font-size:0.8rem;">O‘rtacha ko‘rsatkich</div><div style="font-size:1.8rem;font-weight:800;">${avgPct}%</div></div>
           <div class="card"><div style="color:var(--slate-400);font-size:0.8rem;">Savollar bazasi</div><div style="font-size:1.8rem;font-weight:800;">${state.questions.length} ta</div></div>
         </div>
 
@@ -498,15 +747,14 @@
               `).join('')}
             </div>
             <div class="card">
-              <div class="card-title">Sinf reytingi (Leaderboard)</div>
-              <div class="table-wrap"><table>
-                <thead><tr><th>#</th><th>O‘quvchi</th><th>Testlar</th><th>Ball</th></tr></thead>
-                <tbody>${board.map((s, i) => `<tr><td><strong>#${i + 1}</strong></td><td>${s.name}</td><td>${s.completed}</td><td style="color:var(--cyan-400);font-weight:700;">${s.points} XP</td></tr>`).join('')}</tbody>
-              </table></div>
+              <div class="card-title">Shaxsiy test natijalari</div>
+              ${state.history.length
+                ? `<div class="table-wrap"><table><thead><tr><th>Sana</th><th>Bo‘lim</th><th>Natija</th></tr></thead><tbody>${state.history.slice(0, 5).map((h) => `<tr><td>${h.date}</td><td>${h.topic}</td><td style="color:var(--cyan-400);font-weight:700;">${h.score} / ${h.total}</td></tr>`).join('')}</tbody></table></div>`
+                : `<p style="color:var(--slate-400);font-size:0.86rem;">Siz hali test ishlamagansiz. Boshlash uchun bo‘limni tanlang.</p>`}
             </div>
           </div>
         </div>
-      `;
+      `);
     }
 
     function startQuiz(topic) {
@@ -519,7 +767,7 @@
     function renderTests() {
       const list = state.questions.filter((q) => q.topic === state.selectedTopic);
       if (!state.quiz.active) {
-        document.getElementById('app').innerHTML = `
+        renderShell(`
           <div class="page-header">
             <div><h2 class="page-title">Fizika test tizimi</h2><p class="page-subtitle">Bo‘limni tanlang va testni boshlang</p></div>
           </div>
@@ -533,13 +781,13 @@
             <div class="card-title">Test tarixi</div>
             ${state.history.length ? `<div class="table-wrap"><table><thead><tr><th>Sana</th><th>Bo‘lim</th><th>Natija</th></tr></thead><tbody>${state.history.map((h) => `<tr><td>${h.date}</td><td>${h.topic}</td><td><strong>${h.score} / ${h.total}</strong></td></tr>`).join('')}</tbody></table></div>` : '<p style="color:var(--slate-400);">Hali test ishlanmagan.</p>'}
           </div>
-        `;
+        `);
         return;
       }
 
       if (!state.quiz.submitted) {
         const q = list[state.quiz.idx];
-        document.getElementById('app').innerHTML = `
+        renderShell(`
           <div class="page-header">
             <div><h2 class="page-title">${state.selectedTopic}</h2><p class="page-subtitle">Savol ${state.quiz.idx + 1} / ${list.length}</p></div>
             <button class="btn btn-outline" onclick="state.quiz.active=false;render()">← Ortga</button>
@@ -554,10 +802,10 @@
                 : `<button class="btn btn-primary" onclick="submitQuiz()">Yakunlash</button>`}
             </div>
           </div>
-        `;
+        `);
       } else {
         const score = list.reduce((acc, q) => acc + (state.quiz.answers[q.id] === q.correct ? 1 : 0), 0);
-        document.getElementById('app').innerHTML = `
+        renderShell(`
           <div class="page-header">
             <h2 class="page-title">Natija: ${score} / ${list.length}</h2>
             <button class="btn btn-primary" onclick="state.quiz.active=false;render()">Bo‘limlarga qaytish</button>
@@ -570,7 +818,7 @@
               <div style="margin-top:0.35rem;color:var(--cyan-400);font-size:0.84rem;">Izoh: ${q.explanation}</div>
             </div>`;
           }).join('')}
-        `;
+        `);
       }
     }
 
@@ -584,9 +832,9 @@
       });
       state.quiz.submitted = true;
       state.history.unshift({ id: Date.now(), date: new Date().toLocaleDateString('uz-UZ'), topic: state.selectedTopic, score, total: list.length, wrongIds });
-      state.students[0].points += score * 20;
-      state.students[0].completed += 1;
-      saveState();
+      state.currentUser.points = (state.currentUser.points || 0) + score * 20;
+      state.currentUser.completed = (state.currentUser.completed || 0) + 1;
+      saveUserData();
       render();
     }
 
@@ -599,7 +847,7 @@
     function renderLab() {
       const meta = LABS.find((l) => l.id === state.activeLab);
       const p = state.labParams;
-      document.getElementById('app').innerHTML = `
+      renderShell(`
         <div class="page-header">
           <div><h2 class="page-title">Virtual fizika laboratoriyasi</h2><p class="page-subtitle">Parametrlarni o‘zgartiring va natijani kuzating</p></div>
           <button class="btn btn-primary btn-sm" onclick="state.labRunning=!state.labRunning;render()">${state.labRunning ? '⏸ Pauza' : '▶ Davom'}</button>
@@ -622,7 +870,7 @@
             ${state.activeLab === 'refraction' ? `<label>Tushish burchagi: <b>${p.angle}°</b><input type="range" min="5" max="80" value="${p.angle}" oninput="state.labParams.angle=+this.value;render()"></label><br><label>Muhit n₂: <b>${p.n2}</b><select class="select" onchange="state.labParams.n2=+this.value;render()"><option value="1.33" ${p.n2===1.33?'selected':''}>Suv (1.33)</option><option value="1.5" ${p.n2===1.5?'selected':''}>Shisha (1.5)</option><option value="2.42" ${p.n2===2.42?'selected':''}>Olmos (2.42)</option></select></label>` : ''}
           </div>
         </div>
-      `;
+      `);
       startLabCanvas();
     }
 
@@ -684,10 +932,10 @@
     }
 
     function renderTutor() {
-      document.getElementById('app').innerHTML = `
+      renderShell(`
         <div class="page-header">
-          <div><h2 class="page-title">AI Fizika Repetitori</h2><p class="page-subtitle">API ulanishga tayyor interfeys</p></div>
-          <span class="badge badge-warn">AI API ulanmagan</span>
+          <div><h2 class="page-title">AI Fizika Repetitori</h2><p class="page-subtitle">Backend AI API ulanishga tayyor interfeys</p></div>
+          <span class="badge badge-warn">${window.PHYSAI_CONFIG.apiBaseUrl ? 'Backend ulangan' : 'AI API ulanmagan'}</span>
         </div>
         <div class="card">
           <div style="min-height:240px;max-height:360px;overflow-y:auto;display:flex;flex-direction:column;gap:0.7rem;margin-bottom:1rem;">
@@ -698,17 +946,32 @@
             <button class="btn btn-primary" type="submit">Yuborish</button>
           </form>
         </div>
-      `;
+      `);
     }
 
-    function sendTutorMsg(e) {
+    async function sendTutorMsg(e) {
       e.preventDefault();
       const inp = document.getElementById('tutorInput');
       const val = inp.value.trim();
       if (!val) return;
       state.chat.push({ sender: 'user', text: val });
-      state.chat.push({ sender: 'system', text: 'AI API hali ulanmagan. Real javoblar olish uchun backend/Edge Function API manzilini ulang.' });
       inp.value = '';
+
+      if (window.PHYSAI_CONFIG.apiBaseUrl) {
+        try {
+          const res = await fetch(window.PHYSAI_CONFIG.apiBaseUrl + '/api/ai/tutor', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ prompt: val, initData: tgCtx.initData })
+          });
+          const data = await res.json();
+          state.chat.push({ sender: 'system', text: data.reply || 'Javob qaytarilmadi.' });
+        } catch {
+          state.chat.push({ sender: 'system', text: 'AI server bilan bog‘lanishda xatolik yuz berdi.' });
+        }
+      } else {
+        state.chat.push({ sender: 'system', text: 'AI API hali ulanmagan. Xavfsizlik uchun API kaliti faqat backend serverda saqlanadi.' });
+      }
       renderTutor();
     }
 
@@ -748,7 +1011,7 @@
           }
         });
         state.importMsg = `${added} ta savol "${topic}" bo‘limiga qo‘shildi.`;
-        saveState();
+        saveUserData();
         render();
       };
       reader.readAsArrayBuffer(file);
@@ -775,7 +1038,7 @@
       } else {
         state.questions.unshift(qObj);
       }
-      saveState();
+      saveUserData();
       render();
     }
 
@@ -796,15 +1059,24 @@
 
     function deleteQuestion(id) {
       state.questions = state.questions.filter((x) => x.id !== id);
-      saveState();
+      saveUserData();
       render();
     }
 
     function renderAdmin() {
-      document.getElementById('app').innerHTML = `
+      const u = state.currentUser;
+      const allUsers = Object.values(loadUsersMap()).filter((item) => item.role === 'student');
+
+      renderShell(`
         <div class="page-header">
-          <div><h2 class="page-title">O‘qituvchi boshqaruv paneli</h2><p class="page-subtitle">Excel import, savollar CRUD va sinf tahlili</p></div>
-          <button class="btn btn-outline" onclick="downloadTemplate()">⬇ Excel shablon (.xlsx)</button>
+          <div>
+            <h2 class="page-title">O‘qituvchi boshqaruv paneli</h2>
+            <p class="page-subtitle">${getFullName(u)} • ${u.subject || 'Fizika'} • ${u.school || ''}</p>
+          </div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" onclick="openProfileEditor()">✏️ Profilni tahrirlash</button>
+            <button class="btn btn-outline btn-sm" onclick="downloadTemplate()">⬇ Excel shablon (.xlsx)</button>
+          </div>
         </div>
 
         <div class="card" style="margin-bottom:1.2rem;">
@@ -837,8 +1109,10 @@
           </div>
 
           <div class="card">
-            <div class="card-title">Sinf o‘zlashtirish grafigi</div>
-            ${state.students.map((s) => `<div style="margin-bottom:0.8rem;"><div style="display:flex;justify-content:space-between;font-size:0.86rem;"><span>${s.name}</span><b style="color:var(--cyan-400)">${s.avg}%</b></div><div class="progress-track"><div class="progress-fill" style="width:${s.avg}%"></div></div></div>`).join('')}
+            <div class="card-title">Ro‘yxatdan o‘tgan o‘quvchilar (${allUsers.length} ta)</div>
+            ${allUsers.length
+              ? allUsers.map((s) => `<div style="margin-bottom:0.8rem;"><div style="display:flex;justify-content:space-between;font-size:0.86rem;"><span><b>${getFullName(s)}</b> (${s.grade || '-'})</span><b style="color:var(--cyan-400)">${s.points || 0} XP</b></div><div class="progress-track"><div class="progress-fill" style="width:${Math.min(100, (s.points || 0) / 5)}%"></div></div></div>`).join('')
+              : `<p style="color:var(--slate-400);font-size:0.86rem;">Hali o‘quvchilar ro‘yxatdan o‘tmagan. Boshqa foydalanuvchi o‘quvchi sifatida kirsa, shu yerda ko‘rinadi.</p>`}
           </div>
         </div>
 
@@ -849,16 +1123,20 @@
             <tbody>${state.questions.map((q) => `<tr><td><span class="badge">${q.topic}</span></td><td>${q.question}</td><td><b style="color:var(--success)">${q.correct}</b></td><td style="white-space:nowrap;"><button class="btn btn-outline btn-sm" onclick="editQuestion('${q.id}')">✏️</button> <button class="btn btn-danger btn-sm" onclick="deleteQuestion('${q.id}')">🗑</button></td></tr>`).join('')}</tbody>
           </table></div>
         </div>
-      `;
+      `);
     }
 
     function render() {
-      renderNav();
+      if (!state.isRegistered || state.editingProfile) {
+        renderOnboarding();
+        return;
+      }
       if (state.tab === 'dashboard') renderDashboard();
       else if (state.tab === 'tests') renderTests();
       else if (state.tab === 'lab') renderLab();
       else if (state.tab === 'tutor') renderTutor();
       else if (state.tab === 'admin') renderAdmin();
+      else renderDashboard();
     }
 
     render();
