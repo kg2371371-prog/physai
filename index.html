@@ -1,0 +1,867 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PhysAI — Learn Physics. Think Smarter.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <style>
+    :root {
+      --navy-950: #060d1f;
+      --navy-900: #0a142f;
+      --navy-800: #112244;
+      --cyan-500: #06b6d4;
+      --cyan-400: #22d3ee;
+      --cyan-glow: rgba(34, 211, 238, 0.16);
+      --white: #ffffff;
+      --slate-300: #cbd5e1;
+      --slate-400: #94a3b8;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --border: rgba(34, 211, 238, 0.2);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--navy-950);
+      color: var(--white);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    .app-shell { display: flex; min-height: 100vh; }
+
+    .sidebar {
+      width: 270px;
+      background: var(--navy-900);
+      border-right: 1px solid var(--border);
+      padding: 1.4rem 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: fixed;
+      top: 0; bottom: 0; left: 0;
+      z-index: 40;
+      transition: transform 0.25s ease;
+    }
+
+    .main-area {
+      flex: 1;
+      margin-left: 270px;
+      padding: 1.75rem 2rem;
+      max-width: 1400px;
+      width: 100%;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0 0.4rem 1.15rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-icon {
+      width: 42px; height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--cyan-500), #0284c7);
+      display: grid; place-items: center;
+      color: var(--navy-950); font-weight: 800; font-size: 1.15rem;
+      box-shadow: 0 0 18px rgba(6, 182, 212, 0.35);
+    }
+
+    .brand h1 { font-size: 1.3rem; font-weight: 800; }
+    .brand span { display: block; font-size: 0.7rem; color: var(--cyan-400); }
+
+    .nav-list { display: flex; flex-direction: column; gap: 0.35rem; margin-top: 1.15rem; }
+
+    .nav-btn {
+      width: 100%;
+      padding: 0.75rem 0.95rem;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--slate-300);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: 0.2s;
+    }
+
+    .nav-btn:hover { background: rgba(255,255,255,0.04); color: var(--white); }
+    .nav-btn.active {
+      background: var(--cyan-glow);
+      color: var(--cyan-400);
+      border-color: rgba(34, 211, 238, 0.35);
+      font-weight: 600;
+    }
+
+    .role-box {
+      background: var(--navy-800);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.7rem;
+    }
+
+    .role-label {
+      font-size: 0.7rem;
+      color: var(--slate-400);
+      text-transform: uppercase;
+      margin-bottom: 0.45rem;
+      display: block;
+    }
+
+    .role-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.3rem;
+      background: var(--navy-950);
+      padding: 0.25rem;
+      border-radius: 8px;
+    }
+
+    .role-toggle button {
+      padding: 0.45rem;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: transparent;
+      color: var(--slate-400);
+    }
+
+    .role-toggle button.active { background: var(--cyan-500); color: var(--navy-950); }
+
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .page-title { font-size: 1.6rem; font-weight: 800; }
+    .page-subtitle { color: var(--slate-400); font-size: 0.9rem; }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .card {
+      background: var(--navy-900);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+    }
+
+    .card-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.62rem 1.05rem;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: 0.2s;
+    }
+
+    .btn-primary { background: var(--cyan-500); color: var(--navy-950); }
+    .btn-primary:hover { background: var(--cyan-400); }
+    .btn-outline { background: transparent; border-color: var(--border); color: var(--white); }
+    .btn-outline:hover { border-color: var(--cyan-400); background: var(--cyan-glow); }
+    .btn-danger { background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.4); color: #fca5a5; }
+    .btn-sm { padding: 0.42rem 0.72rem; font-size: 0.78rem; }
+
+    .input, .select {
+      width: 100%;
+      background: var(--navy-950);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.62rem 0.85rem;
+      color: var(--white);
+      font-size: 0.88rem;
+      font-family: inherit;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      background: var(--cyan-glow);
+      color: var(--cyan-400);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+    }
+
+    .badge-warn { background: rgba(245, 158, 11, 0.15); color: #fcd34d; border-color: rgba(245, 158, 11, 0.35); }
+    .badge-success { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.35); }
+
+    .progress-track {
+      width: 100%; height: 9px;
+      background: var(--navy-950);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan-500), var(--cyan-400));
+      transition: width 0.35s ease;
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { text-align: left; padding: 0.75rem 0.8rem; border-bottom: 1px solid rgba(255,255,255,0.07); }
+    th { color: var(--slate-400); font-size: 0.75rem; text-transform: uppercase; }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      background: var(--navy-950);
+      border: 1px solid var(--border);
+      color: var(--white);
+      cursor: pointer;
+      display: flex;
+      gap: 0.65rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .option-btn.selected { border-color: var(--cyan-400); background: var(--cyan-glow); }
+
+    .mobile-topbar {
+      display: none;
+      background: var(--navy-900);
+      border-bottom: 1px solid var(--border);
+      padding: 0.8rem 1rem;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 35;
+    }
+
+    .overlay { display: none; }
+
+    @media (max-width: 900px) {
+      .mobile-topbar { display: flex; }
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .overlay.open {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.65);
+        z-index: 38;
+      }
+      .main-area { margin-left: 0; padding: 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-topbar">
+    <strong>⚛️ PhysAI</strong>
+    <button class="btn btn-outline btn-sm" onclick="toggleMobileMenu()">Menyu</button>
+  </div>
+  <div id="overlay" class="overlay" onclick="toggleMobileMenu()"></div>
+
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar">
+      <div>
+        <div class="brand">
+          <div class="brand-icon">⚛️</div>
+          <div>
+            <h1>PhysAI</h1>
+            <span>Learn Physics. Think Smarter.</span>
+          </div>
+        </div>
+        <nav id="navList" class="nav-list"></nav>
+      </div>
+
+      <div class="role-box">
+        <span class="role-label">Platforma rejimi</span>
+        <div class="role-toggle">
+          <button id="roleStudentBtn" class="active" onclick="switchRole('student')">O‘quvchi</button>
+          <button id="roleTeacherBtn" onclick="switchRole('teacher')">O‘qituvchi</button>
+        </div>
+      </div>
+    </aside>
+
+    <main id="app" class="main-area"></main>
+  </div>
+
+  <script>
+    const TOPICS = ['Mexanika', 'Elektr va magnetizm', 'Optika', 'Termodinamika'];
+
+    const LABS = [
+      { id: 'free-fall', title: 'Erkin tushish simulyatsiyasi', formula: 'h = ½gt², v = gt' },
+      { id: 'newtons-laws', title: 'Nyuton qonunlari', formula: 'a = (F - μmg) / m' },
+      { id: 'pendulum', title: 'Matematik mayatnik', formula: 'T = 2π√(L / g)' },
+      { id: 'ohms-law', title: 'Om qonuni', formula: 'I = U / R' },
+      { id: 'circuits', title: 'Elektr zanjirlari', formula: 'R_ket = R₁+R₂ | R_par = (R₁·R₂)/(R₁+R₂)' },
+      { id: 'refraction', title: 'Yorug‘likning sinishi', formula: 'n₁·sin(θ₁) = n₂·sin(θ₂)' }
+    ];
+
+    const DEFAULT_QUESTIONS = [
+      {
+        id: 'q1', topic: 'Mexanika',
+        question: 'Jism 45 m balandlikdan boshlang‘ich tezliksiz erkin tushmoqda. U yerga necha sekundda tushadi? (g = 10 m/s²)',
+        options: { A: '2 s', B: '3 s', C: '4.5 s', D: '9 s' },
+        correct: 'B',
+        explanation: 't = √(2h / g) = √(90 / 10) = 3 s.'
+      },
+      {
+        id: 'q2', topic: 'Mexanika',
+        question: 'Massasi 4 kg bo‘lgan jismga 20 N kuch ta’sir qilsa, tezlanish qanday bo‘ladi? (Ishqalanish 0)',
+        options: { A: '4 m/s²', B: '80 m/s²', C: '5 m/s²', D: '0.2 m/s²' },
+        correct: 'C',
+        explanation: 'Nyutonning 2-qonuni: a = F / m = 20 / 4 = 5 m/s².'
+      },
+      {
+        id: 'q3', topic: 'Elektr va magnetizm',
+        question: 'Qarshiligi 12 Ω o‘tkazgichda kuchlanish 36 V bo‘lsa, tok kuchini toping.',
+        options: { A: '3 A', B: '0.33 A', C: '432 A', D: '24 A' },
+        correct: 'A',
+        explanation: 'Om qonuni: I = U / R = 36 / 12 = 3 A.'
+      },
+      {
+        id: 'q4', topic: 'Optika',
+        question: 'Fokus masofasi 0.25 m bo‘lgan yig‘uvchi linzaning optik kuchini toping.',
+        options: { A: '0.25 dptr', B: '2.5 dptr', C: '4 dptr', D: '25 dptr' },
+        correct: 'C',
+        explanation: 'D = 1 / F = 1 / 0.25 = 4 dioptriya.'
+      },
+      {
+        id: 'q5', topic: 'Termodinamika',
+        question: 'Izotermik jarayonda ideal gazning qaysi parametri o‘zgarmas qoladi?',
+        options: { A: 'Bosim (P)', B: 'Hajm (V)', C: 'Harorat (T)', D: 'Zichlik (ρ)' },
+        correct: 'C',
+        explanation: 'Izotermik jarayon o‘zgarmas haroratda (T = const) kechadi.'
+      }
+    ];
+
+    const state = {
+      role: 'student',
+      tab: 'dashboard',
+      students: [
+        { id: 's1', name: 'Azizbek Karimov', grade: '10-A sinf', points: 420, completed: 6, avg: 88 },
+        { id: 's2', name: 'Madina Rahimova', grade: '10-A sinf', points: 510, completed: 8, avg: 94 },
+        { id: 's3', name: 'Jasur Toshmatov', grade: '10-A sinf', points: 360, completed: 5, avg: 79 }
+      ],
+      questions: JSON.parse(localStorage.getItem('physai_html_q') || 'null') || DEFAULT_QUESTIONS,
+      history: JSON.parse(localStorage.getItem('physai_html_h') || '[]'),
+      assignments: [
+        { id: 'a1', title: 'Mexanika nazorat testi', type: 'test', target: 'Mexanika', due: '2026-12-05' },
+        { id: 'a2', title: 'Erkin tushish tajribasi', type: 'lab', target: 'free-fall', due: '2026-12-08' }
+      ],
+      selectedTopic: 'Mexanika',
+      activeLab: 'free-fall',
+      labRunning: true,
+      labParams: { h: 50, g: 9.8, f: 30, m: 5, mu: 0.2, l: 1.5, u: 12, r: 4, mode: 'series', r1: 6, r2: 6, angle: 40, n2: 1.33 },
+      quiz: { active: false, idx: 0, answers: {}, submitted: false },
+      chat: [{ sender: 'system', text: 'Assalomu alaykum! PhysAI Repetitor suhbat oynasi tayyor. Eslatma: haqiqiy AI API hali ulanmagan (soxta javoblar chiqarilmaydi).' }],
+      editingId: null,
+      importMsg: ''
+    };
+
+    let animTimer = null;
+
+    function saveState() {
+      localStorage.setItem('physai_html_q', JSON.stringify(state.questions));
+      localStorage.setItem('physai_html_h', JSON.stringify(state.history));
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('sidebar').classList.toggle('open');
+      document.getElementById('overlay').classList.toggle('open');
+    }
+
+    function switchRole(role) {
+      state.role = role;
+      state.tab = role === 'student' ? 'dashboard' : 'admin';
+      document.getElementById('roleStudentBtn').classList.toggle('active', role === 'student');
+      document.getElementById('roleTeacherBtn').classList.toggle('active', role === 'teacher');
+      render();
+    }
+
+    function navigate(tab) {
+      state.tab = tab;
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('overlay').classList.remove('open');
+      render();
+    }
+
+    function renderNav() {
+      const items = state.role === 'student'
+        ? [
+            ['dashboard', '📊 O‘quvchi paneli'],
+            ['tests', '📝 Fizika testlari'],
+            ['lab', '🔬 Virtual laboratoriya'],
+            ['tutor', '🤖 AI Repetitor']
+          ]
+        : [
+            ['admin', '🛡️ O‘qituvchi boshqaruvi'],
+            ['lab', '🔬 Laboratoriya ko‘rigi'],
+            ['tests', '📝 Testlarni sinash']
+          ];
+
+      document.getElementById('navList').innerHTML = items
+        .map(([id, label]) => `<button class="nav-btn ${state.tab === id ? 'active' : ''}" onclick="navigate('${id}')">${label}</button>`)
+        .join('');
+    }
+
+    function renderDashboard() {
+      const me = state.students[0];
+      const board = [...state.students].sort((a, b) => b.points - a.points);
+      const topicCards = TOPICS.map((t) => {
+        const qCount = state.questions.filter((q) => q.topic === t).length;
+        const last = state.history.find((h) => h.topic === t);
+        const pct = last ? Math.round((last.score / last.total) * 100) : 0;
+        return `
+          <div style="background:var(--navy-950);padding:0.85rem;border-radius:10px;border:1px solid var(--border);margin-bottom:0.75rem;">
+            <div style="display:flex;justify-content:space-between;margin-bottom:0.4rem;">
+              <strong>${t} <span style="color:var(--slate-400);font-size:0.78rem;">(${qCount} ta savol)</span></strong>
+              <span style="color:var(--cyan-400);font-weight:700;">${pct}%</span>
+            </div>
+            <div class="progress-track" style="margin-bottom:0.6rem;"><div class="progress-fill" style="width:${pct}%"></div></div>
+            <button class="btn btn-outline btn-sm" onclick="startQuiz('${t}')">Testni boshlash →</button>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('app').innerHTML = `
+        <div class="page-header">
+          <div>
+            <h2 class="page-title">Xush kelibsiz, ${me.name}!</h2>
+            <p class="page-subtitle">${me.grade} • Shaxsiy fizika o‘quv ko‘rsatkichlari</p>
+          </div>
+          <span class="badge">🏆 Reyting: #${board.findIndex((x) => x.id === me.id) + 1}</span>
+        </div>
+
+        <div class="grid-4">
+          <div class="card"><div style="color:var(--slate-400);font-size:0.8rem;">Jami ball</div><div style="font-size:1.8rem;font-weight:800;color:var(--cyan-400);">${me.points} XP</div></div>
+          <div class="card"><div style="color:var(--slate-400);font-size:0.8rem;">Yakunlangan testlar</div><div style="font-size:1.8rem;font-weight:800;">${me.completed} ta</div></div>
+          <div class="card"><div style="color:var(--slate-400);font-size:0.8rem;">O‘rtacha ko‘rsatkich</div><div style="font-size:1.8rem;font-weight:800;">${me.avg}%</div></div>
+          <div class="card"><div style="color:var(--slate-400);font-size:0.8rem;">Savollar bazasi</div><div style="font-size:1.8rem;font-weight:800;">${state.questions.length} ta</div></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">Fizika bo‘limlari</div>
+            ${topicCards}
+          </div>
+          <div>
+            <div class="card" style="margin-bottom:1.2rem;">
+              <div class="card-title">Biriktirilgan topshiriqlar</div>
+              ${state.assignments.map((a) => `
+                <div style="display:flex;justify-content:space-between;align-items:center;background:var(--navy-950);padding:0.75rem;border-radius:10px;border:1px solid var(--border);margin-bottom:0.55rem;">
+                  <div><strong>${a.title}</strong><div style="font-size:0.76rem;color:var(--slate-400);">Muddat: ${a.due}</div></div>
+                  <button class="btn btn-primary btn-sm" onclick="${a.type === 'test' ? `startQuiz('${a.target}')` : `openLab('${a.target}')`}">Bajarish</button>
+                </div>
+              `).join('')}
+            </div>
+            <div class="card">
+              <div class="card-title">Sinf reytingi (Leaderboard)</div>
+              <div class="table-wrap"><table>
+                <thead><tr><th>#</th><th>O‘quvchi</th><th>Testlar</th><th>Ball</th></tr></thead>
+                <tbody>${board.map((s, i) => `<tr><td><strong>#${i + 1}</strong></td><td>${s.name}</td><td>${s.completed}</td><td style="color:var(--cyan-400);font-weight:700;">${s.points} XP</td></tr>`).join('')}</tbody>
+              </table></div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function startQuiz(topic) {
+      state.selectedTopic = topic;
+      state.tab = 'tests';
+      state.quiz = { active: true, idx: 0, answers: {}, submitted: false };
+      render();
+    }
+
+    function renderTests() {
+      const list = state.questions.filter((q) => q.topic === state.selectedTopic);
+      if (!state.quiz.active) {
+        document.getElementById('app').innerHTML = `
+          <div class="page-header">
+            <div><h2 class="page-title">Fizika test tizimi</h2><p class="page-subtitle">Bo‘limni tanlang va testni boshlang</p></div>
+          </div>
+          <div class="grid-4">
+            ${TOPICS.map((t) => {
+              const cnt = state.questions.filter((q) => q.topic === t).length;
+              return `<div class="card"><span class="badge">${cnt} ta savol</span><h3 style="margin:0.65rem 0 0.4rem;">${t}</h3><p style="color:var(--slate-400);font-size:0.84rem;margin-bottom:1rem;">Avtomatik baholash va tushuntirish</p><button class="btn btn-primary" style="width:100%;" ${cnt ? '' : 'disabled'} onclick="startQuiz('${t}')">Boshlash</button></div>`;
+            }).join('')}
+          </div>
+          <div class="card">
+            <div class="card-title">Test tarixi</div>
+            ${state.history.length ? `<div class="table-wrap"><table><thead><tr><th>Sana</th><th>Bo‘lim</th><th>Natija</th></tr></thead><tbody>${state.history.map((h) => `<tr><td>${h.date}</td><td>${h.topic}</td><td><strong>${h.score} / ${h.total}</strong></td></tr>`).join('')}</tbody></table></div>` : '<p style="color:var(--slate-400);">Hali test ishlanmagan.</p>'}
+          </div>
+        `;
+        return;
+      }
+
+      if (!state.quiz.submitted) {
+        const q = list[state.quiz.idx];
+        document.getElementById('app').innerHTML = `
+          <div class="page-header">
+            <div><h2 class="page-title">${state.selectedTopic}</h2><p class="page-subtitle">Savol ${state.quiz.idx + 1} / ${list.length}</p></div>
+            <button class="btn btn-outline" onclick="state.quiz.active=false;render()">← Ortga</button>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:1.1rem;">${state.quiz.idx + 1}. ${q.question}</h3>
+            ${['A', 'B', 'C', 'D'].map((k) => `<button class="option-btn ${state.quiz.answers[q.id] === k ? 'selected' : ''}" onclick="state.quiz.answers['${q.id}']='${k}';render()"><strong>${k})</strong><span>${q.options[k]}</span></button>`).join('')}
+            <div style="display:flex;justify-content:space-between;margin-top:1rem;">
+              <button class="btn btn-outline" ${state.quiz.idx === 0 ? 'disabled' : ''} onclick="state.quiz.idx--;render()">Oldingi</button>
+              ${state.quiz.idx < list.length - 1
+                ? `<button class="btn btn-primary" onclick="state.quiz.idx++;render()">Keyingi</button>`
+                : `<button class="btn btn-primary" onclick="submitQuiz()">Yakunlash</button>`}
+            </div>
+          </div>
+        `;
+      } else {
+        const score = list.reduce((acc, q) => acc + (state.quiz.answers[q.id] === q.correct ? 1 : 0), 0);
+        document.getElementById('app').innerHTML = `
+          <div class="page-header">
+            <h2 class="page-title">Natija: ${score} / ${list.length}</h2>
+            <button class="btn btn-primary" onclick="state.quiz.active=false;render()">Bo‘limlarga qaytish</button>
+          </div>
+          ${list.map((q, i) => {
+            const ok = state.quiz.answers[q.id] === q.correct;
+            return `<div class="card" style="margin-bottom:0.85rem;border-color:${ok ? 'var(--success)' : 'var(--danger)'}">
+              <strong>${i + 1}. ${q.question}</strong>
+              <div style="margin-top:0.4rem;font-size:0.86rem;">Siz: <b>${state.quiz.answers[q.id] || '-'}</b> | To‘g‘ri: <b style="color:var(--success)">${q.correct}</b></div>
+              <div style="margin-top:0.35rem;color:var(--cyan-400);font-size:0.84rem;">Izoh: ${q.explanation}</div>
+            </div>`;
+          }).join('')}
+        `;
+      }
+    }
+
+    function submitQuiz() {
+      const list = state.questions.filter((q) => q.topic === state.selectedTopic);
+      let score = 0;
+      const wrongIds = [];
+      list.forEach((q) => {
+        if (state.quiz.answers[q.id] === q.correct) score++;
+        else wrongIds.push(q.id);
+      });
+      state.quiz.submitted = true;
+      state.history.unshift({ id: Date.now(), date: new Date().toLocaleDateString('uz-UZ'), topic: state.selectedTopic, score, total: list.length, wrongIds });
+      state.students[0].points += score * 20;
+      state.students[0].completed += 1;
+      saveState();
+      render();
+    }
+
+    function openLab(id) {
+      state.activeLab = id;
+      state.tab = 'lab';
+      render();
+    }
+
+    function renderLab() {
+      const meta = LABS.find((l) => l.id === state.activeLab);
+      const p = state.labParams;
+      document.getElementById('app').innerHTML = `
+        <div class="page-header">
+          <div><h2 class="page-title">Virtual fizika laboratoriyasi</h2><p class="page-subtitle">Parametrlarni o‘zgartiring va natijani kuzating</p></div>
+          <button class="btn btn-primary btn-sm" onclick="state.labRunning=!state.labRunning;render()">${state.labRunning ? '⏸ Pauza' : '▶ Davom'}</button>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:1.1rem;">
+          ${LABS.map((l) => `<button class="btn btn-sm ${state.activeLab === l.id ? 'btn-primary' : 'btn-outline'}" onclick="openLab('${l.id}')">${l.title}</button>`).join('')}
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title"><span>${meta.title}</span><span class="badge">${meta.formula}</span></div>
+            <canvas id="labCanvas" width="540" height="280" style="width:100%;border-radius:10px;border:1px solid var(--border);"></canvas>
+          </div>
+          <div class="card">
+            <div class="card-title">Parametrlar</div>
+            ${state.activeLab === 'free-fall' ? `<label>Balandlik (h): <b>${p.h} m</b><input type="range" min="10" max="150" value="${p.h}" oninput="state.labParams.h=+this.value;render()"></label><br><br><label>Tezlanish (g): <b>${p.g} m/s²</b><select class="select" onchange="state.labParams.g=+this.value;render()"><option value="9.8" ${p.g===9.8?'selected':''}>Yer (9.8)</option><option value="1.62" ${p.g===1.62?'selected':''}>Oy (1.62)</option><option value="3.7" ${p.g===3.7?'selected':''}>Mars (3.7)</option></select></label>` : ''}
+            ${state.activeLab === 'newtons-laws' ? `<label>Kuch (F): <b>${p.f} N</b><input type="range" min="5" max="100" value="${p.f}" oninput="state.labParams.f=+this.value;render()"></label><br><label>Massa (m): <b>${p.m} kg</b><input type="range" min="1" max="20" value="${p.m}" oninput="state.labParams.m=+this.value;render()"></label><br><label>Ishqalanish (μ): <b>${p.mu}</b><input type="range" min="0" max="0.8" step="0.05" value="${p.mu}" oninput="state.labParams.mu=+this.value;render()"></label>` : ''}
+            ${state.activeLab === 'pendulum' ? `<label>Ip uzunligi (L): <b>${p.l} m</b><input type="range" min="0.5" max="3" step="0.1" value="${p.l}" oninput="state.labParams.l=+this.value;render()"></label>` : ''}
+            ${state.activeLab === 'ohms-law' ? `<label>Kuchlanish (U): <b>${p.u} V</b><input type="range" min="2" max="48" value="${p.u}" oninput="state.labParams.u=+this.value;render()"></label><br><label>Qarshilik (R): <b>${p.r} Ω</b><input type="range" min="1" max="20" value="${p.r}" oninput="state.labParams.r=+this.value;render()"></label>` : ''}
+            ${state.activeLab === 'circuits' ? `<label>Ulash: <select class="select" onchange="state.labParams.mode=this.value;render()"><option value="series" ${p.mode==='series'?'selected':''}>Ketma-ket</option><option value="parallel" ${p.mode==='parallel'?'selected':''}>Parallel</option></select></label><br><br><label>R1: <b>${p.r1} Ω</b><input type="range" min="2" max="20" value="${p.r1}" oninput="state.labParams.r1=+this.value;render()"></label><br><label>R2: <b>${p.r2} Ω</b><input type="range" min="2" max="20" value="${p.r2}" oninput="state.labParams.r2=+this.value;render()"></label>` : ''}
+            ${state.activeLab === 'refraction' ? `<label>Tushish burchagi: <b>${p.angle}°</b><input type="range" min="5" max="80" value="${p.angle}" oninput="state.labParams.angle=+this.value;render()"></label><br><label>Muhit n₂: <b>${p.n2}</b><select class="select" onchange="state.labParams.n2=+this.value;render()"><option value="1.33" ${p.n2===1.33?'selected':''}>Suv (1.33)</option><option value="1.5" ${p.n2===1.5?'selected':''}>Shisha (1.5)</option><option value="2.42" ${p.n2===2.42?'selected':''}>Olmos (2.42)</option></select></label>` : ''}
+          </div>
+        </div>
+      `;
+      startLabCanvas();
+    }
+
+    function startLabCanvas() {
+      if (animTimer) cancelAnimationFrame(animTimer);
+      const canvas = document.getElementById('labCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let t = 0;
+
+      const loop = () => {
+        const w = canvas.width, h = canvas.height;
+        const p = state.labParams;
+        ctx.fillStyle = '#060d1f';
+        ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = '#fff';
+        ctx.font = '13px JetBrains Mono';
+
+        if (state.activeLab === 'free-fall') {
+          const total = Math.sqrt((2 * p.h) / p.g);
+          const cur = Math.min(state.labRunning ? (t % (total + 0.5)) : 0, total);
+          const y = 40 + (0.5 * p.g * cur * cur / p.h) * (h - 75);
+          ctx.fillStyle = '#10b981'; ctx.fillRect(0, h - 22, w, 22);
+          ctx.beginPath(); ctx.arc(w / 2, y, 14, 0, Math.PI * 2); ctx.fillStyle = '#22d3ee'; ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.fillText(`t = ${cur.toFixed(2)} s | v = ${(p.g * cur).toFixed(1)} m/s`, 14, 24);
+        } else if (state.activeLab === 'newtons-laws') {
+          const a = Math.max(0, (p.f - p.mu * p.m * 9.8) / p.m);
+          const x = state.labRunning ? ((0.5 * a * t * t * 15) % (w - 80)) + 25 : 30;
+          ctx.fillStyle = '#1e293b'; ctx.fillRect(0, h - 35, w, 35);
+          ctx.fillStyle = '#06b6d4'; ctx.fillRect(x, h - 75, 50, 40);
+          ctx.fillStyle = '#fff'; ctx.fillText(`a = ${a.toFixed(2)} m/s²`, 14, 24);
+        } else if (state.activeLab === 'pendulum') {
+          const angle = 0.45 * Math.cos(Math.sqrt(9.8 / p.l) * (state.labRunning ? t : 0));
+          const len = 75 + p.l * 40;
+          const bx = w / 2 + len * Math.sin(angle), by = 35 + len * Math.cos(angle);
+          ctx.strokeStyle = '#cbd5e1'; ctx.beginPath(); ctx.moveTo(w / 2, 35); ctx.lineTo(bx, by); ctx.stroke();
+          ctx.beginPath(); ctx.arc(bx, by, 14, 0, Math.PI * 2); ctx.fillStyle = '#22d3ee'; ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.fillText(`Davr T = ${(2 * Math.PI * Math.sqrt(p.l / 9.8)).toFixed(2)} s`, 14, 24);
+        } else if (state.activeLab === 'ohms-law') {
+          ctx.fillText(`Tok kuchi I = U/R = ${(p.u / p.r).toFixed(2)} A`, 14, 24);
+          ctx.strokeStyle = '#22d3ee'; ctx.lineWidth = 3; ctx.strokeRect(80, 65, w - 160, h - 120);
+        } else if (state.activeLab === 'circuits') {
+          const req = p.mode === 'series' ? p.r1 + p.r2 : (p.r1 * p.r2) / (p.r1 + p.r2);
+          ctx.fillText(`Umumiy qarshilik R = ${req.toFixed(2)} Ω | I(12V) = ${(12 / req).toFixed(2)} A`, 14, 24);
+          ctx.strokeStyle = '#22d3ee'; ctx.strokeRect(80, 65, w - 160, h - 120);
+        } else if (state.activeLab === 'refraction') {
+          const r1 = (p.angle * Math.PI) / 180;
+          const r2 = Math.asin(Math.min(1, Math.sin(r1) / p.n2));
+          ctx.fillStyle = 'rgba(34,211,238,0.16)'; ctx.fillRect(0, h / 2, w, h / 2);
+          ctx.strokeStyle = '#fcd34d'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(w / 2 - 110 * Math.sin(r1), h / 2 - 110 * Math.cos(r1)); ctx.lineTo(w / 2, h / 2); ctx.stroke();
+          ctx.strokeStyle = '#22d3ee'; ctx.beginPath(); ctx.moveTo(w / 2, h / 2); ctx.lineTo(w / 2 + 110 * Math.sin(r2), h / 2 + 110 * Math.cos(r2)); ctx.stroke();
+          ctx.fillStyle = '#fff'; ctx.fillText(`Sinish burchagi: ${((r2 * 180) / Math.PI).toFixed(1)}°`, 14, 24);
+        }
+
+        if (state.labRunning) t += 0.025;
+        animTimer = requestAnimationFrame(loop);
+      };
+      animTimer = requestAnimationFrame(loop);
+    }
+
+    function renderTutor() {
+      document.getElementById('app').innerHTML = `
+        <div class="page-header">
+          <div><h2 class="page-title">AI Fizika Repetitori</h2><p class="page-subtitle">API ulanishga tayyor interfeys</p></div>
+          <span class="badge badge-warn">AI API ulanmagan</span>
+        </div>
+        <div class="card">
+          <div style="min-height:240px;max-height:360px;overflow-y:auto;display:flex;flex-direction:column;gap:0.7rem;margin-bottom:1rem;">
+            ${state.chat.map((m) => `<div style="padding:0.75rem 1rem;border-radius:10px;background:${m.sender==='user'?'var(--cyan-500)':'var(--navy-950)'};color:${m.sender==='user'?'var(--navy-950)':'var(--white)'};align-self:${m.sender==='user'?'flex-end':'flex-start'};max-width:85%;border:1px solid var(--border);">${m.text}</div>`).join('')}
+          </div>
+          <form onsubmit="sendTutorMsg(event)" style="display:flex;gap:0.6rem;">
+            <input id="tutorInput" class="input" placeholder="Fizika bo‘yicha savol yozing..." required />
+            <button class="btn btn-primary" type="submit">Yuborish</button>
+          </form>
+        </div>
+      `;
+    }
+
+    function sendTutorMsg(e) {
+      e.preventDefault();
+      const inp = document.getElementById('tutorInput');
+      const val = inp.value.trim();
+      if (!val) return;
+      state.chat.push({ sender: 'user', text: val });
+      state.chat.push({ sender: 'system', text: 'AI API hali ulanmagan. Real javoblar olish uchun backend/Edge Function API manzilini ulang.' });
+      inp.value = '';
+      renderTutor();
+    }
+
+    function downloadTemplate() {
+      if (!window.XLSX) return alert('Excel kutubxonasi yuklanmagan (internetni tekshiring).');
+      const rows = [
+        { Question: 'Tezlik birligi nima?', 'Option A': 'km/soat', 'Option B': 'm/s', 'Option C': 'm/s²', 'Option D': 'kg', 'Correct Answer': 'B' },
+        { Question: 'Kuch birligi nima?', 'Option A': 'Joul', 'Option B': 'Vatt', 'Option C': 'Nyuton', 'Option D': 'Paskal', 'Correct Answer': 'C' }
+      ];
+      const ws = XLSX.utils.json_to_sheet(rows);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'Savollar');
+      XLSX.writeFile(wb, 'PhysAI_Test_Shablon.xlsx');
+    }
+
+    function handleExcelFile(e) {
+      const file = e.target.files?.[0];
+      const topic = document.getElementById('importTopic').value;
+      if (!file || !window.XLSX) return;
+      const reader = new FileReader();
+      reader.onload = (evt) => {
+        const wb = XLSX.read(evt.target.result, { type: 'array' });
+        const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: '' });
+        let added = 0;
+        rows.forEach((r, idx) => {
+          const ans = String(r['Correct Answer'] || '').trim().toUpperCase();
+          if (r['Question'] && ['A', 'B', 'C', 'D'].includes(ans)) {
+            state.questions.unshift({
+              id: 'ex-' + Date.now() + '-' + idx,
+              topic,
+              question: String(r['Question']).trim(),
+              options: { A: String(r['Option A']), B: String(r['Option B']), C: String(r['Option C']), D: String(r['Option D']) },
+              correct: ans,
+              explanation: `Excel orqali yuklandi. To‘g‘ri javob: ${ans}.`
+            });
+            added++;
+          }
+        });
+        state.importMsg = `${added} ta savol "${topic}" bo‘limiga qo‘shildi.`;
+        saveState();
+        render();
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    function saveManualQuestion(e) {
+      e.preventDefault();
+      const qObj = {
+        id: state.editingId || ('q-' + Date.now()),
+        topic: document.getElementById('qTopic').value,
+        question: document.getElementById('qText').value.trim(),
+        options: {
+          A: document.getElementById('qA').value.trim(),
+          B: document.getElementById('qB').value.trim(),
+          C: document.getElementById('qC').value.trim(),
+          D: document.getElementById('qD').value.trim()
+        },
+        correct: document.getElementById('qCorrect').value,
+        explanation: document.getElementById('qExp').value.trim() || 'O‘qituvchi tomonidan kiritilgan savol.'
+      };
+      if (state.editingId) {
+        state.questions = state.questions.map((x) => (x.id === state.editingId ? qObj : x));
+        state.editingId = null;
+      } else {
+        state.questions.unshift(qObj);
+      }
+      saveState();
+      render();
+    }
+
+    function editQuestion(id) {
+      state.editingId = id;
+      render();
+      const q = state.questions.find((x) => x.id === id);
+      if (!q) return;
+      document.getElementById('qTopic').value = q.topic;
+      document.getElementById('qText').value = q.question;
+      document.getElementById('qA').value = q.options.A;
+      document.getElementById('qB').value = q.options.B;
+      document.getElementById('qC').value = q.options.C;
+      document.getElementById('qD').value = q.options.D;
+      document.getElementById('qCorrect').value = q.correct;
+      document.getElementById('qExp').value = q.explanation;
+    }
+
+    function deleteQuestion(id) {
+      state.questions = state.questions.filter((x) => x.id !== id);
+      saveState();
+      render();
+    }
+
+    function renderAdmin() {
+      document.getElementById('app').innerHTML = `
+        <div class="page-header">
+          <div><h2 class="page-title">O‘qituvchi boshqaruv paneli</h2><p class="page-subtitle">Excel import, savollar CRUD va sinf tahlili</p></div>
+          <button class="btn btn-outline" onclick="downloadTemplate()">⬇ Excel shablon (.xlsx)</button>
+        </div>
+
+        <div class="card" style="margin-bottom:1.2rem;">
+          <div class="card-title">Excel fayldan savol import qilish <span class="badge">Question, Option A..D, Correct Answer</span></div>
+          <div class="grid-2" style="margin-bottom:0;">
+            <select id="importTopic" class="select">${TOPICS.map((t) => `<option>${t}</option>`).join('')}</select>
+            <input type="file" accept=".xlsx,.xls,.csv" class="input" onchange="handleExcelFile(event)" />
+          </div>
+          ${state.importMsg ? `<p style="color:var(--success);margin-top:0.7rem;font-weight:600;">${state.importMsg}</p>` : ''}
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">${state.editingId ? 'Savolni tahrirlash' : 'Yangi savol qo‘shish'}</div>
+            <form onsubmit="saveManualQuestion(event)" style="display:flex;flex-direction:column;gap:0.6rem;">
+              <select id="qTopic" class="select">${TOPICS.map((t) => `<option>${t}</option>`).join('')}</select>
+              <input id="qText" class="input" placeholder="Savol matni" required />
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;">
+                <input id="qA" class="input" placeholder="Variant A" required />
+                <input id="qB" class="input" placeholder="Variant B" required />
+                <input id="qC" class="input" placeholder="Variant C" required />
+                <input id="qD" class="input" placeholder="Variant D" required />
+              </div>
+              <div style="display:grid;grid-template-columns:140px 1fr;gap:0.5rem;">
+                <select id="qCorrect" class="select"><option value="A">Javob: A</option><option value="B">Javob: B</option><option value="C">Javob: C</option><option value="D">Javob: D</option></select>
+                <input id="qExp" class="input" placeholder="Izoh (ixtiyoriy)" />
+              </div>
+              <button class="btn btn-primary" type="submit">${state.editingId ? 'Saqlash' : '+ Savol qo‘shish'}</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Sinf o‘zlashtirish grafigi</div>
+            ${state.students.map((s) => `<div style="margin-bottom:0.8rem;"><div style="display:flex;justify-content:space-between;font-size:0.86rem;"><span>${s.name}</span><b style="color:var(--cyan-400)">${s.avg}%</b></div><div class="progress-track"><div class="progress-fill" style="width:${s.avg}%"></div></div></div>`).join('')}
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Savollar ro‘yxati (${state.questions.length} ta)</div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Bo‘lim</th><th>Savol</th><th>To‘g‘ri</th><th>Amal</th></tr></thead>
+            <tbody>${state.questions.map((q) => `<tr><td><span class="badge">${q.topic}</span></td><td>${q.question}</td><td><b style="color:var(--success)">${q.correct}</b></td><td style="white-space:nowrap;"><button class="btn btn-outline btn-sm" onclick="editQuestion('${q.id}')">✏️</button> <button class="btn btn-danger btn-sm" onclick="deleteQuestion('${q.id}')">🗑</button></td></tr>`).join('')}</tbody>
+          </table></div>
+        </div>
+      `;
+    }
+
+    function render() {
+      renderNav();
+      if (state.tab === 'dashboard') renderDashboard();
+      else if (state.tab === 'tests') renderTests();
+      else if (state.tab === 'lab') renderLab();
+      else if (state.tab === 'tutor') renderTutor();
+      else if (state.tab === 'admin') renderAdmin();
+    }
+
+    render();
+  </script>
+</body>
+</html>
