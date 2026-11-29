@@ -1,5 +1,3 @@
-const { GoogleGenerativeAI } = require('@google/generative-ai');
-
 const MODELS = [
   'gemini-3-flash-preview',
   'gemini-2.5-flash-lite',
@@ -19,18 +17,22 @@ module.exports = async function handler(req, res) {
     return res.status(405).json({ error: "Faqat POST so‘rov qabul qilinadi" });
   }
 
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = (process.env.GEMINI_API_KEY || '').trim();
   if (!apiKey) {
     return res.status(500).json({ error: "Serverda GEMINI_API_KEY sozlanmagan" });
   }
 
+  let body = {};
   try {
-    const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
-    const topic = (body.topic || 'Mexanika').toString().trim();
-    const difficulty = (body.difficulty || 'Bakalavr').toString().trim();
+    body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
+  } catch {
+    return res.status(400).json({ error: "Noto‘g‘ri JSON so‘rov yuborildi" });
+  }
 
-    const genAI = new GoogleGenerativeAI(apiKey);
-    const prompt = `
+  const topic = (body.topic || 'Mexanika').toString().trim();
+  const difficulty = (body.difficulty || 'Bakalavr').toString().trim();
+
+  const prompt = `
 O'zbek tilida fizika fanidan 1 ta test savoli tuz.
 Mavzu: ${topic}
 Daraja: ${difficulty}
@@ -49,38 +51,56 @@ Javobni FAQAT quyidagi toza JSON ko'rinishida qaytar (hech qanday qo'shimcha mat
 }
 `.trim();
 
-    let lastError = null;
+  let lastDetail = '';
 
-    for (const modelName of MODELS) {
-      try {
-        const model = genAI.getGenerativeModel({ model: modelName });
-        const result = await model.generateContent(prompt);
-        const response = await result.response;
-        const rawText = (response.text() || '').trim();
-        const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
-        const parsed = JSON.parse(cleaned);
+  for (const modelName of MODELS) {
+    try {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const apiRes = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [
+            {
+              parts: [{ text: prompt }]
+            }
+          ]
+        })
+      });
 
-        if (parsed && parsed.question && parsed.options && parsed.correct) {
-          return res.status(200).json({
-            question: parsed.question,
-            options: parsed.options,
-            correct: parsed.correct,
-            explanation: parsed.explanation || '',
-            model: modelName
-          });
-        }
-      } catch (err) {
-        lastError = err;
-        console.error(`Generate Question (${modelName}) xatoligi:`, err?.message || err);
+      const data = await apiRes.json().catch(() => ({}));
+
+      if (!apiRes.ok) {
+        lastDetail = data?.error?.message || `HTTP ${apiRes.status}`;
+        console.error(`Generate Question (${modelName}) xatoligi:`, lastDetail);
+        continue;
       }
-    }
 
-    console.error('Generate Question barcha modellarda xato berdi:', lastError?.message || lastError);
-    return res.status(503).json({
-      error: "Savol generatsiya qilishda vaqtincha xatolik. Qayta urinib ko‘ring."
-    });
-  } catch (err) {
-    console.error('Generate Question umumiy xatolik:', err?.message || err);
-    return res.status(500).json({ error: "Serverda kutilmagan xatolik yuz berdi" });
+      const rawText = (
+        data?.candidates?.[0]?.content?.parts
+          ?.map(p => p.text || '')
+          .join('') || ''
+      ).trim();
+
+      const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
+      const parsed = JSON.parse(cleaned);
+
+      if (parsed && parsed.question && parsed.options && parsed.correct) {
+        return res.status(200).json({
+          question: parsed.question,
+          options: parsed.options,
+          correct: parsed.correct,
+          explanation: parsed.explanation || '',
+          model: modelName
+        });
+      }
+    } catch (err) {
+      lastDetail = err?.message || String(err);
+      console.error(`Generate Question xatoligi (${modelName}):`, lastDetail);
+    }
   }
+
+  return res.status(503).json({
+    error: `Savol generatsiya qilishda vaqtincha xatolik (${lastDetail || 'javob qaytmadi'}).`
+  });
 };
