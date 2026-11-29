@@ -1,107 +1,70 @@
-const PRIMARY_MODEL = 'gemini-3.8-flash';
-const FALLBACK_MODEL = 'gemini-2.5-flash';
+const { GoogleGenerativeAI } = require('@google/generative-ai');
 
-const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
-async function callGemini(model, prompt, apiKey) {
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-
-  const response = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      systemInstruction: {
-        parts: [
-          {
-            text:
-              'Siz PhysAI — fizika fanidan tajribali va mehribon AI repetitorsiz. ' +
-              'Faqat o‘zbek tilida (lotin alifbosida), tushunarli, aniq va tartibli javob bering. ' +
-              'Formulalarni, fizik kattaliklarning birliklarini (SI tizimida) va hayotiy misollarni aniq yozing.'
-          }
-        ]
-      },
-      contents: [
-        {
-          role: 'user',
-          parts: [{ text: prompt }]
-        }
-      ],
-      generationConfig: {
-        temperature: 0.4,
-        maxOutputTokens: 2048
-      }
-    })
-  });
-
-  const data = await response.json().catch(() => ({}));
-  return { ok: response.ok, status: response.status, data };
-}
-
-async function generateWithRetry(prompt, apiKey) {
-  const models = [PRIMARY_MODEL, FALLBACK_MODEL];
-  let lastError = null;
-
-  for (const model of models) {
-    for (let attempt = 1; attempt <= 2; attempt++) {
-      try {
-        const result = await callGemini(model, prompt, apiKey);
-
-        if (result.ok) {
-          const text = result.data?.candidates?.[0]?.content?.parts
-            ?.map((p) => p?.text || '')
-            .join('')
-            .trim();
-
-          if (text) {
-            return { text, model };
-          }
-          lastError = new Error('Bo‘sh javob qaytdi');
-        } else if (result.status === 429 || result.status === 503 || result.status >= 500) {
-          lastError = new Error(result.data?.error?.message || `HTTP ${result.status}`);
-          await sleep(600 * attempt);
-        } else {
-          throw new Error(result.data?.error?.message || `HTTP ${result.status}`);
-        }
-      } catch (err) {
-        lastError = err;
-        if (attempt < 2) {
-          await sleep(600 * attempt);
-        }
-      }
-    }
-  }
-
-  throw lastError || new Error('Gemini API bilan bog‘lanib bo‘lmadi');
-}
+const MODELS = [
+  'gemini-3-flash-preview',
+  'gemini-2.5-flash-lite',
+  'gemini-2.0-flash'
+];
 
 module.exports = async function handler(req, res) {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+
+  if (req.method === 'OPTIONS') {
+    return res.status(200).end();
+  }
+
   if (req.method !== 'POST') {
-    return res.status(405).json({ error: 'Faqat POST so‘rov qabul qilinadi' });
+    return res.status(405).json({ error: "Faqat POST so‘rov qabul qilinadi" });
   }
 
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
-    return res.status(500).json({ error: 'GEMINI_API_KEY sozlanmagan' });
+    return res.status(500).json({ error: "Serverda GEMINI_API_KEY sozlanmagan" });
   }
 
   try {
     const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
-    const message = (body.message || body.question || body.prompt || '').toString().trim();
+    const userMessage = (body.message || body.question || body.prompt || '').toString().trim();
 
-    if (!message) {
-      return res.status(400).json({ error: 'Iltimos, fizika bo‘yicha savol kiriting' });
+    if (!userMessage) {
+      return res.status(400).json({ error: "Savol matni bo‘sh bo‘lishi mumkin emas" });
     }
 
-    const { text, model } = await generateWithRetry(message, apiKey);
-    return res.status(200).json({
-      reply: text,
-      answer: text,
-      model
-    });
-  } catch (error) {
-    console.error('Tutor API xatoligi:', error);
+    const genAI = new GoogleGenerativeAI(apiKey);
+    const systemPrompt =
+      "Sen PhysAI — Urganch davlat pedagogika instituti talabalari uchun o‘zbek tilidagi fizika repetitorisan. " +
+      "Savollarga aniq, tushunarli, bosqichma-bosqich, formulalar va qisqa misollar bilan o‘zbek tilida javob ber.";
+
+    let lastError = null;
+
+    for (const modelName of MODELS) {
+      try {
+        const model = genAI.getGenerativeModel({ model: modelName });
+        const result = await model.generateContent(`${systemPrompt}\n\nTalaba savoli: ${userMessage}`);
+        const response = await result.response;
+        const reply = (response.text() || '').trim();
+
+        if (reply) {
+          return res.status(200).json({
+            reply,
+            answer: reply,
+            model: modelName
+          });
+        }
+      } catch (err) {
+        lastError = err;
+        console.error(`Model (${modelName}) xatoligi:`, err?.message || err);
+      }
+    }
+
+    console.error('Tutor API barcha modellarda xato berdi:', lastError?.message || lastError);
     return res.status(503).json({
-      error: 'AI repetitor hozir vaqtincha band. Bir necha soniyadan so‘ng qayta urinib ko‘ring.'
+      error: "AI repetitor hozir vaqtincha band. Bir necha soniyadan so‘ng qayta urinib ko‘ring."
     });
+  } catch (err) {
+    console.error('Tutor API umumiy xatolik:', err?.message || err);
+    return res.status(500).json({ error: "Serverda kutilmagan xatolik yuz berdi" });
   }
 };
