@@ -1,5 +1,3 @@
-const { GoogleGenerativeAI } = require('@google/generative-ai');
-
 const MODELS = [
   'gemini-3-flash-preview',
   'gemini-2.5-flash-lite',
@@ -19,52 +17,72 @@ module.exports = async function handler(req, res) {
     return res.status(405).json({ error: "Faqat POST so‘rov qabul qilinadi" });
   }
 
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = (process.env.GEMINI_API_KEY || '').trim();
   if (!apiKey) {
     return res.status(500).json({ error: "Serverda GEMINI_API_KEY sozlanmagan" });
   }
 
+  let body = {};
   try {
-    const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
-    const userMessage = (body.message || body.question || body.prompt || '').toString().trim();
-
-    if (!userMessage) {
-      return res.status(400).json({ error: "Savol matni bo‘sh bo‘lishi mumkin emas" });
-    }
-
-    const genAI = new GoogleGenerativeAI(apiKey);
-    const systemPrompt =
-      "Sen PhysAI — Urganch davlat pedagogika instituti talabalari uchun o‘zbek tilidagi fizika repetitorisan. " +
-      "Savollarga aniq, tushunarli, bosqichma-bosqich, formulalar va qisqa misollar bilan o‘zbek tilida javob ber.";
-
-    let lastError = null;
-
-    for (const modelName of MODELS) {
-      try {
-        const model = genAI.getGenerativeModel({ model: modelName });
-        const result = await model.generateContent(`${systemPrompt}\n\nTalaba savoli: ${userMessage}`);
-        const response = await result.response;
-        const reply = (response.text() || '').trim();
-
-        if (reply) {
-          return res.status(200).json({
-            reply,
-            answer: reply,
-            model: modelName
-          });
-        }
-      } catch (err) {
-        lastError = err;
-        console.error(`Model (${modelName}) xatoligi:`, err?.message || err);
-      }
-    }
-
-    console.error('Tutor API barcha modellarda xato berdi:', lastError?.message || lastError);
-    return res.status(503).json({
-      error: "AI repetitor hozir vaqtincha band. Bir necha soniyadan so‘ng qayta urinib ko‘ring."
-    });
-  } catch (err) {
-    console.error('Tutor API umumiy xatolik:', err?.message || err);
-    return res.status(500).json({ error: "Serverda kutilmagan xatolik yuz berdi" });
+    body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
+  } catch {
+    return res.status(400).json({ error: "Noto‘g‘ri JSON so‘rov yuborildi" });
   }
+
+  const userMessage = (body.message || body.question || body.prompt || '').toString().trim();
+  if (!userMessage) {
+    return res.status(400).json({ error: "Savol matni bo‘sh bo‘lishi mumkin emas" });
+  }
+
+  const systemPrompt =
+    "Sen PhysAI — Urganch davlat pedagogika instituti talabalari uchun o‘zbek tilidagi fizika repetitorisan. " +
+    "Savollarga aniq, tushunarli, bosqichma-bosqich, formulalar va qisqa misollar bilan o‘zbek tilida javob ber.";
+
+  let lastDetail = '';
+
+  for (const modelName of MODELS) {
+    try {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const apiRes = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [
+            {
+              parts: [{ text: `${systemPrompt}\n\nTalaba savoli: ${userMessage}` }]
+            }
+          ]
+        })
+      });
+
+      const data = await apiRes.json().catch(() => ({}));
+
+      if (!apiRes.ok) {
+        lastDetail = data?.error?.message || `HTTP ${apiRes.status}`;
+        console.error(`Model (${modelName}) xatoligi:`, lastDetail);
+        continue;
+      }
+
+      const reply = (
+        data?.candidates?.[0]?.content?.parts
+          ?.map(p => p.text || '')
+          .join('') || ''
+      ).trim();
+
+      if (reply) {
+        return res.status(200).json({
+          reply,
+          answer: reply,
+          model: modelName
+        });
+      }
+    } catch (err) {
+      lastDetail = err?.message || String(err);
+      console.error(`Fetch xatoligi (${modelName}):`, lastDetail);
+    }
+  }
+
+  return res.status(503).json({
+    error: `AI repetitor hozir vaqtincha band (${lastDetail || 'javob qaytmadi'}).`
+  });
 };
