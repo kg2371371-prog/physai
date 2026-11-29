@@ -53,7 +53,7 @@ async function requestQuestion(model, prompt, apiKey) {
   return { ok: response.ok, status: response.status, data };
 }
 
-export default async function handler(req, res) {
+module.exports = async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Faqat POST so‘rov qabul qilinadi' });
   }
@@ -138,4 +138,4 @@ export default async function handler(req, res) {
     console.error('Generate-question API xatoligi:', error);
     return res.status(500).json({ error: 'Serverda kutilmagan xatolik yuz berdi' });
   }
-}
+};
