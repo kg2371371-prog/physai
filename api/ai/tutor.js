@@ -16,8 +16,7 @@ async function callGemini(model, prompt, apiKey) {
             text:
               'Siz PhysAI — fizika fanidan tajribali va mehribon AI repetitorsiz. ' +
               'Faqat o‘zbek tilida (lotin alifbosida), tushunarli, aniq va tartibli javob bering. ' +
-              'Formulalarni, fizik kattaliklarning birliklarini (SI tizimida) va hayotiy misollarni aniq yozing. ' +
-              'Agar savol fizikaga oid bo‘lmasa, muloyimlik bilan uni fizika mavzusiga bog‘lab tushuntiring.'
+              'Formulalarni, fizik kattaliklarning birliklarini (SI tizimida) va hayotiy misollarni aniq yozing.'
           }
         ]
       },
@@ -75,7 +74,7 @@ async function generateWithRetry(prompt, apiKey) {
   throw lastError || new Error('Gemini API bilan bog‘lanib bo‘lmadi');
 }
 
-export default async function handler(req, res) {
+module.exports = async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Faqat POST so‘rov qabul qilinadi' });
   }
@@ -102,7 +101,7 @@ export default async function handler(req, res) {
   } catch (error) {
     console.error('Tutor API xatoligi:', error);
     return res.status(503).json({
-      error: 'AI repetitor hozir vaqtincha yuqori yuklama sabab javob bera olmadi. Bir necha soniyadan so‘ng qayta urinib ko‘ring.'
+      error: 'AI repetitor hozir vaqtincha band. Bir necha soniyadan so‘ng qayta urinib ko‘ring.'
     });
   }
-}
+};
