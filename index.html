@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>PhysAI — Learn Physics. Think Smarter.</title>
+  <title>PhysAI — Urganch davlat pedagogika instituti</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
@@ -183,7 +183,7 @@
     .btn-danger { background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.4); color: #fca5a5; }
     .btn-sm { padding: 0.38rem 0.68rem; font-size: 0.76rem; }
 
-    .input, .select, .textarea {
+    .input, .select {
       width: 100%;
       background: var(--navy-950);
       border: 1px solid var(--border);
@@ -193,8 +193,6 @@
       font-size: 0.86rem;
       font-family: inherit;
     }
-
-    .textarea { min-height: 76px; resize: vertical; }
 
     .field-label {
       display: block;
@@ -218,7 +216,6 @@
 
     .badge-warn { background: rgba(245, 158, 11, 0.15); color: #fcd34d; border-color: rgba(245, 158, 11, 0.35); }
     .badge-success { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.35); }
-    .badge-danger { background: rgba(239, 68, 68, 0.15); color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
 
     .progress-track {
       width: 100%; height: 9px;
@@ -328,37 +325,39 @@
   <div id="root"></div>
 
   <script>
+    // Agar backend alohida domenda bo'lsa yozing; shu loyihaning o'zida /api/... bo'lsa bo'sh qoldiring (window.location.origin ishlaydi)
     window.PHYSAI_CONFIG = {
       apiBaseUrl: '',
       teacherInviteCode: 'PHYSAITEACH2026'
     };
 
-   const UNIVERSITY_CATALOG = {
-  "Urganch davlat pedagogika instituti": {
-    "Fizika va matematika fakulteti": {
-      majors: [
-        "Fizika va astronomiya o‘qitish metodikasi",
-        "Matematika va informatika",
-        "Fizika"
-      ],
-      departments: [
-        "Fizika va uni o‘qitish metodikasi kafedrasi",
-        "Umumiy fizika kafedrasi",
-        "Axborot texnologiyalari va matematika kafedrasi"
-      ]
-    },
-    "Tabiiy fanlar fakulteti": {
-      majors: [
-        "Tabiiy fanlar",
-        "Kimyo va biologiya"
-      ],
-      departments: [
-        "Tabiiy fanlar kafedrasi",
-        "Umumiy pedagogika va tabiiy fanlar metodikasi kafedrasi"
-      ]
-    }
-  }
-};
+    const UNIVERSITY_CATALOG = {
+      "Urganch davlat pedagogika instituti": {
+        "Fizika va matematika fakulteti": {
+          majors: [
+            "Fizika va astronomiya o‘qitish metodikasi",
+            "Matematika va informatika",
+            "Fizika"
+          ],
+          departments: [
+            "Fizika va uni o‘qitish metodikasi kafedrasi",
+            "Umumiy fizika kafedrasi",
+            "Axborot texnologiyalari va matematika kafedrasi"
+          ]
+        },
+        "Tabiiy fanlar fakulteti": {
+          majors: [
+            "Tabiiy fanlar",
+            "Kimyo va biologiya"
+          ],
+          departments: [
+            "Tabiiy fanlar kafedrasi",
+            "Umumiy pedagogika va tabiiy fanlar metodikasi kafedrasi"
+          ]
+        }
+      }
+    };
+
     const TOPICS = ['Mexanika', 'Elektr va magnetizm', 'Optika', 'Termodinamika'];
 
     const LABS = [
@@ -416,32 +415,13 @@
         controlType: 'Oraliq nazorat',
         subject: 'Umumiy fizika',
         topic: 'Mexanika',
-        faculty: 'Fizika fakulteti',
+        faculty: 'Fizika va matematika fakulteti',
         academicGroup: 'FIZ-21-01',
         durationMin: 20,
         questionCount: 2,
-        startAt: '2026-11-01T08:00',
-        endAt: '2026-12-31T23:59',
-        criteria: '86–100%: A‘lo (5), 71–85%: Yaxshi (4), 56–70%: Qoniqarli (3)',
+        criteria: '86–100%: 5 (A‘lo), 71–85%: 4 (Yaxshi), 56–70%: 3 (Qoniqarli)',
         status: 'open',
         questionIds: ['q1', 'q2']
-      },
-      {
-        id: 'pub_t2',
-        ownerId: 'demo_teacher_1',
-        title: 'Elektr, optika va termodinamika — Yakuniy test',
-        controlType: 'Yakuniy nazorat',
-        subject: 'Umumiy fizika',
-        topic: 'Elektr va magnetizm',
-        faculty: 'Fizika fakulteti',
-        academicGroup: 'FIZ-21-01',
-        durationMin: 25,
-        questionCount: 2,
-        startAt: '2026-11-01T08:00',
-        endAt: '2026-12-31T23:59',
-        criteria: '86–100%: A‘lo (5), 71–85%: Yaxshi (4), 56–70%: Qoniqarli (3)',
-        status: 'open',
-        questionIds: ['q3', 'q4']
       }
     ];
 
@@ -451,15 +431,18 @@
       't_labs', 't_independent', 't_students', 't_groups', 't_grading', 't_stats', 't_materials'
     ];
 
+    function getApiBase() {
+      if (window.PHYSAI_CONFIG.apiBaseUrl) return window.PHYSAI_CONFIG.apiBaseUrl.replace(/\/$/, '');
+      if (window.location.protocol.startsWith('http')) return window.location.origin;
+      return '';
+    }
+
     function initTelegramWebApp() {
       const tg = window.Telegram?.WebApp;
       if (tg) {
         tg.ready();
         tg.expand();
-        return {
-          initData: tg.initData || '',
-          tgUser: tg.initDataUnsafe?.user || null
-        };
+        return { initData: tg.initData || '', tgUser: tg.initDataUnsafe?.user || null };
       }
       return { initData: '', tgUser: null };
     }
@@ -479,36 +462,40 @@
     const sessionKey = getSessionKey();
 
     function loadUsersMap() {
-      try {
-        return JSON.parse(localStorage.getItem('physai_users_v1') || '{}');
-      } catch {
-        return {};
-      }
+      try { return JSON.parse(localStorage.getItem('physai_users_v1') || '{}'); } catch { return {}; }
     }
-
-    function saveUsersMap(map) {
-      localStorage.setItem('physai_users_v1', JSON.stringify(map));
+    function saveUsersMap(map) { localStorage.setItem('physai_users_v1', JSON.stringify(map)); }
+    function loadSharedTests() {
+      try { return JSON.parse(localStorage.getItem('physai_shared_tests_v1') || 'null') || DEFAULT_PUBLISHED_TESTS; } catch { return DEFAULT_PUBLISHED_TESTS; }
     }
+    function saveSharedTests(list) { localStorage.setItem('physai_shared_tests_v1', JSON.stringify(list)); }
+    function loadSharedQuestions() {
+      try { return JSON.parse(localStorage.getItem('physai_shared_questions_v1') || 'null') || DEFAULT_QUESTIONS; } catch { return DEFAULT_QUESTIONS; }
+    }
+    function saveSharedQuestions(list) { localStorage.setItem('physai_shared_questions_v1', JSON.stringify(list)); }
+    function loadSharedSubmissions() {
+      try { return JSON.parse(localStorage.getItem('physai_shared_submissions_v1') || '[]'); } catch { return []; }
+    }
+    function saveSharedSubmissions(list) { localStorage.setItem('physai_shared_submissions_v1', JSON.stringify(list)); }
 
     function migrateUserRecord(raw, key) {
       if (!raw) return null;
-      const normalizedRole = raw.role === 'teacher' ? 'teacher' : 'student';
       const defaultUni = Object.keys(UNIVERSITY_CATALOG)[0];
-      const university = raw.university || (raw.school && UNIVERSITY_CATALOG[raw.school] ? raw.school : defaultUni);
+      const university = (raw.university && UNIVERSITY_CATALOG[raw.university]) ? raw.university : defaultUni;
       const faculties = Object.keys(UNIVERSITY_CATALOG[university] || {});
-      const faculty = raw.faculty || faculties[0] || '';
-      const facultyData = (UNIVERSITY_CATALOG[university] && UNIVERSITY_CATALOG[university][faculty]) || { majors: [], departments: [] };
+      const faculty = faculties.includes(raw.faculty) ? raw.faculty : (faculties[0] || '');
+      const fMeta = (UNIVERSITY_CATALOG[university] && UNIVERSITY_CATALOG[university][faculty]) || { majors: [], departments: [] };
 
       return {
         id: key,
         schemaVersion: 2,
         firstName: raw.firstName || '',
         lastName: raw.lastName || '',
-        role: normalizedRole,
+        role: raw.role === 'teacher' ? 'teacher' : 'student',
         university,
         faculty,
-        department: raw.department || facultyData.departments[0] || '',
-        major: raw.major || facultyData.majors[0] || '',
+        department: raw.department || fMeta.departments[0] || '',
+        major: raw.major || fMeta.majors[0] || '',
         stage: raw.stage || 'Bakalavr',
         course: raw.course || '1',
         academicGroup: raw.academicGroup || '',
@@ -516,68 +503,25 @@
         position: raw.position || 'Katta o‘qituvchi',
         subjects: raw.subjects || 'Umumiy fizika',
         academicDegree: raw.academicDegree || '',
-        legacyGrade: raw.grade || raw.legacyGrade || '',
         points: raw.points ?? 0,
-        completed: raw.completed ?? 0,
-        avg: raw.avg ?? 0
+        completed: raw.completed ?? 0
       };
     }
 
     function isProfileComplete(u) {
       if (!u || !u.firstName || !u.lastName || !u.university || !u.faculty) return false;
-      if (u.role === 'teacher') {
-        return Boolean(u.department && u.position && u.subjects);
-      }
+      if (u.role === 'teacher') return Boolean(u.department && u.position && u.subjects);
       return Boolean(u.major && u.stage && u.course && u.academicGroup);
     }
 
-    const usersMap = loadUsersMap();
-    const existingUser = migrateUserRecord(usersMap[sessionKey], sessionKey);
+    const existingUser = migrateUserRecord(loadUsersMap()[sessionKey], sessionKey);
     const defaultUni = Object.keys(UNIVERSITY_CATALOG)[0];
     const defaultFac = Object.keys(UNIVERSITY_CATALOG[defaultUni])[0];
     const defaultFacObj = UNIVERSITY_CATALOG[defaultUni][defaultFac];
-
-    function loadSharedTests() {
-      try {
-        return JSON.parse(localStorage.getItem('physai_shared_tests_v1') || 'null') || DEFAULT_PUBLISHED_TESTS;
-      } catch {
-        return DEFAULT_PUBLISHED_TESTS;
-      }
-    }
-
-    function saveSharedTests(list) {
-      localStorage.setItem('physai_shared_tests_v1', JSON.stringify(list));
-    }
-
-    function loadSharedQuestions() {
-      try {
-        return JSON.parse(localStorage.getItem('physai_shared_questions_v1') || 'null') || DEFAULT_QUESTIONS;
-      } catch {
-        return DEFAULT_QUESTIONS;
-      }
-    }
-
-    function saveSharedQuestions(list) {
-      localStorage.setItem('physai_shared_questions_v1', JSON.stringify(list));
-    }
-
-    function loadSharedSubmissions() {
-      try {
-        return JSON.parse(localStorage.getItem('physai_shared_submissions_v1') || '[]');
-      } catch {
-        return [];
-      }
-    }
-
-    function saveSharedSubmissions(list) {
-      localStorage.setItem('physai_shared_submissions_v1', JSON.stringify(list));
-    }
-
     const initialRole = existingUser?.role || 'student';
 
     const state = {
       sessionKey,
-      catalog: UNIVERSITY_CATALOG,
       isRegistered: Boolean(existingUser && isProfileComplete(existingUser)),
       editingProfile: false,
       formRole: initialRole,
@@ -600,57 +544,25 @@
         position: 'Katta o‘qituvchi',
         subjects: 'Umumiy fizika',
         academicDegree: '',
-        legacyGrade: '',
         points: 0,
-        completed: 0,
-        avg: 0
+        completed: 0
       },
       tab: initialRole === 'teacher' ? 't_dashboard' : 'dashboard',
       questions: loadSharedQuestions(),
       publishedTests: loadSharedTests(),
       submissions: loadSharedSubmissions(),
-      history: JSON.parse(localStorage.getItem('physai_html_h_' + sessionKey) || '[]'),
-      labTasks: [
-        { id: 'lt1', title: 'Erkin tushish va g tezlanishni aniqlash', labId: 'free-fall', group: 'FIZ-21-01', deadline: '2026-12-08', submitted: false, note: '' },
-        { id: 'lt2', title: 'Om qonuni zanjirini yig‘ish va tahlil qilish', labId: 'ohms-law', group: 'FIZ-21-01', deadline: '2026-12-12', submitted: false, note: '' }
-      ],
-      independentTasks: [
-        { id: 'it1', title: 'Nyuton qonunlari bo‘yicha 8 ta masala yechish', topic: 'Mexanika', group: 'FIZ-21-01', deadline: '2026-12-10', completed: false, report: '' }
-      ],
-      materials: [
-        { id: 'm1', title: 'Kinematika va dinamika asoslari (Ma’ruza matni)', subject: 'Umumiy fizika', faculty: 'Fizika fakulteti', type: 'PDF / Konspekt' },
-        { id: 'm2', title: 'Elektrodinamika va optika formulalar to‘plami', subject: 'Umumiy fizika', faculty: 'Fizika fakulteti', type: 'Uslubiy qo‘llanma' }
-      ],
       activeLab: 'free-fall',
       labRunning: true,
       labParams: { h: 50, g: 9.8, f: 30, m: 5, mu: 0.2, l: 1.5, u: 12, r: 4, mode: 'series', r1: 6, r2: 6, angle: 40, n2: 1.33 },
       quiz: { active: false, testId: null, idx: 0, answers: {}, submitted: false },
-      chat: [{ sender: 'system', text: 'Assalomu alaykum! PhysAI Repetitor tayyor. Formulalar, masalalar va xatolar tahlili bo‘yicha savol bering.' }],
-      editingQuestionId: null,
-      editingTestId: null,
+      chat: [{ sender: 'system', text: 'Assalomu alaykum! Men PhysAI Repetitoriman. Fizika qonunlari, formulalar va masalalarni tushunishga yordam beraman.' }],
+      aiLoading: false,
       selectedBankIds: [],
       aiDraftMsg: '',
       importMsg: ''
     };
 
     let animTimer = null;
-
-    // Markaziy Rol Tekshiruvi (RBAC)
-    function canAccessTab(tabId) {
-      const role = state.currentUser?.role;
-      if (role === 'teacher') return TEACHER_TABS.includes(tabId);
-      return STUDENT_TABS.includes(tabId);
-    }
-
-    function guardAction(requiredRole, actionName) {
-      if (state.currentUser?.role !== requiredRole) {
-        state.securityNotice = `Xavfsizlik cheklovi: "${actionName}" amali faqat ${requiredRole === 'teacher' ? 'Professor-o‘qituvchi' : 'Talaba'} roli uchun ruxsat etilgan.`;
-        render();
-        return false;
-      }
-      state.securityNotice = '';
-      return true;
-    }
 
     function saveAllData() {
       const map = loadUsersMap();
@@ -659,43 +571,46 @@
       saveSharedQuestions(state.questions);
       saveSharedTests(state.publishedTests);
       saveSharedSubmissions(state.submissions);
-      localStorage.setItem('physai_html_h_' + state.sessionKey, JSON.stringify(state.history));
     }
 
     function getFullName(u = state.currentUser) {
       return `${u.firstName || ''} ${u.lastName || ''}`.trim() || 'Foydalanuvchi';
     }
 
-    function getFacultiesForUni(uniName) {
-      return Object.keys(state.catalog[uniName] || {});
+    function canAccessTab(tabId) {
+      return state.currentUser?.role === 'teacher' ? TEACHER_TABS.includes(tabId) : STUDENT_TABS.includes(tabId);
     }
 
-    function getFacultyMeta(uniName, facName) {
-      return (state.catalog[uniName] && state.catalog[uniName][facName]) || { majors: [], departments: [] };
+    function guardAction(requiredRole, label) {
+      if (state.currentUser?.role !== requiredRole) {
+        state.securityNotice = `Ruxsat berilmadi: "${label}" faqat ${requiredRole === 'teacher' ? 'Professor-o‘qituvchi' : 'Talaba'} roli uchun.`;
+        render();
+        return false;
+      }
+      state.securityNotice = '';
+      return true;
     }
 
     function onUniChange(newUni) {
-      const facs = getFacultiesForUni(newUni);
-      const nextFac = facs[0] || '';
-      const meta = getFacultyMeta(newUni, nextFac);
+      const facs = Object.keys(UNIVERSITY_CATALOG[newUni] || {});
+      const fac = facs[0] || '';
+      const meta = (UNIVERSITY_CATALOG[newUni] && UNIVERSITY_CATALOG[newUni][fac]) || { majors: [], departments: [] };
       state.currentUser.university = newUni;
-      state.currentUser.faculty = nextFac;
+      state.currentUser.faculty = fac;
       state.currentUser.major = meta.majors[0] || '';
       state.currentUser.department = meta.departments[0] || '';
-      state.formError = '';
       render();
     }
 
     function onFacultyChange(newFac) {
-      const meta = getFacultyMeta(state.currentUser.university, newFac);
+      const meta = (UNIVERSITY_CATALOG[state.currentUser.university] && UNIVERSITY_CATALOG[state.currentUser.university][newFac]) || { majors: [], departments: [] };
       state.currentUser.faculty = newFac;
       state.currentUser.major = meta.majors[0] || '';
       state.currentUser.department = meta.departments[0] || '';
-      state.formError = '';
       render();
     }
 
-    async function handleProfileSubmit(e) {
+    function handleProfileSubmit(e) {
       e.preventDefault();
       const firstName = document.getElementById('profFirstName').value.trim();
       const lastName = document.getElementById('profLastName').value.trim();
@@ -703,83 +618,51 @@
       const faculty = document.getElementById('profFaculty').value.trim();
       const role = state.editingProfile ? state.currentUser.role : state.formRole;
 
-      if (!firstName || !lastName) {
-        state.formError = 'Ism va familiyani kiritish majburiy.';
-        render();
-        return;
-      }
-      if (!university || !faculty) {
-        state.formError = 'Universitet va fakultetni tanlash majburiy.';
+      if (!firstName || !lastName || !university || !faculty) {
+        state.formError = 'Majburiy maydonlarni to‘ldiring.';
         render();
         return;
       }
 
-      let payloadFields = {};
+      let extra = {};
       if (role === 'student') {
-        const department = (document.getElementById('profDepartment')?.value || '').trim();
         const major = document.getElementById('profMajor').value.trim();
+        const department = (document.getElementById('profDepartment')?.value || '').trim();
         const stage = document.getElementById('profStage').value.trim();
         const course = document.getElementById('profCourse').value.trim();
         const academicGroup = document.getElementById('profGroup').value.trim();
         const studentId = document.getElementById('profStudentId').value.trim();
-
         if (!major || !stage || !course || !academicGroup) {
-          state.formError = 'Ta’lim yo‘nalishi, bosqichi, kursi va akademik guruhni to‘ldirish majburiy.';
+          state.formError = 'Yo‘nalish, bosqich, kurs va akademik guruhni kiriting.';
           render();
           return;
         }
-        payloadFields = { department, major, stage, course, academicGroup, studentId };
+        extra = { major, department, stage, course, academicGroup, studentId };
       } else {
         const department = document.getElementById('profTeacherDept').value.trim();
         const position = document.getElementById('profPosition').value.trim();
         const subjects = document.getElementById('profSubjects').value.trim();
         const academicDegree = document.getElementById('profDegree').value.trim();
-
         if (!department || !position || !subjects) {
-          state.formError = 'Professor-o‘qituvchi uchun kafedra, lavozim va o‘qitadigan fanlarni kiritish majburiy.';
+          state.formError = 'Kafedra, lavozim va o‘qitadigan fanlarni kiriting.';
           render();
           return;
         }
-
         if (!state.editingProfile) {
-          const inviteCode = document.getElementById('profInviteCode').value.trim();
-          if (inviteCode !== window.PHYSAI_CONFIG.teacherInviteCode) {
-            state.formError = 'Professor-o‘qituvchi huquqi uchun taklif kodi noto‘g‘ri. (Sinov kodi: PHYSAITEACH2026)';
+          const code = document.getElementById('profInviteCode').value.trim();
+          if (code !== window.PHYSAI_CONFIG.teacherInviteCode) {
+            state.formError = 'Taklif kodi noto‘g‘ri. (Kod: PHYSAITEACH2026)';
             render();
             return;
           }
         }
-        payloadFields = { department, position, subjects, academicDegree };
+        extra = { department, position, subjects, academicDegree };
       }
 
-      state.currentUser = {
-        ...state.currentUser,
-        id: state.sessionKey,
-        schemaVersion: 2,
-        firstName,
-        lastName,
-        role,
-        university,
-        faculty,
-        ...payloadFields
-      };
-
-      if (window.PHYSAI_CONFIG.apiBaseUrl) {
-        try {
-          await fetch(window.PHYSAI_CONFIG.apiBaseUrl + '/api/profile/university', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ initData: tgCtx.initData, profile: state.currentUser })
-          });
-        } catch (err) {
-          console.warn('Backend profil sinxronizatsiyasi:', err);
-        }
-      }
-
+      state.currentUser = { ...state.currentUser, id: state.sessionKey, firstName, lastName, role, university, faculty, ...extra };
       state.isRegistered = true;
       state.editingProfile = false;
       state.formError = '';
-      state.securityNotice = '';
       state.tab = role === 'teacher' ? 't_dashboard' : 'dashboard';
       saveAllData();
       render();
@@ -797,12 +680,9 @@
       const isEditing = state.editingProfile;
       const activeRole = isEditing ? u.role : state.formRole;
       const isTeacher = activeRole === 'teacher';
-
-      const uniList = Object.keys(state.catalog);
-      if (!state.catalog[u.university] && uniList.length) u.university = uniList[0];
-      const facList = getFacultiesForUni(u.university);
-      if (!facList.includes(u.faculty)) u.faculty = facList[0] || '';
-      const facMeta = getFacultyMeta(u.university, u.faculty);
+      const uniList = Object.keys(UNIVERSITY_CATALOG);
+      const facList = Object.keys(UNIVERSITY_CATALOG[u.university] || {});
+      const facMeta = (UNIVERSITY_CATALOG[u.university] && UNIVERSITY_CATALOG[u.university][u.faculty]) || { majors: [], departments: [] };
 
       document.getElementById('root').innerHTML = `
         <div class="onboarding-wrap">
@@ -810,136 +690,53 @@
             <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem;">
               <div class="brand-icon">⚛️</div>
               <div>
-                <h2 style="font-size:1.3rem;font-weight:800;">${isEditing ? 'Universitet profilini tahrirlash' : 'PhysAI — Universitet profili'}</h2>
-                <p style="font-size:0.82rem;color:var(--slate-400);">${isEditing ? 'Ma’lumotlaringizni yangilang va saqlang' : 'Talaba yoki Professor-o‘qituvchi sifatida kiring'}</p>
+                <h2 style="font-size:1.25rem;font-weight:800;">${isEditing ? 'Profilni tahrirlash' : 'PhysAI — Ro‘yxatdan o‘tish'}</h2>
+                <p style="font-size:0.8rem;color:var(--slate-400);">Urganch davlat pedagogika instituti</p>
               </div>
             </div>
-
-            ${state.formError ? `<div style="background:rgba(239,68,68,0.14);border:1px solid rgba(239,68,68,0.4);color:#fca5a5;padding:0.7rem 0.85rem;border-radius:10px;margin-bottom:1rem;font-size:0.85rem;">${state.formError}</div>` : ''}
-
-            <form onsubmit="handleProfileSubmit(event)" style="display:flex;flex-direction:column;gap:0.85rem;">
+            ${state.formError ? `<div style="background:rgba(239,68,68,0.14);border:1px solid rgba(239,68,68,0.4);color:#fca5a5;padding:0.65rem 0.8rem;border-radius:10px;margin-bottom:0.9rem;font-size:0.84rem;">${state.formError}</div>` : ''}
+            <form onsubmit="handleProfileSubmit(event)" style="display:flex;flex-direction:column;gap:0.8rem;">
               <div>
                 <label class="field-label">Kim sifatida kirasiz?</label>
-                ${isEditing ? `
-                  <div style="background:var(--navy-950);border:1px solid var(--border);border-radius:10px;padding:0.65rem 0.85rem;display:flex;justify-content:space-between;align-items:center;">
-                    <strong>${isTeacher ? '👨‍🏫 Professor-o‘qituvchi' : '🎓 Talaba'}</strong>
-                    <span class="badge">Rol o‘zgartirilmaydi</span>
-                  </div>
-                ` : `
-                  <div class="role-choice">
-                    <button type="button" class="${!isTeacher ? 'active' : ''}" onclick="state.formRole='student';state.formError='';render()">🎓 Talaba</button>
-                    <button type="button" class="${isTeacher ? 'active' : ''}" onclick="state.formRole='teacher';state.formError='';render()">👨‍🏫 Professor-o‘qituvchi</button>
-                  </div>
-                `}
+                ${isEditing
+                  ? `<div style="background:var(--navy-950);border:1px solid var(--border);border-radius:10px;padding:0.65rem 0.85rem;display:flex;justify-content:space-between;"><strong>${isTeacher ? '👨‍🏫 Professor-o‘qituvchi' : '🎓 Talaba'}</strong><span class="badge">Rol o‘zgarmaydi</span></div>`
+                  : `<div class="role-choice"><button type="button" class="${!isTeacher?'active':''}" onclick="state.formRole='student';render()">🎓 Talaba</button><button type="button" class="${isTeacher?'active':''}" onclick="state.formRole='teacher';render()">👨‍🏫 Professor-o‘qituvchi</button></div>`}
               </div>
-
-              <div class="grid-2" style="gap:0.75rem;margin-bottom:0;">
-                <div>
-                  <label class="field-label" for="profFirstName">Ism *</label>
-                  <input id="profFirstName" class="input" placeholder="Ismingiz" value="${u.firstName || ''}" required />
-                </div>
-                <div>
-                  <label class="field-label" for="profLastName">Familiya *</label>
-                  <input id="profLastName" class="input" placeholder="Familiyangiz" value="${u.lastName || ''}" required />
-                </div>
+              <div class="grid-2" style="gap:0.7rem;margin-bottom:0;">
+                <div><label class="field-label">Ism *</label><input id="profFirstName" class="input" value="${u.firstName||''}" required /></div>
+                <div><label class="field-label">Familiya *</label><input id="profLastName" class="input" value="${u.lastName||''}" required /></div>
               </div>
-
-              <div class="grid-2" style="gap:0.75rem;margin-bottom:0;">
-                <div>
-                  <label class="field-label" for="profUniversity">Universitet *</label>
-                  <select id="profUniversity" class="select" onchange="onUniChange(this.value)">
-                    ${uniList.map((uni) => `<option value="${uni}" ${u.university === uni ? 'selected' : ''}>${uni}</option>`).join('')}
-                  </select>
-                </div>
-                <div>
-                  <label class="field-label" for="profFaculty">Fakultet *</label>
-                  <select id="profFaculty" class="select" onchange="onFacultyChange(this.value)">
-                    ${facList.map((fac) => `<option value="${fac}" ${u.faculty === fac ? 'selected' : ''}>${fac}</option>`).join('')}
-                  </select>
-                </div>
+              <div class="grid-2" style="gap:0.7rem;margin-bottom:0;">
+                <div><label class="field-label">Universitet *</label><select id="profUniversity" class="select" onchange="onUniChange(this.value)">${uniList.map(x=>`<option ${u.university===x?'selected':''}>${x}</option>`).join('')}</select></div>
+                <div><label class="field-label">Fakultet *</label><select id="profFaculty" class="select" onchange="onFacultyChange(this.value)">${facList.map(x=>`<option ${u.faculty===x?'selected':''}>${x}</option>`).join('')}</select></div>
               </div>
-
               ${!isTeacher ? `
-                <div class="grid-2" style="gap:0.75rem;margin-bottom:0;">
-                  <div>
-                    <label class="field-label" for="profMajor">Ta’lim yo‘nalishi *</label>
-                    <select id="profMajor" class="select">
-                      ${(facMeta.majors.length ? facMeta.majors : [u.major || 'Fizika']).map((m) => `<option value="${m}" ${u.major === m ? 'selected' : ''}>${m}</option>`).join('')}
-                    </select>
-                  </div>
-                  <div>
-                    <label class="field-label" for="profDepartment">Kafedra (zarur bo‘lsa)</label>
-                    <select id="profDepartment" class="select">
-                      <option value="">Tanlanmagan</option>
-                      ${facMeta.departments.map((d) => `<option value="${d}" ${u.department === d ? 'selected' : ''}>${d}</option>`).join('')}
-                    </select>
-                  </div>
+                <div class="grid-2" style="gap:0.7rem;margin-bottom:0;">
+                  <div><label class="field-label">Ta’lim yo‘nalishi *</label><select id="profMajor" class="select">${(facMeta.majors||[]).map(m=>`<option ${u.major===m?'selected':''}>${m}</option>`).join('')}</select></div>
+                  <div><label class="field-label">Kafedra (zarur bo‘lsa)</label><select id="profDepartment" class="select"><option value="">Tanlanmagan</option>${(facMeta.departments||[]).map(d=>`<option ${u.department===d?'selected':''}>${d}</option>`).join('')}</select></div>
                 </div>
-
-                <div class="grid-2" style="gap:0.75rem;margin-bottom:0;">
-                  <div>
-                    <label class="field-label" for="profStage">Ta’lim bosqichi *</label>
-                    <select id="profStage" class="select">
-                      ${['Bakalavr', 'Magistratura', 'Doktorantura'].map((st) => `<option value="${st}" ${u.stage === st ? 'selected' : ''}>${st}</option>`).join('')}
-                    </select>
-                  </div>
-                  <div>
-                    <label class="field-label" for="profCourse">Kurs *</label>
-                    <select id="profCourse" class="select">
-                      ${['1', '2', '3', '4', '5+'].map((c) => `<option value="${c}" ${String(u.course) === c ? 'selected' : ''}>${c}-kurs</option>`).join('')}
-                    </select>
-                  </div>
+                <div class="grid-2" style="gap:0.7rem;margin-bottom:0;">
+                  <div><label class="field-label">Ta’lim bosqichi *</label><select id="profStage" class="select">${['Bakalavr','Magistratura','Doktorantura'].map(s=>`<option ${u.stage===s?'selected':''}>${s}</option>`).join('')}</select></div>
+                  <div><label class="field-label">Kurs *</label><select id="profCourse" class="select">${['1','2','3','4','5+'].map(c=>`<option value="${c}" ${String(u.course)===c?'selected':''}>${c}-kurs</option>`).join('')}</select></div>
                 </div>
-
-                <div class="grid-2" style="gap:0.75rem;margin-bottom:0;">
-                  <div>
-                    <label class="field-label" for="profGroup">Akademik guruh *</label>
-                    <input id="profGroup" class="input" placeholder="Masalan: FIZ-21-01" value="${u.academicGroup || ''}" required />
-                  </div>
-                  <div>
-                    <label class="field-label" for="profStudentId">Talaba ID (ixtiyoriy)</label>
-                    <input id="profStudentId" class="input" placeholder="Masalan: 3122410012" value="${u.studentId || ''}" />
-                  </div>
+                <div class="grid-2" style="gap:0.7rem;margin-bottom:0;">
+                  <div><label class="field-label">Akademik guruh *</label><input id="profGroup" class="input" placeholder="FIZ-21-01" value="${u.academicGroup||''}" required /></div>
+                  <div><label class="field-label">Talaba ID (ixtiyoriy)</label><input id="profStudentId" class="input" value="${u.studentId||''}" /></div>
                 </div>
               ` : `
-                <div class="grid-2" style="gap:0.75rem;margin-bottom:0;">
-                  <div>
-                    <label class="field-label" for="profTeacherDept">Kafedra *</label>
-                    <select id="profTeacherDept" class="select">
-                      ${(facMeta.departments.length ? facMeta.departments : [u.department || 'Fizika kafedrasi']).map((d) => `<option value="${d}" ${u.department === d ? 'selected' : ''}>${d}</option>`).join('')}
-                    </select>
-                  </div>
-                  <div>
-                    <label class="field-label" for="profPosition">Lavozim *</label>
-                    <select id="profPosition" class="select">
-                      ${['Assistent', 'O‘qituvchi', 'Katta o‘qituvchi', 'Dotsent', 'Professor', 'Kafedra mudiri'].map((pos) => `<option value="${pos}" ${u.position === pos ? 'selected' : ''}>${pos}</option>`).join('')}
-                    </select>
-                  </div>
+                <div class="grid-2" style="gap:0.7rem;margin-bottom:0;">
+                  <div><label class="field-label">Kafedra *</label><select id="profTeacherDept" class="select">${(facMeta.departments||[]).map(d=>`<option ${u.department===d?'selected':''}>${d}</option>`).join('')}</select></div>
+                  <div><label class="field-label">Lavozim *</label><select id="profPosition" class="select">${['Assistent','O‘qituvchi','Katta o‘qituvchi','Dotsent','Professor','Kafedra mudiri'].map(p=>`<option ${u.position===p?'selected':''}>${p}</option>`).join('')}</select></div>
                 </div>
-
-                <div class="grid-2" style="gap:0.75rem;margin-bottom:0;">
-                  <div>
-                    <label class="field-label" for="profSubjects">O‘qitadigan fanlari *</label>
-                    <input id="profSubjects" class="input" placeholder="Masalan: Mexanika, Elektrodinamika" value="${u.subjects || ''}" required />
-                  </div>
-                  <div>
-                    <label class="field-label" for="profDegree">Ilmiy daraja (ixtiyoriy)</label>
-                    <input id="profDegree" class="input" placeholder="Masalan: PhD, f.-m.f.n., DSc" value="${u.academicDegree || ''}" />
-                  </div>
+                <div class="grid-2" style="gap:0.7rem;margin-bottom:0;">
+                  <div><label class="field-label">O‘qitadigan fanlari *</label><input id="profSubjects" class="input" value="${u.subjects||'Umumiy fizika'}" required /></div>
+                  <div><label class="field-label">Ilmiy daraja (ixtiyoriy)</label><input id="profDegree" class="input" value="${u.academicDegree||''}" /></div>
                 </div>
-
-                ${!isEditing ? `
-                  <div>
-                    <label class="field-label" for="profInviteCode">Professor-o‘qituvchi taklif kodi *</label>
-                    <input id="profInviteCode" class="input" type="password" placeholder="Taklif kodini kiriting" required />
-                    <small style="color:var(--slate-400);font-size:0.75rem;">Sinov taklif kodi: <b>PHYSAITEACH2026</b></small>
-                  </div>
-                ` : ''}
+                ${!isEditing ? `<div><label class="field-label">Taklif kodi *</label><input id="profInviteCode" type="password" class="input" required /><small style="color:var(--slate-400);font-size:0.74rem;">Sinov kodi: <b>PHYSAITEACH2026</b></small></div>` : ''}
               `}
-
-              <div style="display:flex;gap:0.65rem;margin-top:0.4rem;flex-wrap:wrap;">
-                ${isEditing ? `<button type="button" class="btn btn-outline" style="flex:1;" onclick="state.editingProfile=false;state.formError='';render()">Bekor qilish</button>` : ''}
-                <button type="submit" class="btn btn-primary" style="flex:2;">${isEditing ? 'Saqlash' : 'Ro‘yxatdan o‘tish va kirish →'}</button>
+              <div style="display:flex;gap:0.6rem;margin-top:0.35rem;">
+                ${isEditing ? `<button type="button" class="btn btn-outline" style="flex:1;" onclick="state.editingProfile=false;render()">Bekor qilish</button>` : ''}
+                <button type="submit" class="btn btn-primary" style="flex:2;">${isEditing ? 'Saqlash' : 'Kirish →'}</button>
               </div>
             </form>
           </div>
@@ -953,12 +750,7 @@
     }
 
     function navigate(tab) {
-      if (!canAccessTab(tab)) {
-        state.securityNotice = 'Sizning rolingiz ushbu bo‘limga kirish huquqiga ega emas.';
-        state.tab = state.currentUser.role === 'teacher' ? 't_dashboard' : 'dashboard';
-        render();
-        return;
-      }
+      if (!canAccessTab(tab)) return;
       state.securityNotice = '';
       state.tab = tab;
       state.quiz.active = false;
@@ -970,7 +762,6 @@
     function renderShell(mainHtml) {
       const u = state.currentUser;
       const isTeacher = u.role === 'teacher';
-
       const navItems = isTeacher
         ? [
             ['t_dashboard', '📊 Boshqaruv paneli'],
@@ -979,12 +770,12 @@
             ['t_my_tests', '🗂 Testlarim'],
             ['t_assign_test', '🎯 Test joylashtirish'],
             ['t_labs', '🔬 Laboratoriya topshiriqlari'],
-            ['t_independent', '📖 Mustaqil ta’lim topshiriqlari'],
+            ['t_independent', '📖 Mustaqil ta’lim'],
             ['t_students', '🎓 Talabalar'],
-            ['t_groups', '👥 Akademik guruhlar'],
+            ['t_groups', '👥 Guruhlar'],
             ['t_grading', '✅ Natijalar va baholash'],
             ['t_stats', '📈 Statistika'],
-            ['t_materials', '📤 O‘quv materiallarini yuklash']
+            ['t_materials', '📤 Materiallar']
           ]
         : [
             ['dashboard', '📊 Talaba paneli'],
@@ -993,242 +784,124 @@
             ['tutor', '🤖 AI Repetitor']
           ];
 
-      const noticeBanner = state.securityNotice
-        ? `<div style="background:rgba(239,68,68,0.14);border:1px solid rgba(239,68,68,0.4);color:#fca5a5;padding:0.75rem 1rem;border-radius:12px;margin-bottom:1.1rem;font-size:0.86rem;">${state.securityNotice}</div>`
-        : '';
-
       document.getElementById('root').innerHTML = `
         <div class="mobile-topbar">
           <strong>⚛️ PhysAI</strong>
-          <div style="display:flex;gap:0.45rem;">
+          <div style="display:flex;gap:0.4rem;">
             <button class="btn btn-outline btn-sm" onclick="openProfileEditor()">✏️ Tahrirlash</button>
             <button class="btn btn-outline btn-sm" onclick="toggleMobileMenu()">Menyu</button>
           </div>
         </div>
         <div id="overlay" class="overlay" onclick="toggleMobileMenu()"></div>
-
         <div class="app-shell">
           <aside id="sidebar" class="sidebar">
             <div>
-              <div class="brand">
-                <div class="brand-icon">⚛️</div>
-                <div>
-                  <h1>PhysAI</h1>
-                  <span>Learn Physics. Think Smarter.</span>
-                </div>
-              </div>
-              <nav class="nav-list">
-                ${navItems.map(([id, label]) => `<button class="nav-btn ${state.tab === id ? 'active' : ''}" onclick="navigate('${id}')">${label}</button>`).join('')}
-              </nav>
+              <div class="brand"><div class="brand-icon">⚛️</div><div><h1>PhysAI</h1><span>UrDPI Fizika Platformasi</span></div></div>
+              <nav class="nav-list">${navItems.map(([id, label]) => `<button class="nav-btn ${state.tab === id ? 'active' : ''}" onclick="navigate('${id}')">${label}</button>`).join('')}</nav>
             </div>
-
             <div class="profile-box">
               <div class="profile-name">${getFullName(u)}</div>
-              <div class="profile-sub">${isTeacher ? `${u.position || 'Professor-o‘qituvchi'} • ${u.department || ''}` : `${u.stage || ''} • ${u.course || ''}-kurs • ${u.academicGroup || ''}`}</div>
-              <button class="btn btn-outline btn-sm" style="width:100%;margin-top:0.65rem;" onclick="openProfileEditor()">✏️ Profilni tahrirlash</button>
+              <div class="profile-sub">${isTeacher ? `${u.position} • ${u.department}` : `${u.stage} • ${u.course}-kurs • ${u.academicGroup}`}</div>
+              <button class="btn btn-outline btn-sm" style="width:100%;margin-top:0.6rem;" onclick="openProfileEditor()">✏️ Profilni tahrirlash</button>
             </div>
           </aside>
-
-          <main class="main-area">
-            ${noticeBanner}
-            ${mainHtml}
-          </main>
+          <main class="main-area">${state.securityNotice ? `<div style="background:rgba(239,68,68,0.14);border:1px solid rgba(239,68,68,0.4);color:#fca5a5;padding:0.7rem 0.9rem;border-radius:10px;margin-bottom:1rem;">${state.securityNotice}</div>` : ''}${mainHtml}</main>
         </div>
       `;
     }
-
-    // ==================== TALABA BO'LIMLARI ====================
 
     function renderStudentDashboard() {
       const me = state.currentUser;
       const openTests = state.publishedTests.filter((t) => t.status === 'open');
       const mySubs = state.submissions.filter((s) => s.studentId === state.sessionKey);
-      const avgPct = mySubs.length
-        ? Math.round(mySubs.reduce((a, b) => a + b.percent, 0) / mySubs.length)
-        : 0;
-
       renderShell(`
         <div class="page-header">
-          <div>
-            <h2 class="page-title">Xush kelibsiz, ${getFullName(me)}!</h2>
-            <p class="page-subtitle">${me.university} • ${me.faculty} • ${me.major} (${me.stage}, ${me.course}-kurs, ${me.academicGroup})</p>
-          </div>
-          <span class="badge">🎓 Talaba akkaunti</span>
+          <div><h2 class="page-title">Xush kelibsiz, ${getFullName(me)}!</h2><p class="page-subtitle">${me.university} • ${me.faculty} • ${me.academicGroup}</p></div>
+          <span class="badge">🎓 Talaba</span>
         </div>
-
         <div class="grid-4">
-          <div class="card"><div style="color:var(--slate-400);font-size:0.8rem;">To‘plangan XP</div><div style="font-size:1.8rem;font-weight:800;color:var(--cyan-400);">${me.points || 0} XP</div></div>
+          <div class="card"><div style="color:var(--slate-400);font-size:0.8rem;">XP ball</div><div style="font-size:1.8rem;font-weight:800;color:var(--cyan-400);">${me.points || 0} XP</div></div>
           <div class="card"><div style="color:var(--slate-400);font-size:0.8rem;">Ochiq testlar</div><div style="font-size:1.8rem;font-weight:800;">${openTests.length} ta</div></div>
-          <div class="card"><div style="color:var(--slate-400);font-size:0.8rem;">Topshirilgan testlar</div><div style="font-size:1.8rem;font-weight:800;">${mySubs.length} ta</div></div>
-          <div class="card"><div style="color:var(--slate-400);font-size:0.8rem;">O‘rtacha natija</div><div style="font-size:1.8rem;font-weight:800;">${avgPct}%</div></div>
+          <div class="card"><div style="color:var(--slate-400);font-size:0.8rem;">Ishlangan testlar</div><div style="font-size:1.8rem;font-weight:800;">${mySubs.length} ta</div></div>
+          <div class="card"><div style="color:var(--slate-400);font-size:0.8rem;">Savollar bazasi</div><div style="font-size:1.8rem;font-weight:800;">${state.questions.length} ta</div></div>
         </div>
-
-        <div class="grid-2">
-          <div class="card">
-            <div class="card-title">O‘qituvchi joylashtirgan testlar (Oraliq / Yakuniy / Mavzu)</div>
-            ${openTests.length ? openTests.map((t) => `
-              <div style="background:var(--navy-950);padding:0.85rem;border-radius:10px;border:1px solid var(--border);margin-bottom:0.7rem;">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
-                  <strong>${t.title}</strong>
-                  <span class="badge">${t.controlType}</span>
-                </div>
-                <div style="font-size:0.78rem;color:var(--slate-400);margin:0.35rem 0 0.65rem;">
-                  Fan: ${t.subject} • Guruh: ${t.academicGroup} • Davomiyligi: ${t.durationMin} daqiqa
-                </div>
-                <button class="btn btn-primary btn-sm" onclick="startStudentTest('${t.id}')">Testni ishlash →</button>
-              </div>
-            `).join('') : '<p style="color:var(--slate-400);">Hozircha ochiq testlar yo‘q.</p>'}
-          </div>
-
-          <div>
-            <div class="card" style="margin-bottom:1.1rem;">
-              <div class="card-title">Laboratoriya va mustaqil ishlar</div>
-              ${state.labTasks.map((lt) => `
-                <div style="display:flex;justify-content:space-between;align-items:center;background:var(--navy-950);padding:0.7rem;border-radius:10px;border:1px solid var(--border);margin-bottom:0.5rem;">
-                  <div><strong>${lt.title}</strong><div style="font-size:0.75rem;color:var(--slate-400);">Guruh: ${lt.group} • Muddat: ${lt.deadline}</div></div>
-                  <button class="btn btn-outline btn-sm" onclick="openStudentLab('${lt.labId}')">Bajarish</button>
-                </div>
-              `).join('')}
-              ${state.independentTasks.map((it) => `
-                <div style="display:flex;justify-content:space-between;align-items:center;background:var(--navy-950);padding:0.7rem;border-radius:10px;border:1px solid var(--border);margin-bottom:0.5rem;">
-                  <div><strong>${it.title}</strong><div style="font-size:0.75rem;color:var(--slate-400);">Bo‘lim: ${it.topic} • Muddat: ${it.deadline}</div></div>
-                  <span class="badge ${it.completed ? 'badge-success' : 'badge-warn'}">${it.completed ? 'Topshirilgan' : 'Kutilmoqda'}</span>
-                </div>
-              `).join('')}
-            </div>
-
-            <div class="card">
-              <div class="card-title">O‘quv materiallari</div>
-              ${state.materials.map((m) => `
-                <div style="padding:0.65rem 0.75rem;background:var(--navy-950);border:1px solid var(--border);border-radius:10px;margin-bottom:0.5rem;">
-                  <strong>${m.title}</strong>
-                  <div style="font-size:0.75rem;color:var(--cyan-400);">${m.subject} • ${m.type}</div>
-                </div>
-              `).join('')}
-            </div>
-          </div>
+        <div class="card">
+          <div class="card-title">O‘qituvchi joylashtirgan testlar</div>
+          ${openTests.map((t) => `<div style="display:flex;justify-content:space-between;align-items:center;background:var(--navy-950);padding:0.8rem;border-radius:10px;border:1px solid var(--border);margin-bottom:0.6rem;gap:0.6rem;flex-wrap:wrap;"><div><b>${t.title}</b><div style="font-size:0.78rem;color:var(--slate-400);">${t.controlType} • ${t.subject} • ${t.durationMin} daqiqa</div></div><button class="btn btn-primary btn-sm" onclick="startStudentTest('${t.id}')">Testni ishlash →</button></div>`).join('') || '<p style="color:var(--slate-400);">Hozircha testlar yo‘q.</p>'}
         </div>
       `);
     }
 
     function startStudentTest(testId) {
       if (!guardAction('student', 'Test ishlash')) return;
-      const testObj = state.publishedTests.find((t) => t.id === testId && t.status === 'open');
-      if (!testObj) return;
       state.tab = 'tests';
-      state.quiz = { active: true, testId: testObj.id, idx: 0, answers: {}, submitted: false, resultRecord: null };
+      state.quiz = { active: true, testId, idx: 0, answers: {}, submitted: false };
       render();
     }
 
     function renderStudentTests() {
-      if (!guardAction('student', 'Talaba testlari')) return;
+      if (!guardAction('student', 'Testlar')) return;
       const openTests = state.publishedTests.filter((t) => t.status === 'open');
       const mySubs = state.submissions.filter((s) => s.studentId === state.sessionKey);
 
       if (!state.quiz.active) {
         renderShell(`
-          <div class="page-header">
-            <div><h2 class="page-title">Fizika testlari va nazoratlar</h2><p class="page-subtitle">O‘qituvchi joylashtirgan testlar, oraliq va yakuniy nazoratlar</p></div>
-          </div>
-
+          <div class="page-header"><h2 class="page-title">Fizika testlari</h2></div>
           <div class="grid-2">
-            ${openTests.length ? openTests.map((t) => `
-              <div class="card">
-                <div class="card-title"><span>${t.title}</span><span class="badge">${t.controlType}</span></div>
-                <p style="font-size:0.84rem;color:var(--slate-300);margin-bottom:0.45rem;">Fakultet: <b>${t.faculty}</b> • Fan: <b>${t.subject}</b> • Guruh: <b>${t.academicGroup}</b></p>
-                <p style="font-size:0.8rem;color:var(--slate-400);margin-bottom:0.85rem;">Davomiyligi: ${t.durationMin} daqiqa • Savollar: ${t.questionCount} ta • Mezon: ${t.criteria}</p>
-                <button class="btn btn-primary" onclick="startStudentTest('${t.id}')">Testni boshlash →</button>
-              </div>
-            `).join('') : '<div class="card"><p style="color:var(--slate-400);">Hozircha faol testlar yo‘q.</p></div>'}
+            ${openTests.map((t) => `<div class="card"><div class="card-title"><span>${t.title}</span><span class="badge">${t.controlType}</span></div><p style="color:var(--slate-400);font-size:0.84rem;margin-bottom:0.8rem;">Guruh: ${t.academicGroup} • Davomiylik: ${t.durationMin} min</p><button class="btn btn-primary" onclick="startStudentTest('${t.id}')">Boshlash</button></div>`).join('')}
           </div>
-
-          <div class="card">
-            <div class="card-title">Mening test natijalarim</div>
-            ${mySubs.length ? `
-              <div class="table-wrap"><table>
-                <thead><tr><th>Sana</th><th>Test nomi</th><th>Ball</th><th>Foiz</th><th>Baho</th></tr></thead>
-                <tbody>${mySubs.map((s) => `<tr><td>${s.date}</td><td>${s.testTitle}</td><td><b>${s.score} / ${s.total}</b></td><td>${s.percent}%</td><td><span class="badge badge-success">${s.gradeLabel}</span></td></tr>`).join('')}</tbody>
-              </table></div>
-            ` : '<p style="color:var(--slate-400);">Siz hali test yakunlamagansiz.</p>'}
-          </div>
+          <div class="card"><div class="card-title">Mening natijalarim</div>${mySubs.length ? `<div class="table-wrap"><table><thead><tr><th>Sana</th><th>Test</th><th>Natija</th><th>Baho</th></tr></thead><tbody>${mySubs.map(s=>`<tr><td>${s.date}</td><td>${s.testTitle}</td><td><b>${s.score}/${s.total} (${s.percent}%)</b></td><td><span class="badge badge-success">${s.gradeLabel}</span></td></tr>`).join('')}</tbody></table></div>` : '<p style="color:var(--slate-400);">Hali test topshirilmagan.</p>'}</div>
         `);
         return;
       }
 
       const testObj = state.publishedTests.find((t) => t.id === state.quiz.testId);
-      const qPool = state.questions.filter((q) => (testObj?.questionIds || []).includes(q.id));
-      const qList = qPool.length ? qPool.slice(0, testObj.questionCount || qPool.length) : state.questions.slice(0, 3);
+      const pool = state.questions.filter((q) => (testObj?.questionIds || []).includes(q.id));
+      const list = pool.length ? pool.slice(0, testObj.questionCount || pool.length) : state.questions.slice(0, 3);
 
       if (!state.quiz.submitted) {
-        const q = qList[state.quiz.idx];
+        const q = list[state.quiz.idx];
         renderShell(`
-          <div class="page-header">
-            <div><h2 class="page-title">${testObj?.title || 'Test'}</h2><p class="page-subtitle">Savol ${state.quiz.idx + 1} / ${qList.length} • ${testObj?.durationMin || 20} daqiqa</p></div>
-            <button class="btn btn-outline" onclick="state.quiz.active=false;render()">← Ro‘yxatga qaytish</button>
-          </div>
+          <div class="page-header"><div><h2 class="page-title">${testObj?.title || 'Test'}</h2><p class="page-subtitle">Savol ${state.quiz.idx + 1} / ${list.length}</p></div><button class="btn btn-outline" onclick="state.quiz.active=false;render()">← Ortga</button></div>
           <div class="card">
             <h3 style="margin-bottom:1rem;">${state.quiz.idx + 1}. ${q.question}</h3>
-            ${['A', 'B', 'C', 'D'].map((k) => `<button class="option-btn ${state.quiz.answers[q.id] === k ? 'selected' : ''}" onclick="state.quiz.answers['${q.id}']='${k}';render()"><strong>${k})</strong><span>${q.options[k]}</span></button>`).join('')}
+            ${['A','B','C','D'].map(k=>`<button class="option-btn ${state.quiz.answers[q.id]===k?'selected':''}" onclick="state.quiz.answers['${q.id}']='${k}';render()"><b>${k})</b><span>${q.options[k]}</span></button>`).join('')}
             <div style="display:flex;justify-content:space-between;margin-top:1rem;">
-              <button class="btn btn-outline" ${state.quiz.idx === 0 ? 'disabled' : ''} onclick="state.quiz.idx--;render()">Oldingi</button>
-              ${state.quiz.idx < qList.length - 1
-                ? `<button class="btn btn-primary" onclick="state.quiz.idx++;render()">Keyingi</button>`
-                : `<button class="btn btn-primary" onclick="submitStudentTest()">Testni topshirish</button>`}
+              <button class="btn btn-outline" ${state.quiz.idx===0?'disabled':''} onclick="state.quiz.idx--;render()">Oldingi</button>
+              ${state.quiz.idx < list.length - 1 ? `<button class="btn btn-primary" onclick="state.quiz.idx++;render()">Keyingi</button>` : `<button class="btn btn-primary" onclick="submitStudentTest()">Yakunlash</button>`}
             </div>
           </div>
         `);
       } else {
-        const score = qList.reduce((acc, q) => acc + (state.quiz.answers[q.id] === q.correct ? 1 : 0), 0);
-        const pct = Math.round((score / qList.length) * 100);
+        const score = list.reduce((acc, q) => acc + (state.quiz.answers[q.id] === q.correct ? 1 : 0), 0);
+        const pct = Math.round((score / list.length) * 100);
         const gradeLabel = pct >= 86 ? '5 (A‘lo)' : pct >= 71 ? '4 (Yaxshi)' : pct >= 56 ? '3 (Qoniqarli)' : '2 (Qoniqarsiz)';
         renderShell(`
-          <div class="page-header">
-            <h2 class="page-title">Natija: ${score} / ${qList.length} (${pct}%) — ${gradeLabel}</h2>
-            <button class="btn btn-primary" onclick="state.quiz.active=false;render()">Testlarga qaytish</button>
-          </div>
-          ${qList.map((q, i) => {
-            const ok = state.quiz.answers[q.id] === q.correct;
-            return `<div class="card" style="margin-bottom:0.8rem;border-color:${ok ? 'var(--success)' : 'var(--danger)'}">
-              <strong>${i + 1}. ${q.question}</strong>
-              <div style="margin-top:0.35rem;font-size:0.85rem;">Sizning javobingiz: <b>${state.quiz.answers[q.id] || '-'}</b> | To‘g‘ri javob: <b style="color:var(--success)">${q.correct}</b></div>
-              <div style="margin-top:0.3rem;color:var(--cyan-400);font-size:0.83rem;">Tushuntirish: ${q.explanation}</div>
-            </div>`;
-          }).join('')}
+          <div class="page-header"><h2 class="page-title">Natija: ${score}/${list.length} (${pct}%) — ${gradeLabel}</h2><button class="btn btn-primary" onclick="state.quiz.active=false;render()">Testlarga qaytish</button></div>
+          ${list.map((q,i)=>`<div class="card" style="margin-bottom:0.75rem;"><p><b>${i+1}. ${q.question}</b></p><p style="font-size:0.84rem;margin-top:0.3rem;">Javobingiz: <b>${state.quiz.answers[q.id]||'-'}</b> | To‘g‘ri: <b style="color:var(--success)">${q.correct}</b></p><p style="font-size:0.82rem;color:var(--cyan-400);margin-top:0.25rem;">${q.explanation}</p></div>`).join('')}
         `);
       }
     }
 
     function submitStudentTest() {
-      if (!guardAction('student', 'Test natijasini yuborish')) return;
+      if (!guardAction('student', 'Testni yakunlash')) return;
       const testObj = state.publishedTests.find((t) => t.id === state.quiz.testId);
-      const qPool = state.questions.filter((q) => (testObj?.questionIds || []).includes(q.id));
-      const qList = qPool.length ? qPool.slice(0, testObj.questionCount || qPool.length) : state.questions.slice(0, 3);
-
-      let score = 0;
-      qList.forEach((q) => {
-        if (state.quiz.answers[q.id] === q.correct) score++;
-      });
-
-      const pct = Math.round((score / qList.length) * 100);
+      const pool = state.questions.filter((q) => (testObj?.questionIds || []).includes(q.id));
+      const list = pool.length ? pool.slice(0, testObj.questionCount || pool.length) : state.questions.slice(0, 3);
+      const score = list.reduce((acc, q) => acc + (state.quiz.answers[q.id] === q.correct ? 1 : 0), 0);
+      const pct = Math.round((score / list.length) * 100);
       const gradeLabel = pct >= 86 ? '5 (A‘lo)' : pct >= 71 ? '4 (Yaxshi)' : pct >= 56 ? '3 (Qoniqarli)' : '2 (Qoniqarsiz)';
 
-      const record = {
+      state.submissions.unshift({
         id: 'sub_' + Date.now(),
         studentId: state.sessionKey,
         studentName: getFullName(state.currentUser),
-        academicGroup: state.currentUser.academicGroup || 'FIZ-21-01',
-        faculty: state.currentUser.faculty,
-        testId: testObj?.id || 'custom',
-        testTitle: testObj?.title || 'Fizika testi',
+        academicGroup: state.currentUser.academicGroup,
+        testId: testObj?.id,
+        testTitle: testObj?.title || 'Test',
         date: new Date().toLocaleDateString('uz-UZ'),
-        score,
-        total: qList.length,
-        percent: pct,
-        gradeLabel,
-        teacherFeedback: ''
-      };
-
-      state.submissions.unshift(record);
+        score, total: list.length, percent: pct, gradeLabel, teacherFeedback: ''
+      });
       state.currentUser.points = (state.currentUser.points || 0) + score * 20;
       state.currentUser.completed = (state.currentUser.completed || 0) + 1;
       state.quiz.submitted = true;
@@ -1236,36 +909,21 @@
       render();
     }
 
-    function openStudentLab(id) {
-      state.activeLab = id;
-      state.tab = 'lab';
-      render();
-    }
-
     function renderLab() {
       const meta = LABS.find((l) => l.id === state.activeLab);
       const p = state.labParams;
       renderShell(`
-        <div class="page-header">
-          <div><h2 class="page-title">Virtual fizika laboratoriyasi</h2><p class="page-subtitle">Tajriba parametrlarini o‘zgartiring va natijalarni kuzating</p></div>
-          <button class="btn btn-primary btn-sm" onclick="state.labRunning=!state.labRunning;render()">${state.labRunning ? '⏸ Pauza' : '▶ Davom'}</button>
-        </div>
-        <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:1.1rem;">
-          ${LABS.map((l) => `<button class="btn btn-sm ${state.activeLab === l.id ? 'btn-primary' : 'btn-outline'}" onclick="state.activeLab='${l.id}';render()">${l.title}</button>`).join('')}
-        </div>
+        <div class="page-header"><div><h2 class="page-title">Virtual laboratoriya</h2></div><button class="btn btn-primary btn-sm" onclick="state.labRunning=!state.labRunning;render()">${state.labRunning?'⏸ Pauza':'▶ Davom'}</button></div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:1rem;">${LABS.map(l=>`<button class="btn btn-sm ${state.activeLab===l.id?'btn-primary':'btn-outline'}" onclick="state.activeLab='${l.id}';render()">${l.title}</button>`).join('')}</div>
         <div class="grid-2">
-          <div class="card">
-            <div class="card-title"><span>${meta.title}</span><span class="badge">${meta.formula}</span></div>
-            <canvas id="labCanvas" width="540" height="280" style="width:100%;border-radius:10px;border:1px solid var(--border);"></canvas>
-          </div>
-          <div class="card">
-            <div class="card-title">Parametrlar</div>
-            ${state.activeLab === 'free-fall' ? `<label>Balandlik (h): <b>${p.h} m</b><input type="range" min="10" max="150" value="${p.h}" oninput="state.labParams.h=+this.value;render()"></label><br><br><label>Tezlanish (g): <b>${p.g} m/s²</b><select class="select" onchange="state.labParams.g=+this.value;render()"><option value="9.8" ${p.g===9.8?'selected':''}>Yer (9.8)</option><option value="1.62" ${p.g===1.62?'selected':''}>Oy (1.62)</option><option value="3.7" ${p.g===3.7?'selected':''}>Mars (3.7)</option></select></label>` : ''}
-            ${state.activeLab === 'newtons-laws' ? `<label>Kuch (F): <b>${p.f} N</b><input type="range" min="5" max="100" value="${p.f}" oninput="state.labParams.f=+this.value;render()"></label><br><label>Massa (m): <b>${p.m} kg</b><input type="range" min="1" max="20" value="${p.m}" oninput="state.labParams.m=+this.value;render()"></label><br><label>Ishqalanish (μ): <b>${p.mu}</b><input type="range" min="0" max="0.8" step="0.05" value="${p.mu}" oninput="state.labParams.mu=+this.value;render()"></label>` : ''}
-            ${state.activeLab === 'pendulum' ? `<label>Ip uzunligi (L): <b>${p.l} m</b><input type="range" min="0.5" max="3" step="0.1" value="${p.l}" oninput="state.labParams.l=+this.value;render()"></label>` : ''}
-            ${state.activeLab === 'ohms-law' ? `<label>Kuchlanish (U): <b>${p.u} V</b><input type="range" min="2" max="48" value="${p.u}" oninput="state.labParams.u=+this.value;render()"></label><br><label>Qarshilik (R): <b>${p.r} Ω</b><input type="range" min="1" max="20" value="${p.r}" oninput="state.labParams.r=+this.value;render()"></label>` : ''}
-            ${state.activeLab === 'circuits' ? `<label>Ulash: <select class="select" onchange="state.labParams.mode=this.value;render()"><option value="series" ${p.mode==='series'?'selected':''}>Ketma-ket</option><option value="parallel" ${p.mode==='parallel'?'selected':''}>Parallel</option></select></label><br><br><label>R1: <b>${p.r1} Ω</b><input type="range" min="2" max="20" value="${p.r1}" oninput="state.labParams.r1=+this.value;render()"></label><br><label>R2: <b>${p.r2} Ω</b><input type="range" min="2" max="20" value="${p.r2}" oninput="state.labParams.r2=+this.value;render()"></label>` : ''}
-            ${state.activeLab === 'refraction' ? `<label>Tushish burchagi: <b>${p.angle}°</b><input type="range" min="5" max="80" value="${p.angle}" oninput="state.labParams.angle=+this.value;render()"></label><br><label>Muhit n₂: <b>${p.n2}</b><select class="select" onchange="state.labParams.n2=+this.value;render()"><option value="1.33" ${p.n2===1.33?'selected':''}>Suv (1.33)</option><option value="1.5" ${p.n2===1.5?'selected':''}>Shisha (1.5)</option><option value="2.42" ${p.n2===2.42?'selected':''}>Olmos (2.42)</option></select></label>` : ''}
+          <div class="card"><div class="card-title"><span>${meta.title}</span><span class="badge">${meta.formula}</span></div><canvas id="labCanvas" width="540" height="270" style="width:100%;border-radius:10px;border:1px solid var(--border);"></canvas></div>
+          <div class="card"><div class="card-title">Parametrlar</div>
+            ${state.activeLab==='free-fall'?`<label>Balandlik h: <b>${p.h} m</b><input type="range" min="10" max="150" value="${p.h}" oninput="state.labParams.h=+this.value;render()"></label><br><br><label>Tezlanish g: <select class="select" onchange="state.labParams.g=+this.value;render()"><option value="9.8" ${p.g===9.8?'selected':''}>Yer (9.8)</option><option value="1.62" ${p.g===1.62?'selected':''}>Oy (1.62)</option><option value="3.7" ${p.g===3.7?'selected':''}>Mars (3.7)</option></select></label>`:''}
+            ${state.activeLab==='newtons-laws'?`<label>Kuch F: <b>${p.f} N</b><input type="range" min="5" max="100" value="${p.f}" oninput="state.labParams.f=+this.value;render()"></label><br><label>Massa m: <b>${p.m} kg</b><input type="range" min="1" max="20" value="${p.m}" oninput="state.labParams.m=+this.value;render()"></label>`:''}
+            ${state.activeLab==='pendulum'?`<label>Uzunlik L: <b>${p.l} m</b><input type="range" min="0.5" max="3" step="0.1" value="${p.l}" oninput="state.labParams.l=+this.value;render()"></label>`:''}
+            ${state.activeLab==='ohms-law'?`<label>Kuchlanish U: <b>${p.u} V</b><input type="range" min="2" max="48" value="${p.u}" oninput="state.labParams.u=+this.value;render()"></label><br><label>Qarshilik R: <b>${p.r} Ω</b><input type="range" min="1" max="20" value="${p.r}" oninput="state.labParams.r=+this.value;render()"></label>`:''}
+            ${state.activeLab==='circuits'?`<label>Ulash: <select class="select" onchange="state.labParams.mode=this.value;render()"><option value="series" ${p.mode==='series'?'selected':''}>Ketma-ket</option><option value="parallel" ${p.mode==='parallel'?'selected':''}>Parallel</option></select></label><br><br><label>R1: <b>${p.r1} Ω</b><input type="range" min="2" max="20" value="${p.r1}" oninput="state.labParams.r1=+this.value;render()"></label><br><label>R2: <b>${p.r2} Ω</b><input type="range" min="2" max="20" value="${p.r2}" oninput="state.labParams.r2=+this.value;render()"></label>`:''}
+            ${state.activeLab==='refraction'?`<label>Burchak: <b>${p.angle}°</b><input type="range" min="5" max="80" value="${p.angle}" oninput="state.labParams.angle=+this.value;render()"></label><br><label>n₂: <select class="select" onchange="state.labParams.n2=+this.value;render()"><option value="1.33" ${p.n2===1.33?'selected':''}>Suv (1.33)</option><option value="1.5" ${p.n2===1.5?'selected':''}>Shisha (1.5)</option></select></label>`:''}
           </div>
         </div>
       `);
@@ -1278,15 +936,10 @@
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
       let t = 0;
-
       const loop = () => {
-        const w = canvas.width, h = canvas.height;
-        const p = state.labParams;
-        ctx.fillStyle = '#060d1f';
-        ctx.fillRect(0, 0, w, h);
-        ctx.fillStyle = '#fff';
-        ctx.font = '13px JetBrains Mono';
-
+        const w = canvas.width, h = canvas.height, p = state.labParams;
+        ctx.fillStyle = '#060d1f'; ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = '#fff'; ctx.font = '13px JetBrains Mono';
         if (state.activeLab === 'free-fall') {
           const total = Math.sqrt((2 * p.h) / p.g);
           const cur = Math.min(state.labRunning ? (t % (total + 0.5)) : 0, total);
@@ -1297,32 +950,27 @@
         } else if (state.activeLab === 'newtons-laws') {
           const a = Math.max(0, (p.f - p.mu * p.m * 9.8) / p.m);
           const x = state.labRunning ? ((0.5 * a * t * t * 15) % (w - 80)) + 25 : 30;
-          ctx.fillStyle = '#1e293b'; ctx.fillRect(0, h - 35, w, 35);
           ctx.fillStyle = '#06b6d4'; ctx.fillRect(x, h - 75, 50, 40);
           ctx.fillStyle = '#fff'; ctx.fillText(`a = ${a.toFixed(2)} m/s²`, 14, 24);
         } else if (state.activeLab === 'pendulum') {
           const angle = 0.45 * Math.cos(Math.sqrt(9.8 / p.l) * (state.labRunning ? t : 0));
-          const len = 75 + p.l * 40;
-          const bx = w / 2 + len * Math.sin(angle), by = 35 + len * Math.cos(angle);
+          const len = 75 + p.l * 40, bx = w / 2 + len * Math.sin(angle), by = 35 + len * Math.cos(angle);
           ctx.strokeStyle = '#cbd5e1'; ctx.beginPath(); ctx.moveTo(w / 2, 35); ctx.lineTo(bx, by); ctx.stroke();
           ctx.beginPath(); ctx.arc(bx, by, 14, 0, Math.PI * 2); ctx.fillStyle = '#22d3ee'; ctx.fill();
-          ctx.fillStyle = '#fff'; ctx.fillText(`Davr T = ${(2 * Math.PI * Math.sqrt(p.l / 9.8)).toFixed(2)} s`, 14, 24);
+          ctx.fillStyle = '#fff'; ctx.fillText(`T = ${(2 * Math.PI * Math.sqrt(p.l / 9.8)).toFixed(2)} s`, 14, 24);
         } else if (state.activeLab === 'ohms-law') {
-          ctx.fillText(`Tok kuchi I = U/R = ${(p.u / p.r).toFixed(2)} A`, 14, 24);
+          ctx.fillText(`I = U/R = ${(p.u / p.r).toFixed(2)} A`, 14, 24);
           ctx.strokeStyle = '#22d3ee'; ctx.lineWidth = 3; ctx.strokeRect(80, 65, w - 160, h - 120);
         } else if (state.activeLab === 'circuits') {
           const req = p.mode === 'series' ? p.r1 + p.r2 : (p.r1 * p.r2) / (p.r1 + p.r2);
-          ctx.fillText(`Umumiy qarshilik R = ${req.toFixed(2)} Ω | I(12V) = ${(12 / req).toFixed(2)} A`, 14, 24);
+          ctx.fillText(`R_umumiy = ${req.toFixed(2)} Ω`, 14, 24);
           ctx.strokeStyle = '#22d3ee'; ctx.strokeRect(80, 65, w - 160, h - 120);
         } else if (state.activeLab === 'refraction') {
-          const r1 = (p.angle * Math.PI) / 180;
-          const r2 = Math.asin(Math.min(1, Math.sin(r1) / p.n2));
+          const r1 = (p.angle * Math.PI) / 180, r2 = Math.asin(Math.min(1, Math.sin(r1) / p.n2));
           ctx.fillStyle = 'rgba(34,211,238,0.16)'; ctx.fillRect(0, h / 2, w, h / 2);
-          ctx.strokeStyle = '#fcd34d'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(w / 2 - 110 * Math.sin(r1), h / 2 - 110 * Math.cos(r1)); ctx.lineTo(w / 2, h / 2); ctx.stroke();
           ctx.strokeStyle = '#22d3ee'; ctx.beginPath(); ctx.moveTo(w / 2, h / 2); ctx.lineTo(w / 2 + 110 * Math.sin(r2), h / 2 + 110 * Math.cos(r2)); ctx.stroke();
           ctx.fillStyle = '#fff'; ctx.fillText(`Sinish burchagi: ${((r2 * 180) / Math.PI).toFixed(1)}°`, 14, 24);
         }
-
         if (state.labRunning) t += 0.025;
         animTimer = requestAnimationFrame(loop);
       };
@@ -1332,17 +980,14 @@
     function renderTutor() {
       if (!guardAction('student', 'AI Repetitor')) return;
       renderShell(`
-        <div class="page-header">
-          <div><h2 class="page-title">AI Fizika Repetitori</h2><p class="page-subtitle">Masalalarni tushunishga yo‘naltirilgan yordamchi</p></div>
-          <span class="badge">${window.PHYSAI_CONFIG.apiBaseUrl ? 'Backend AI ulangan' : 'Lokal o‘quv rejimi'}</span>
-        </div>
+        <div class="page-header"><div><h2 class="page-title">AI Fizika Repetitori</h2></div><span class="badge">${state.aiLoading ? 'O‘ylamoqda...' : 'Gemini AI tayyor'}</span></div>
         <div class="card">
           <div style="min-height:220px;max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:0.7rem;margin-bottom:1rem;">
-            ${state.chat.map((m) => `<div style="padding:0.75rem 1rem;border-radius:10px;background:${m.sender==='user'?'var(--cyan-500)':'var(--navy-950)'};color:${m.sender==='user'?'var(--navy-950)':'var(--white)'};align-self:${m.sender==='user'?'flex-end':'flex-start'};max-width:85%;border:1px solid var(--border);">${m.text}</div>`).join('')}
+            ${state.chat.map(m=>`<div style="padding:0.75rem 1rem;border-radius:10px;background:${m.sender==='user'?'var(--cyan-500)':'var(--navy-950)'};color:${m.sender==='user'?'var(--navy-950)':'var(--white)'};align-self:${m.sender==='user'?'flex-end':'flex-start'};max-width:85%;border:1px solid var(--border);white-space:pre-line;">${m.text}</div>`).join('')}
           </div>
           <form onsubmit="sendTutorMsg(event)" style="display:flex;gap:0.6rem;">
-            <input id="tutorInput" class="input" placeholder="Masalan: Nyuton 2-qonuni formulasini tushuntir..." required />
-            <button class="btn btn-primary" type="submit">Yuborish</button>
+            <input id="tutorInput" class="input" placeholder="Fizika savolini yozing..." required />
+            <button class="btn btn-primary" type="submit" ${state.aiLoading?'disabled':''}>Yuborish</button>
           </form>
         </div>
       `);
@@ -1350,41 +995,84 @@
 
     async function sendTutorMsg(e) {
       e.preventDefault();
-      if (!guardAction('student', 'AI Repetitorga xabar yuborish')) return;
+      if (!guardAction('student', 'AI Repetitor')) return;
       const inp = document.getElementById('tutorInput');
       const val = inp.value.trim();
-      if (!val) return;
+      if (!val || state.aiLoading) return;
       state.chat.push({ sender: 'user', text: val });
       inp.value = '';
+      state.aiLoading = true;
+      renderTutor();
 
-      if (window.PHYSAI_CONFIG.apiBaseUrl) {
-        try {
-          const res = await fetch(window.PHYSAI_CONFIG.apiBaseUrl + '/api/ai/tutor', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ prompt: val, initData: tgCtx.initData })
-          });
-          const data = await res.json();
-          state.chat.push({ sender: 'system', text: data.reply || 'Javob qaytarilmadi.' });
-        } catch {
-          state.chat.push({ sender: 'system', text: 'AI server bilan bog‘lanishda xatolik yuz berdi.' });
-        }
-      } else {
+      const base = getApiBase();
+      try {
+        const res = await fetch(`${base}/api/ai/tutor`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            prompt: val,
+            history: state.chat.slice(-6),
+            userContext: {
+              university: state.currentUser.university,
+              faculty: state.currentUser.faculty,
+              stage: state.currentUser.stage,
+              course: state.currentUser.course
+            }
+          })
+        });
+        const data = await res.json();
         state.chat.push({
           sender: 'system',
-          text: `1-qadam: Berilgan kattaliklar va SI birliklarini aniqlang. 2-qadam: Tegishli fizik qonun/formulani yozing. 3-qadam: Son qiymatlarni qo‘yib tekshiring. ("${val}" bo‘yicha aniq masala qiymatlarini yozsangiz, bosqichma-bosqich yo‘l ko‘rsataman).`
+          text: res.ok && data.reply ? data.reply : `Eslatma: ${data.error || 'Serverda GEMINI_API_KEY sozlanmagan yoki /api/ai/tutor endpoint hali deploy qilinmagan.'}`
         });
+      } catch {
+        state.chat.push({ sender: 'system', text: 'Server bilan aloqa o‘rnatilmadi. Vercel’da /api/ai/tutor va GEMINI_API_KEY sozlanganini tekshiring.' });
       }
+      state.aiLoading = false;
       renderTutor();
     }
 
-    // ==================== PROFESSOR-O'QITUVCHI BO'LIMLARI (12 TA) ====================
+    async function generateAiQuestion() {
+      if (!guardAction('teacher', 'AI savol yaratish')) return;
+      const topic = document.getElementById('aiTopic').value;
+      const difficulty = document.getElementById('aiDiff').value;
+      state.aiDraftMsg = 'Gemini AI savol tayyorlamoqda...';
+      render();
+
+      const base = getApiBase();
+      try {
+        const res = await fetch(`${base}/api/ai/generate-question`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ topic, difficulty })
+        });
+        const data = await res.json();
+        if (res.ok && data.questionData?.question) {
+          state.questions.unshift({
+            id: 'ai_' + Date.now(),
+            ownerId: state.sessionKey,
+            topic,
+            question: data.questionData.question,
+            options: data.questionData.options,
+            correct: data.questionData.correct,
+            explanation: data.questionData.explanation || 'AI tomonidan yaratilgan savol.'
+          });
+          state.aiDraftMsg = `Yangi AI savol "${topic}" bo‘limiga qo‘shildi!`;
+        } else {
+          state.aiDraftMsg = `Xato: ${data.error || 'AI javob bermadi'}`;
+        }
+      } catch {
+        state.aiDraftMsg = 'Server bilan ulanishda xatolik.';
+      }
+      saveAllData();
+      render();
+    }
 
     function addManualQuestion(e) {
       e.preventDefault();
       if (!guardAction('teacher', 'Savol qo‘shish')) return;
-      const qObj = {
-        id: state.editingQuestionId || ('q_' + Date.now()),
+      state.questions.unshift({
+        id: 'q_' + Date.now(),
         ownerId: state.sessionKey,
         topic: document.getElementById('mqTopic').value,
         question: document.getElementById('mqText').value.trim(),
@@ -1395,378 +1083,105 @@
           D: document.getElementById('mqD').value.trim()
         },
         correct: document.getElementById('mqCorrect').value,
-        explanation: document.getElementById('mqExp').value.trim() || 'O‘qituvchi tomonidan kiritilgan savol.'
-      };
-      if (state.editingQuestionId) {
-        state.questions = state.questions.map((x) => (x.id === state.editingQuestionId ? qObj : x));
-        state.editingQuestionId = null;
-      } else {
-        state.questions.unshift(qObj);
-      }
+        explanation: document.getElementById('mqExp').value.trim() || 'O‘qituvchi savoli.'
+      });
       saveAllData();
       render();
-    }
-
-    function generateAiDraftQuestion() {
-      if (!guardAction('teacher', 'AI yordamida savol yaratish')) return;
-      const topic = document.getElementById('aiTopic').value;
-      const difficulty = document.getElementById('aiDiff').value;
-      const newQ = {
-        id: 'ai_' + Date.now(),
-        ownerId: state.sessionKey,
-        topic,
-        question: `[${difficulty}] ${topic} bo‘limi: 12 N kuch ta’sirida 3 kg massali jism qanday tezlanish bilan harakatlanadi?`,
-        options: { A: '2 m/s²', B: '4 m/s²', C: '9 m/s²', D: '36 m/s²' },
-        correct: 'B',
-        explanation: 'a = F / m = 12 / 3 = 4 m/s².'
-      };
-      state.questions.unshift(newQ);
-      state.aiDraftMsg = `AI yordamida "${topic}" bo‘limi uchun yangi savol bazaga qo‘shildi.`;
-      saveAllData();
-      render();
-    }
-
-    function downloadTemplate() {
-      if (!window.XLSX) return alert('Excel kutubxonasi yuklanmagan.');
-      const rows = [
-        { Question: 'Tezlikning XBS birligi nima?', 'Option A': 'km/soat', 'Option B': 'm/s', 'Option C': 'm/s²', 'Option D': 'kg', 'Correct Answer': 'B', Explanation: 'XBSda tezlik m/s da o‘lchanadi.' }
-      ];
-      const ws = XLSX.utils.json_to_sheet(rows);
-      const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, ws, 'Savollar');
-      XLSX.writeFile(wb, 'PhysAI_Test_Shablon.xlsx');
-    }
-
-    function handleExcelFile(e) {
-      if (!guardAction('teacher', 'Excel/CSV import')) return;
-      const file = e.target.files?.[0];
-      const topic = document.getElementById('importTopic').value;
-      if (!file || !window.XLSX) return;
-      const reader = new FileReader();
-      reader.onload = (evt) => {
-        const wb = XLSX.read(evt.target.result, { type: 'array' });
-        const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: '' });
-        let added = 0;
-        rows.forEach((r, idx) => {
-          const ans = String(r['Correct Answer'] || '').trim().toUpperCase();
-          if (r['Question'] && ['A', 'B', 'C', 'D'].includes(ans)) {
-            state.questions.unshift({
-              id: 'ex_' + Date.now() + '_' + idx,
-              ownerId: state.sessionKey,
-              topic,
-              question: String(r['Question']).trim(),
-              options: { A: String(r['Option A']), B: String(r['Option B']), C: String(r['Option C']), D: String(r['Option D']) },
-              correct: ans,
-              explanation: String(r['Explanation'] || `To‘g‘ri javob: ${ans}.`)
-            });
-            added++;
-          }
-        });
-        state.importMsg = `${added} ta savol "${topic}" bo‘limiga yuklandi.`;
-        saveAllData();
-        render();
-      };
-      reader.readAsArrayBuffer(file);
     }
 
     function publishNewTest(e) {
       e.preventDefault();
-      if (!guardAction('teacher', 'Test yaratish va joylashtirish')) return;
-
-      const title = document.getElementById('pubTitle').value.trim();
-      const controlType = document.getElementById('pubControlType').value;
-      const subject = document.getElementById('pubSubject').value.trim();
+      if (!guardAction('teacher', 'Test joylashtirish')) return;
       const topic = document.getElementById('pubTopic').value;
-      const faculty = document.getElementById('pubFaculty').value;
-      const academicGroup = document.getElementById('pubGroup').value.trim();
-      const durationMin = Number(document.getElementById('pubDuration').value) || 20;
-      const questionCount = Number(document.getElementById('pubCount').value) || 3;
-      const startAt = document.getElementById('pubStart').value;
-      const endAt = document.getElementById('pubEnd').value;
-      const criteria = document.getElementById('pubCriteria').value.trim();
+      const count = Number(document.getElementById('pubCount').value) || 2;
+      const qIds = state.selectedBankIds.length ? state.selectedBankIds : state.questions.filter(q=>q.topic===topic).map(q=>q.id).slice(0, count);
 
-      const chosenIds = state.selectedBankIds.length
-        ? state.selectedBankIds
-        : state.questions.filter((q) => q.topic === topic).map((q) => q.id).slice(0, questionCount);
-
-      if (state.editingTestId) {
-        state.publishedTests = state.publishedTests.map((t) => {
-          if (t.id !== state.editingTestId || t.ownerId !== state.sessionKey) return t;
-          return {
-            ...t,
-            title, controlType, subject, topic, faculty, academicGroup,
-            durationMin, questionCount, startAt, endAt, criteria,
-            questionIds: chosenIds.length ? chosenIds : t.questionIds
-          };
-        });
-        state.editingTestId = null;
-      } else {
-        state.publishedTests.unshift({
-          id: 'pub_' + Date.now(),
-          ownerId: state.sessionKey,
-          title,
-          controlType,
-          subject,
-          topic,
-          faculty,
-          academicGroup,
-          durationMin,
-          questionCount,
-          startAt,
-          endAt,
-          criteria,
-          status: 'open',
-          questionIds: chosenIds
-        });
-      }
-
+      state.publishedTests.unshift({
+        id: 'pub_' + Date.now(),
+        ownerId: state.sessionKey,
+        title: document.getElementById('pubTitle').value.trim(),
+        controlType: document.getElementById('pubControlType').value,
+        subject: document.getElementById('pubSubject').value.trim(),
+        topic,
+        faculty: document.getElementById('pubFaculty').value,
+        academicGroup: document.getElementById('pubGroup').value.trim(),
+        durationMin: Number(document.getElementById('pubDuration').value) || 20,
+        questionCount: count,
+        criteria: document.getElementById('pubCriteria').value.trim(),
+        status: 'open',
+        questionIds: qIds
+      });
       state.selectedBankIds = [];
       saveAllData();
       state.tab = 't_my_tests';
       render();
     }
 
-    function toggleTestStatus(testId) {
-      if (!guardAction('teacher', 'Test holatini o‘zgartirish')) return;
-      state.publishedTests = state.publishedTests.map((t) => {
-        if (t.id === testId && t.ownerId === state.sessionKey) {
-          return { ...t, status: t.status === 'open' ? 'closed' : 'open' };
-        }
-        return t;
-      });
-      saveAllData();
-      render();
-    }
-
-    function deleteTeacherTest(testId) {
-      if (!guardAction('teacher', 'Testni o‘chirish')) return;
-      state.publishedTests = state.publishedTests.filter((t) => !(t.id === testId && t.ownerId === state.sessionKey));
-      saveAllData();
-      render();
-    }
-
-    function editTeacherTest(testId) {
-      if (!guardAction('teacher', 'Testni tahrirlash')) return;
-      const found = state.publishedTests.find((t) => t.id === testId && t.ownerId === state.sessionKey);
-      if (!found) return;
-      state.editingTestId = found.id;
-      state.selectedBankIds = found.questionIds || [];
-      state.tab = 't_create_test';
-      render();
-      document.getElementById('pubTitle').value = found.title;
-      document.getElementById('pubControlType').value = found.controlType;
-      document.getElementById('pubSubject').value = found.subject;
-      document.getElementById('pubTopic').value = found.topic;
-      document.getElementById('pubFaculty').value = found.faculty;
-      document.getElementById('pubGroup').value = found.academicGroup;
-      document.getElementById('pubDuration').value = found.durationMin;
-      document.getElementById('pubCount').value = found.questionCount;
-      document.getElementById('pubStart').value = found.startAt || '';
-      document.getElementById('pubEnd').value = found.endAt || '';
-      document.getElementById('pubCriteria').value = found.criteria;
-    }
-
-    function saveSubmissionGrade(subId) {
-      if (!guardAction('teacher', 'Natijani baholash')) return;
-      const gradeVal = document.getElementById('gradeSel_' + subId).value;
-      const fbVal = document.getElementById('fbInp_' + subId).value.trim();
-      state.submissions = state.submissions.map((s) => (
-        s.id === subId ? { ...s, gradeLabel: gradeVal, teacherFeedback: fbVal } : s
-      ));
-      saveAllData();
-      render();
-    }
-
     function renderTeacherPanel() {
-      if (!guardAction('teacher', 'Professor-o‘qituvchi paneli')) return;
+      if (!guardAction('teacher', 'O‘qituvchi paneli')) return;
       const u = state.currentUser;
       const myTests = state.publishedTests.filter((t) => t.ownerId === state.sessionKey);
-      const allStudents = Object.values(loadUsersMap())
-        .map((raw, idx) => migrateUserRecord(raw, raw.id || ('u_' + idx)))
-        .filter((item) => item.role === 'student');
-      const allFaculties = Object.values(state.catalog).flatMap((fMap) => Object.keys(fMap));
-      const uniqueFaculties = [...new Set(allFaculties)];
+      const allStudents = Object.values(loadUsersMap()).map((r, i)=>migrateUserRecord(r, r.id||('u_'+i))).filter(x=>x.role==='student');
+      const faculties = Object.keys(UNIVERSITY_CATALOG[u.university] || {});
 
-      const headerBlock = `
-        <div class="page-header">
-          <div>
-            <h2 class="page-title">${getFullName(u)}${u.academicDegree ? ' (' + u.academicDegree + ')' : ''}</h2>
-            <p class="page-subtitle">${u.position} • ${u.department} • ${u.faculty} • ${u.university}</p>
-          </div>
-          <span class="badge">👨‍🏫 Professor-o‘qituvchi</span>
-        </div>
-      `;
-
-      if (state.tab === 't_dashboard') {
-        renderShell(`
-          ${headerBlock}
-          <div class="grid-4">
-            <div class="card"><div style="color:var(--slate-400);font-size:0.8rem;">Mening testlarim</div><div style="font-size:1.8rem;font-weight:800;color:var(--cyan-400);">${myTests.length} ta</div></div>
-            <div class="card"><div style="color:var(--slate-400);font-size:0.8rem;">Savollar bazasi</div><div style="font-size:1.8rem;font-weight:800;">${state.questions.length} ta</div></div>
-            <div class="card"><div style="color:var(--slate-400);font-size:0.8rem;">Talabalar</div><div style="font-size:1.8rem;font-weight:800;">${allStudents.length} nafar</div></div>
-            <div class="card"><div style="color:var(--slate-400);font-size:0.8rem;">Topshirilgan ishlar</div><div style="font-size:1.8rem;font-weight:800;">${state.submissions.length} ta</div></div>
-          </div>
-          <div class="grid-2">
-            <div class="card">
-              <div class="card-title">Tezkor amallar</div>
-              <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
-                <button class="btn btn-primary" onclick="navigate('t_create_test')">➕ Yangi test yaratish</button>
-                <button class="btn btn-outline" onclick="navigate('t_assign_test')">🎯 Test joylashtirish</button>
-                <button class="btn btn-outline" onclick="navigate('t_grading')">✅ Natijalarni baholash</button>
-              </div>
-            </div>
-            <div class="card">
-              <div class="card-title">O‘qitiladigan fanlar</div>
-              <p style="font-size:0.88rem;color:var(--slate-300);">${u.subjects || 'Umumiy fizika'}</p>
-            </div>
-          </div>
-        `);
-        return;
-      }
-
-      if (state.tab === 't_subjects') {
-        renderShell(`
-          ${headerBlock}
-          <div class="card">
-            <div class="card-title">Mening fanlarim</div>
-            <p style="font-size:0.9rem;margin-bottom:0.75rem;">Biriktirilgan fanlar: <b>${u.subjects}</b></p>
-            <div class="grid-2" style="margin-bottom:0;">
-              ${TOPICS.map((t) => `<div class="card" style="background:var(--navy-950);"><strong>${t}</strong><div style="font-size:0.8rem;color:var(--slate-400);margin-top:0.3rem;">Bazadagi savollar: ${state.questions.filter((q) => q.topic === t).length} ta</div></div>`).join('')}
-            </div>
-          </div>
-        `);
-        return;
-      }
+      const head = `<div class="page-header"><div><h2 class="page-title">${getFullName(u)}</h2><p class="page-subtitle">${u.position} • ${u.department} • ${u.university}</p></div><span class="badge">👨‍🏫 Professor-o‘qituvchi</span></div>`;
 
       if (state.tab === 't_create_test') {
         renderShell(`
-          ${headerBlock}
-          <div class="card" style="margin-bottom:1.15rem;">
-            <div class="card-title">1. Savollarni qo‘lda kiritish ${state.editingQuestionId ? '(Tahrirlash)' : ''}</div>
-            <form onsubmit="addManualQuestion(event)" style="display:flex;flex-direction:column;gap:0.65rem;">
+          ${head}
+          <div class="card" style="margin-bottom:1rem;">
+            <div class="card-title">1. Savolni qo‘lda kiritish</div>
+            <form onsubmit="addManualQuestion(event)" style="display:flex;flex-direction:column;gap:0.6rem;">
               <div class="grid-2" style="gap:0.6rem;margin-bottom:0;">
-                <select id="mqTopic" class="select">${TOPICS.map((t) => `<option>${t}</option>`).join('')}</select>
-                <select id="mqCorrect" class="select"><option value="A">To‘g‘ri javob: A</option><option value="B">To‘g‘ri javob: B</option><option value="C">To‘g‘ri javob: C</option><option value="D">To‘g‘ri javob: D</option></select>
+                <select id="mqTopic" class="select">${TOPICS.map(t=>`<option>${t}</option>`).join('')}</select>
+                <select id="mqCorrect" class="select"><option value="A">Javob: A</option><option value="B">Javob: B</option><option value="C">Javob: C</option><option value="D">Javob: D</option></select>
               </div>
-              <input id="mqText" class="input" placeholder="Test savoli matni" required />
+              <input id="mqText" class="input" placeholder="Savol matni" required />
               <div class="grid-2" style="gap:0.6rem;margin-bottom:0;">
-                <input id="mqA" class="input" placeholder="Variant A" required />
-                <input id="mqB" class="input" placeholder="Variant B" required />
-                <input id="mqC" class="input" placeholder="Variant C" required />
-                <input id="mqD" class="input" placeholder="Variant D" required />
+                <input id="mqA" class="input" placeholder="Variant A" required /><input id="mqB" class="input" placeholder="Variant B" required />
+                <input id="mqC" class="input" placeholder="Variant C" required /><input id="mqD" class="input" placeholder="Variant D" required />
               </div>
-              <input id="mqExp" class="input" placeholder="Yechim / tushuntirish (ixtiyoriy)" />
-              <button class="btn btn-primary" type="submit">${state.editingQuestionId ? 'Savolni saqlash' : '+ Savolni bazaga qo‘shish'}</button>
+              <input id="mqExp" class="input" placeholder="Izoh (ixtiyoriy)" />
+              <button class="btn btn-primary" type="submit">+ Savolni qo‘shish</button>
             </form>
           </div>
-
-          <div class="grid-2">
-            <div class="card">
-              <div class="card-title">2. Excel yoki CSV fayldan yuklash <button class="btn btn-outline btn-sm" onclick="downloadTemplate()">⬇ Shablon</button></div>
-              <select id="importTopic" class="select" style="margin-bottom:0.6rem;">${TOPICS.map((t) => `<option>${t}</option>`).join('')}</select>
-              <input type="file" accept=".xlsx,.xls,.csv" class="input" onchange="handleExcelFile(event)" />
-              ${state.importMsg ? `<p style="color:var(--success);font-size:0.82rem;margin-top:0.5rem;">${state.importMsg}</p>` : ''}
-            </div>
-
-            <div class="card">
-              <div class="card-title">3. AI yordamida savollar yaratish</div>
-              <div class="grid-2" style="gap:0.6rem;margin-bottom:0.6rem;">
-                <select id="aiTopic" class="select">${TOPICS.map((t) => `<option>${t}</option>`).join('')}</select>
-                <select id="aiDiff" class="select"><option>Bakalavr — 1-kurs</option><option>Oraliq daraja</option><option>Murakkab masala</option></select>
-              </div>
-              <button class="btn btn-outline" onclick="generateAiDraftQuestion()">✨ AI savol generatsiya qilish</button>
-              ${state.aiDraftMsg ? `<p style="color:var(--cyan-400);font-size:0.82rem;margin-top:0.5rem;">${state.aiDraftMsg}</p>` : ''}
-            </div>
-          </div>
-
           <div class="card">
-            <div class="card-title">4. Mavjud savollar bazasidan tanlash (${state.selectedBankIds.length} ta tanlandi)</div>
-            ${state.questions.slice(0, 8).map((q) => {
-              const checked = state.selectedBankIds.includes(q.id);
-              return `<label style="display:flex;gap:0.6rem;align-items:flex-start;padding:0.55rem;background:var(--navy-950);border:1px solid var(--border);border-radius:8px;margin-bottom:0.45rem;cursor:pointer;">
-                <input type="checkbox" ${checked ? 'checked' : ''} onchange="if(this.checked){state.selectedBankIds.push('${q.id}')}else{state.selectedBankIds=state.selectedBankIds.filter(x=>x!=='${q.id}')};render()" />
-                <span style="font-size:0.84rem;"><b>[${q.topic}]</b> ${q.question} <span style="color:var(--success);">(${q.correct})</span></span>
-              </label>`;
-            }).join('')}
-            <button class="btn btn-primary" style="margin-top:0.6rem;" onclick="navigate('t_assign_test')">Tanlangan savollar bilan testni joylashtirish →</button>
+            <div class="card-title">2. Gemini AI orqali savol yaratish</div>
+            <div class="grid-2" style="gap:0.6rem;margin-bottom:0.6rem;">
+              <select id="aiTopic" class="select">${TOPICS.map(t=>`<option>${t}</option>`).join('')}</select>
+              <select id="aiDiff" class="select"><option>Bakalavr</option><option>Murakkab masala</option></select>
+            </div>
+            <button class="btn btn-outline" onclick="generateAiQuestion()">✨ AI savol yaratish</button>
+            ${state.aiDraftMsg ? `<p style="color:var(--cyan-400);font-size:0.84rem;margin-top:0.5rem;">${state.aiDraftMsg}</p>` : ''}
           </div>
         `);
         return;
       }
 
-      if (state.tab === 't_assign_test' || state.tab === 't_create_test_publish') {
+      if (state.tab === 't_assign_test') {
         renderShell(`
-          ${headerBlock}
+          ${head}
           <div class="card">
-            <div class="card-title">${state.editingTestId ? 'Test sozlamalarini tahrirlash' : 'Test joylashtirish (Fakultet, Fan, Guruh va Vaqt)'}</div>
-            <form onsubmit="publishNewTest(event)" style="display:flex;flex-direction:column;gap:0.75rem;">
-              <div class="grid-2" style="gap:0.75rem;margin-bottom:0;">
-                <div>
-                  <label class="field-label">Test nomi *</label>
-                  <input id="pubTitle" class="input" placeholder="Masalan: Mexanika 1-oraliq nazorat" required />
-                </div>
-                <div>
-                  <label class="field-label">Nazorat turi</label>
-                  <select id="pubControlType" class="select">
-                    <option>Mavzuli test</option>
-                    <option>Oraliq nazorat</option>
-                    <option>Yakuniy nazorat</option>
-                  </select>
-                </div>
+            <div class="card-title">Test joylashtirish</div>
+            <form onsubmit="publishNewTest(event)" style="display:flex;flex-direction:column;gap:0.7rem;">
+              <div class="grid-2" style="gap:0.7rem;margin-bottom:0;">
+                <div><label class="field-label">Test nomi *</label><input id="pubTitle" class="input" required /></div>
+                <div><label class="field-label">Nazorat turi</label><select id="pubControlType" class="select"><option>Mavzuli test</option><option>Oraliq nazorat</option><option>Yakuniy nazorat</option></select></div>
               </div>
-
-              <div class="grid-2" style="gap:0.75rem;margin-bottom:0;">
-                <div>
-                  <label class="field-label">Fan *</label>
-                  <input id="pubSubject" class="input" value="${u.subjects || 'Umumiy fizika'}" required />
-                </div>
-                <div>
-                  <label class="field-label">Fizika bo‘limi</label>
-                  <select id="pubTopic" class="select">${TOPICS.map((t) => `<option>${t}</option>`).join('')}</select>
-                </div>
+              <div class="grid-2" style="gap:0.7rem;margin-bottom:0;">
+                <div><label class="field-label">Fan *</label><input id="pubSubject" class="input" value="${u.subjects||'Umumiy fizika'}" required /></div>
+                <div><label class="field-label">Bo‘lim</label><select id="pubTopic" class="select">${TOPICS.map(t=>`<option>${t}</option>`).join('')}</select></div>
               </div>
-
-              <div class="grid-2" style="gap:0.75rem;margin-bottom:0;">
-                <div>
-                  <label class="field-label">Fakultet *</label>
-                  <select id="pubFaculty" class="select">
-                    ${uniqueFaculties.map((f) => `<option value="${f}" ${u.faculty === f ? 'selected' : ''}>${f}</option>`).join('')}
-                  </select>
-                </div>
-                <div>
-                  <label class="field-label">Akademik guruh *</label>
-                  <input id="pubGroup" class="input" placeholder="Masalan: FIZ-21-01" value="FIZ-21-01" required />
-                </div>
+              <div class="grid-2" style="gap:0.7rem;margin-bottom:0;">
+                <div><label class="field-label">Fakultet</label><select id="pubFaculty" class="select">${faculties.map(f=>`<option ${u.faculty===f?'selected':''}>${f}</option>`).join('')}</select></div>
+                <div><label class="field-label">Akademik guruh *</label><input id="pubGroup" class="input" value="FIZ-21-01" required /></div>
               </div>
-
-              <div class="grid-2" style="gap:0.75rem;margin-bottom:0;">
-                <div>
-                  <label class="field-label">Davomiyligi (daqiqa) *</label>
-                  <input id="pubDuration" type="number" min="5" max="180" class="input" value="25" required />
-                </div>
-                <div>
-                  <label class="field-label">Savollar soni *</label>
-                  <input id="pubCount" type="number" min="1" max="50" class="input" value="${state.selectedBankIds.length || 3}" required />
-                </div>
+              <div class="grid-2" style="gap:0.7rem;margin-bottom:0;">
+                <div><label class="field-label">Davomiyligi (min)</label><input id="pubDuration" type="number" class="input" value="20" required /></div>
+                <div><label class="field-label">Savollar soni</label><input id="pubCount" type="number" class="input" value="3" required /></div>
               </div>
-
-              <div class="grid-2" style="gap:0.75rem;margin-bottom:0;">
-                <div>
-                  <label class="field-label">Boshlanish vaqti</label>
-                  <input id="pubStart" type="datetime-local" class="input" value="2026-11-29T09:00" />
-                </div>
-                <div>
-                  <label class="field-label">Tugash vaqti</label>
-                  <input id="pubEnd" type="datetime-local" class="input" value="2026-12-30T23:59" />
-                </div>
-              </div>
-
-              <div>
-                <label class="field-label">Baholash mezoni *</label>
-                <input id="pubCriteria" class="input" value="86–100%: 5 (A‘lo), 71–85%: 4 (Yaxshi), 56–70%: 3 (Qoniqarli)" required />
-              </div>
-
-              <button class="btn btn-primary" type="submit">${state.editingTestId ? 'O‘zgarishlarni saqlash' : 'Testni tasdiqlash va joylashtirish'}</button>
+              <div><label class="field-label">Baholash mezoni</label><input id="pubCriteria" class="input" value="86–100%: 5, 71–85%: 4, 56–70%: 3" required /></div>
+              <button class="btn btn-primary" type="submit">Testni joylashtirish</button>
             </form>
           </div>
         `);
@@ -1774,137 +1189,33 @@
       }
 
       if (state.tab === 't_my_tests') {
-        renderShell(`
-          ${headerBlock}
-          <div class="card">
-            <div class="card-title"><span>Mening testlarim (${myTests.length} ta)</span><button class="btn btn-primary btn-sm" onclick="navigate('t_create_test')">+ Test yaratish</button></div>
-            <div class="table-wrap"><table>
-              <thead><tr><th>Nomi</th><th>Fan / Guruh</th><th>Vaqt</th><th>Holat</th><th>Amallar</th></tr></thead>
-              <tbody>${myTests.map((t) => `
-                <tr>
-                  <td><b>${t.title}</b><div style="font-size:0.75rem;color:var(--slate-400);">${t.controlType} • ${t.questionCount} savol</div></td>
-                  <td>${t.subject} • ${t.academicGroup}</td>
-                  <td>${t.durationMin} min</td>
-                  <td><span class="badge ${t.status === 'open' ? 'badge-success' : 'badge-warn'}">${t.status === 'open' ? 'Ochiq' : 'Yopilgan'}</span></td>
-                  <td style="white-space:nowrap;">
-                    <button class="btn btn-outline btn-sm" onclick="editTeacherTest('${t.id}')">✏️</button>
-                    <button class="btn btn-outline btn-sm" onclick="toggleTestStatus('${t.id}')">${t.status === 'open' ? 'Yopish' : 'Ochish'}</button>
-                    <button class="btn btn-danger btn-sm" onclick="deleteTeacherTest('${t.id}')">🗑</button>
-                  </td>
-                </tr>
-              `).join('')}</tbody>
-            </table></div>
-          </div>
-        `);
-        return;
-      }
-
-      if (state.tab === 't_labs') {
-        renderShell(`
-          ${headerBlock}
-          <div class="card">
-            <div class="card-title">Laboratoriya topshiriqlari</div>
-            ${state.labTasks.map((lt) => `<div style="padding:0.75rem;background:var(--navy-950);border:1px solid var(--border);border-radius:10px;margin-bottom:0.6rem;"><strong>${lt.title}</strong><div style="font-size:0.8rem;color:var(--slate-400);">Guruh: ${lt.group} • Muddat: ${lt.deadline}</div></div>`).join('')}
-          </div>
-        `);
-        return;
-      }
-
-      if (state.tab === 't_independent') {
-        renderShell(`
-          ${headerBlock}
-          <div class="card">
-            <div class="card-title">Mustaqil ta’lim topshiriqlari</div>
-            ${state.independentTasks.map((it) => `<div style="padding:0.75rem;background:var(--navy-950);border:1px solid var(--border);border-radius:10px;margin-bottom:0.6rem;"><strong>${it.title}</strong><div style="font-size:0.8rem;color:var(--slate-400);">Bo‘lim: ${it.topic} • Guruh: ${it.group} • Muddat: ${it.deadline}</div></div>`).join('')}
-          </div>
-        `);
-        return;
-      }
-
-      if (state.tab === 't_students') {
-        renderShell(`
-          ${headerBlock}
-          <div class="card">
-            <div class="card-title">Talabalar ro‘yxati (${allStudents.length} nafar)</div>
-            ${allStudents.length ? `<div class="table-wrap"><table><thead><tr><th>F.I.SH</th><th>Fakultet</th><th>Guruh</th><th>XP</th></tr></thead><tbody>${allStudents.map((s) => `<tr><td><b>${getFullName(s)}</b></td><td>${s.faculty}</td><td>${s.academicGroup}</td><td style="color:var(--cyan-400);font-weight:700;">${s.points || 0} XP</td></tr>`).join('')}</tbody></table></div>` : '<p style="color:var(--slate-400);">Hali talabalar ro‘yxatdan o‘tmagan.</p>'}
-          </div>
-        `);
-        return;
-      }
-
-      if (state.tab === 't_groups') {
-        const groups = [...new Set([...allStudents.map((s) => s.academicGroup).filter(Boolean), ...myTests.map((t) => t.academicGroup).filter(Boolean)])];
-        renderShell(`
-          ${headerBlock}
-          <div class="card">
-            <div class="card-title">Akademik guruhlar (${groups.length} ta)</div>
-            <div class="grid-2" style="margin-bottom:0;">
-              ${groups.map((g) => `<div class="card" style="background:var(--navy-950);"><strong>${g}</strong><div style="font-size:0.8rem;color:var(--slate-400);">Talabalar soni: ${allStudents.filter((s) => s.academicGroup === g).length} nafar</div></div>`).join('')}
-            </div>
-          </div>
-        `);
+        renderShell(`${head}<div class="card"><div class="card-title">Mening testlarim (${myTests.length})</div>${myTests.map(t=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:0.75rem;background:var(--navy-950);border:1px solid var(--border);border-radius:10px;margin-bottom:0.55rem;"><div><b>${t.title}</b><div style="font-size:0.78rem;color:var(--slate-400);">${t.controlType} • ${t.academicGroup} • ${t.durationMin} min</div></div><button class="btn btn-danger btn-sm" onclick="state.publishedTests=state.publishedTests.filter(x=>x.id!=='${t.id}');saveAllData();render()">🗑</button></div>`).join('')||'<p style="color:var(--slate-400);">Testlar yo‘q.</p>'}</div>`);
         return;
       }
 
       if (state.tab === 't_grading') {
-        renderShell(`
-          ${headerBlock}
-          <div class="card">
-            <div class="card-title">Natijalar va baholash (${state.submissions.length} ta javob)</div>
-            ${state.submissions.length ? state.submissions.map((sub) => `
-              <div style="background:var(--navy-950);border:1px solid var(--border);border-radius:10px;padding:0.85rem;margin-bottom:0.75rem;">
-                <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
-                  <div><b>${sub.studentName}</b> (${sub.academicGroup}) — <b>${sub.testTitle}</b></div>
-                  <span class="badge badge-success">${sub.score}/${sub.total} (${sub.percent}%) • ${sub.gradeLabel}</span>
-                </div>
-                <div style="display:flex;gap:0.5rem;margin-top:0.65rem;flex-wrap:wrap;">
-                  <select id="gradeSel_${sub.id}" class="select" style="max-width:180px;">
-                    <option ${sub.gradeLabel.startsWith('5')?'selected':''}>5 (A‘lo)</option>
-                    <option ${sub.gradeLabel.startsWith('4')?'selected':''}>4 (Yaxshi)</option>
-                    <option ${sub.gradeLabel.startsWith('3')?'selected':''}>3 (Qoniqarli)</option>
-                    <option ${sub.gradeLabel.startsWith('2')?'selected':''}>2 (Qoniqarsiz)</option>
-                  </select>
-                  <input id="fbInp_${sub.id}" class="input" style="max-width:300px;" placeholder="O‘qituvchi izohi" value="${sub.teacherFeedback || ''}" />
-                  <button class="btn btn-primary btn-sm" onclick="saveSubmissionGrade('${sub.id}')">Bahoni saqlash</button>
-                </div>
-              </div>
-            `).join('') : '<p style="color:var(--slate-400);">Hali talabalar test topshirmagan.</p>'}
-          </div>
-        `);
+        renderShell(`${head}<div class="card"><div class="card-title">Talabalar natijalari (${state.submissions.length})</div>${state.submissions.length?`<div class="table-wrap"><table><thead><tr><th>Talaba</th><th>Guruh</th><th>Test</th><th>Natija</th><th>Baho</th></tr></thead><tbody>${state.submissions.map(s=>`<tr><td>${s.studentName}</td><td>${s.academicGroup}</td><td>${s.testTitle}</td><td>${s.score}/${s.total} (${s.percent}%)</td><td><span class="badge badge-success">${s.gradeLabel}</span></td></tr>`).join('')}</tbody></table></div>`:'<p style="color:var(--slate-400);">Hali natijalar yo‘q.</p>'}</div>`);
         return;
       }
 
-      if (state.tab === 't_stats') {
-        const avgAll = state.submissions.length
-          ? Math.round(state.submissions.reduce((a, b) => a + b.percent, 0) / state.submissions.length)
-          : 0;
-        renderShell(`
-          ${headerBlock}
-          <div class="grid-2">
-            <div class="card"><div style="color:var(--slate-400);font-size:0.8rem;">Umumiy o‘rtacha o‘zlashtirish</div><div style="font-size:2rem;font-weight:800;color:var(--cyan-400);">${avgAll}%</div></div>
-            <div class="card"><div style="color:var(--slate-400);font-size:0.8rem;">Faol testlar</div><div style="font-size:2rem;font-weight:800;">${myTests.filter((t) => t.status === 'open').length} / ${myTests.length}</div></div>
+      renderShell(`
+        ${head}
+        <div class="grid-4">
+          <div class="card"><div style="color:var(--slate-400);font-size:0.8rem;">Mening testlarim</div><div style="font-size:1.8rem;font-weight:800;color:var(--cyan-400);">${myTests.length}</div></div>
+          <div class="card"><div style="color:var(--slate-400);font-size:0.8rem;">Savollar bazasi</div><div style="font-size:1.8rem;font-weight:800;">${state.questions.length}</div></div>
+          <div class="card"><div style="color:var(--slate-400);font-size:0.8rem;">Talabalar</div><div style="font-size:1.8rem;font-weight:800;">${allStudents.length}</div></div>
+          <div class="card"><div style="color:var(--slate-400);font-size:0.8rem;">Natijalar</div><div style="font-size:1.8rem;font-weight:800;">${state.submissions.length}</div></div>
+        </div>
+        <div class="card">
+          <div class="card-title">O‘qitiladigan fanlar va tezkor amallar</div>
+          <p style="margin-bottom:0.85rem;color:var(--slate-300);">Fanlar: <b>${u.subjects}</b></p>
+          <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="navigate('t_create_test')">➕ Test yaratish</button>
+            <button class="btn btn-outline" onclick="navigate('t_assign_test')">🎯 Test joylashtirish</button>
+            <button class="btn btn-outline" onclick="navigate('t_grading')">✅ Natijalarni ko‘rish</button>
           </div>
-        `);
-        return;
-      }
-
-      if (state.tab === 't_materials') {
-        renderShell(`
-          ${headerBlock}
-          <div class="card">
-            <div class="card-title">O‘quv materiallarini yuklash</div>
-            <form onsubmit="event.preventDefault();if(!guardAction('teacher','Material yuklash'))return;state.materials.unshift({id:'m_'+Date.now(),title:document.getElementById('matTitle').value.trim(),subject:document.getElementById('matSub').value.trim(),faculty:u.faculty,type:document.getElementById('matType').value});saveAllData();render();" style="display:flex;flex-direction:column;gap:0.65rem;margin-bottom:1rem;">
-              <input id="matTitle" class="input" placeholder="Material nomi (masalan: Termodinamika konspekti)" required />
-              <div class="grid-2" style="gap:0.6rem;margin-bottom:0;">
-                <input id="matSub" class="input" value="${u.subjects || 'Umumiy fizika'}" required />
-                <select id="matType" class="select"><option>Ma’ruza matni</option><option>Masalalar to‘plami</option><option>Laboratoriya yo‘riqnomasi</option></select>
-              </div>
-              <button class="btn btn-primary" type="submit">+ Material qo‘shish</button>
-            </form>
-            ${state.materials.map((m) => `<div style="padding:0.65rem;background:var(--navy-950);border:1px solid var(--border);border-radius:10px;margin-bottom:0.5rem;"><b>${m.title}</b> <span class="badge">${m.type}</span></div>`).join('')}
-          </div>
-        `);
-      }
+        </div>
+      `);
     }
 
     function render() {
