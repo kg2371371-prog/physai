@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>PhysAI — Urganch davlat pedagogika instituti</title>
+  <title>PhysAI — Universitet Fizika Ta’lim Platformasi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
@@ -16,7 +16,7 @@
       --navy-800: #112244;
       --cyan-500: #06b6d4;
       --cyan-400: #22d3ee;
-      --cyan-glow: rgba(34, 211, 238, 0.16);
+      --cyan-glow: rgba(34, 211, 238, 0.15);
       --white: #ffffff;
       --slate-300: #cbd5e1;
       --slate-400: #94a3b8;
@@ -28,7 +28,6 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background: var(--navy-950);
@@ -38,12 +37,11 @@
     }
 
     .app-shell { display: flex; min-height: 100vh; }
-
     .sidebar {
-      width: 280px;
+      width: 276px;
       background: var(--navy-900);
       border-right: 1px solid var(--border);
-      padding: 1.25rem 0.9rem;
+      padding: 1.15rem 0.85rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -53,52 +51,45 @@
       transition: transform 0.25s ease;
       overflow-y: auto;
     }
-
     .main-area {
       flex: 1;
-      margin-left: 280px;
-      padding: 1.65rem 1.9rem;
+      margin-left: 276px;
+      padding: 1.5rem 1.8rem;
       max-width: 1440px;
       width: 100%;
     }
-
     .brand {
       display: flex;
       align-items: center;
       gap: 0.7rem;
-      padding: 0 0.35rem 1rem;
+      padding: 0 0.35rem 0.9rem;
       border-bottom: 1px solid var(--border);
     }
-
     .brand-icon {
-      width: 40px; height: 40px;
-      border-radius: 12px;
+      width: 38px; height: 38px;
+      border-radius: 11px;
       background: linear-gradient(135deg, var(--cyan-500), #0284c7);
       display: grid; place-items: center;
-      color: var(--navy-950); font-weight: 800; font-size: 1.1rem;
-      box-shadow: 0 0 18px rgba(6, 182, 212, 0.35);
+      color: var(--navy-950); font-weight: 800; font-size: 1.05rem;
       flex-shrink: 0;
     }
-
-    .brand h1 { font-size: 1.25rem; font-weight: 800; }
+    .brand h1 { font-size: 1.2rem; font-weight: 800; }
     .brand span { display: block; font-size: 0.68rem; color: var(--cyan-400); }
 
-    .nav-list { display: flex; flex-direction: column; gap: 0.25rem; margin-top: 0.95rem; }
-
+    .nav-list { display: flex; flex-direction: column; gap: 0.22rem; margin-top: 0.85rem; }
     .nav-btn {
       width: 100%;
-      padding: 0.6rem 0.8rem;
+      padding: 0.56rem 0.78rem;
       border-radius: 10px;
       border: 1px solid transparent;
       background: transparent;
       color: var(--slate-300);
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 500;
       cursor: pointer;
       text-align: left;
       transition: 0.2s;
     }
-
     .nav-btn:hover { background: rgba(255,255,255,0.04); color: var(--white); }
     .nav-btn.active {
       background: var(--cyan-glow);
@@ -111,51 +102,38 @@
       background: var(--navy-800);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 0.8rem;
-      margin-top: 0.9rem;
+      padding: 0.75rem;
+      margin-top: 0.85rem;
     }
-
-    .profile-name { font-size: 0.88rem; font-weight: 700; color: var(--white); }
-    .profile-sub { font-size: 0.74rem; color: var(--slate-400); margin-top: 0.15rem; }
+    .profile-name { font-size: 0.86rem; font-weight: 700; }
+    .profile-sub { font-size: 0.73rem; color: var(--slate-400); margin-top: 0.12rem; }
 
     .page-header {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 1rem;
-      margin-bottom: 1.35rem;
+      gap: 0.9rem;
+      margin-bottom: 1.25rem;
     }
+    .page-title { font-size: 1.42rem; font-weight: 800; }
+    .page-subtitle { color: var(--slate-400); font-size: 0.85rem; }
 
-    .page-title { font-size: 1.5rem; font-weight: 800; }
-    .page-subtitle { color: var(--slate-400); font-size: 0.88rem; }
-
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-      gap: 1rem;
-      margin-bottom: 1.3rem;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.15rem;
-      margin-bottom: 1.3rem;
-    }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.9rem; margin-bottom: 1.2rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.9rem; margin-bottom: 1.2rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.05rem; margin-bottom: 1.2rem; }
 
     .card {
       background: var(--navy-900);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 1.2rem;
+      padding: 1.15rem;
       margin-bottom: 1rem;
     }
-
     .card-title {
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 700;
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.8rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -167,183 +145,165 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.4rem;
-      padding: 0.56rem 0.9rem;
+      gap: 0.38rem;
+      padding: 0.54rem 0.88rem;
       border-radius: 10px;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
       border: 1px solid transparent;
       transition: 0.2s;
     }
-
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .btn-primary { background: var(--cyan-500); color: var(--navy-950); }
     .btn-primary:hover:not(:disabled) { background: var(--cyan-400); }
     .btn-outline { background: transparent; border-color: var(--border); color: var(--white); }
     .btn-outline:hover:not(:disabled) { border-color: var(--cyan-400); background: var(--cyan-glow); }
     .btn-danger { background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.4); color: #fca5a5; }
     .btn-success { background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.4); color: #6ee7b7; }
-    .btn-sm { padding: 0.36rem 0.65rem; font-size: 0.75rem; }
+    .btn-sm { padding: 0.34rem 0.62rem; font-size: 0.74rem; }
 
     .input, .select, .textarea {
       width: 100%;
       background: var(--navy-950);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 0.56rem 0.78rem;
+      padding: 0.54rem 0.75rem;
       color: var(--white);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-family: inherit;
     }
-
     .field-label {
       display: block;
-      font-size: 0.77rem;
+      font-size: 0.76rem;
       color: var(--slate-300);
-      margin-bottom: 0.28rem;
+      margin-bottom: 0.25rem;
       font-weight: 600;
     }
 
     .badge {
       display: inline-flex;
       align-items: center;
-      padding: 0.2rem 0.56rem;
+      padding: 0.18rem 0.52rem;
       border-radius: 999px;
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       font-weight: 600;
       background: var(--cyan-glow);
       color: var(--cyan-400);
       border: 1px solid rgba(34, 211, 238, 0.3);
     }
-
     .badge-warn { background: rgba(245, 158, 11, 0.15); color: #fcd34d; border-color: rgba(245, 158, 11, 0.35); }
     .badge-success { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.35); }
     .badge-danger { background: rgba(239, 68, 68, 0.15); color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
 
     .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
-    th, td { text-align: left; padding: 0.68rem 0.72rem; border-bottom: 1px solid rgba(255,255,255,0.07); }
-    th { color: var(--slate-400); font-size: 0.71rem; text-transform: uppercase; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td { text-align: left; padding: 0.64rem 0.68rem; border-bottom: 1px solid rgba(255,255,255,0.07); }
+    th { color: var(--slate-400); font-size: 0.7rem; text-transform: uppercase; }
 
     .option-btn {
       width: 100%;
       text-align: left;
-      padding: 0.8rem 0.92rem;
+      padding: 0.75rem 0.9rem;
       border-radius: 10px;
       background: var(--navy-950);
       border: 1px solid var(--border);
       color: var(--white);
       cursor: pointer;
       display: flex;
-      gap: 0.65rem;
-      margin-bottom: 0.55rem;
+      gap: 0.6rem;
+      margin-bottom: 0.5rem;
     }
-
     .option-btn.selected { border-color: var(--cyan-400); background: var(--cyan-glow); }
 
     .chat-box {
-      max-height: 430px;
+      max-height: 410px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 0.75rem;
-      padding: 0.35rem;
-      margin-bottom: 0.9rem;
+      gap: 0.7rem;
+      padding: 0.3rem;
+      margin-bottom: 0.85rem;
     }
-
     .chat-msg {
-      padding: 0.78rem 0.92rem;
+      padding: 0.75rem 0.9rem;
       border-radius: 12px;
       max-width: 88%;
-      font-size: 0.87rem;
+      font-size: 0.86rem;
       white-space: pre-wrap;
       word-break: break-word;
     }
+    .chat-msg.user { align-self: flex-end; background: var(--cyan-500); color: var(--navy-950); font-weight: 600; }
+    .chat-msg.ai, .chat-msg.system { align-self: flex-start; background: var(--navy-800); border: 1px solid var(--border); }
 
-    .chat-msg.user {
-      align-self: flex-end;
-      background: var(--cyan-500);
-      color: var(--navy-950);
-      font-weight: 600;
-    }
-
-    .chat-msg.ai, .chat-msg.system {
-      align-self: flex-start;
-      background: var(--navy-800);
-      border: 1px solid var(--border);
-      color: var(--white);
-    }
-
-    .onboarding-wrap {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 1rem;
-    }
-
+    .onboarding-wrap { min-height: 100vh; display: grid; place-items: center; padding: 1rem; }
     .onboarding-card {
       width: 100%;
-      max-width: 660px;
+      max-width: 650px;
       background: var(--navy-900);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 1.5rem;
+      padding: 1.45rem;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
-
-    .role-choice {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.55rem;
-      margin-bottom: 0.4rem;
-    }
-
+    .role-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
     .role-choice button {
-      padding: 0.72rem 0.5rem;
+      padding: 0.72rem;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--navy-950);
       color: var(--slate-300);
       font-weight: 700;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       cursor: pointer;
     }
-
-    .role-choice button.active {
-      border-color: var(--cyan-400);
-      background: var(--cyan-glow);
-      color: var(--cyan-400);
-    }
+    .role-choice button.active { border-color: var(--cyan-400); background: var(--cyan-glow); color: var(--cyan-400); }
 
     .mobile-topbar {
       display: none;
       background: var(--navy-900);
       border-bottom: 1px solid var(--border);
-      padding: 0.75rem 1rem;
+      padding: 0.72rem 1rem;
       align-items: center;
       justify-content: space-between;
       position: sticky;
       top: 0;
       z-index: 35;
     }
-
     .overlay { display: none; }
+
+    .progress-bar {
+      height: 10px;
+      background: var(--navy-950);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin: 0.45rem 0;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan-500), var(--success));
+      transition: width 0.25s ease;
+    }
+
+    canvas.lab-canvas {
+      width: 100%;
+      max-width: 560px;
+      height: 180px;
+      background: var(--navy-950);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: block;
+      margin: 0.75rem 0;
+    }
 
     @media (max-width: 900px) {
       .mobile-topbar { display: flex; }
       .sidebar { transform: translateX(-100%); }
       .sidebar.open { transform: translateX(0); }
-      .overlay.open {
-        display: block;
-        position: fixed;
-        inset: 0;
-        background: rgba(0,0,0,0.65);
-        z-index: 38;
-      }
-      .main-area { margin-left: 0; padding: 1.05rem; }
-      .onboarding-card { padding: 1.15rem; border-radius: 14px; }
-      .role-choice { grid-template-columns: 1fr; }
+      .overlay.open { display: block; position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 38; }
+      .main-area { margin-left: 0; padding: 1rem; }
+      .onboarding-card { padding: 1.1rem; }
     }
   </style>
 </head>
@@ -351,176 +311,121 @@
   <div id="root"></div>
 
   <script>
-    window.PHYSAI_CONFIG = {
-      apiBaseUrl: '',
-      teacherInviteCode: 'PHYSAITEACH2026',
-      adminInviteCode: 'PHYSAIADMIN2026'
-    };
-
+    // Eslatma: Hech qanday maxfiy kirish kodi frontendda saqlanmaydi. Server (/api/auth/verify-role) tekshiradi.
     const DEFAULT_UNIVERSITIES = {
       "Urganch davlat pedagogika instituti": {
         "Fizika va matematika fakulteti": {
-          majors: [
-            "Fizika va astronomiya o‘qitish metodikasi",
-            "Matematika va informatika",
-            "Fizika"
-          ],
-          departments: [
-            "Fizika va uni o‘qitish metodikasi kafedrasi",
-            "Umumiy fizika kafedrasi",
-            "Axborot texnologiyalari va matematika kafedrasi"
-          ]
+          majors: ["Fizika va astronomiya o‘qitish metodikasi", "Matematika va informatika", "Fizika"],
+          departments: ["Fizika va uni o‘qitish metodikasi kafedrasi", "Umumiy fizika kafedrasi"]
         },
         "Tabiiy fanlar fakulteti": {
-          majors: [
-            "Tabiiy fanlar",
-            "Kimyo va biologiya"
-          ],
-          departments: [
-            "Tabiiy fanlar kafedrasi",
-            "Umumiy pedagogika va tabiiy fanlar metodikasi kafedrasi"
-          ]
+          majors: ["Tabiiy fanlar", "Kimyo va biologiya"],
+          departments: ["Tabiiy fanlar kafedrasi"]
         }
       }
     };
 
-    const TOPICS = ['Mexanika', 'Elektr va magnetizm', 'Optika', 'Termodinamika'];
-
-    const LABS = [
-      { id: 'free-fall', title: 'Erkin tushish simulyatsiyasi', formula: 'h = ½gt², v = gt' },
-      { id: 'newtons-laws', title: 'Nyuton qonunlari', formula: 'a = (F - μmg) / m' },
-      { id: 'pendulum', title: 'Matematik mayatnik', formula: 'T = 2π√(L / g)' },
-      { id: 'ohms-law', title: 'Om qonuni', formula: 'I = U / R' },
-      { id: 'circuits', title: 'Elektr zanjirlari', formula: 'R_ket = R₁+R₂ | R_par = (R₁·R₂)/(R₁+R₂)' },
-      { id: 'refraction', title: 'Yorug‘likning sinishi', formula: 'n₁·sin(θ₁) = n₂·sin(θ₂)' }
+    const TOPICS = [
+      'Mexanika', 'Kinematika', 'Dinamika', 'Elektr va magnetizm',
+      'Optika', 'Termodinamika', 'Molekulyar fizika',
+      'Tebranish va to‘lqinlar', 'Elektr zanjirlari', 'Zamonaviy fizika'
     ];
 
-    const DEFAULT_QUESTIONS = [
-      {
-        id: 'q1', topic: 'Mexanika', ownerId: 'teacher_demo_1',
-        question: 'Jism 45 m balandlikdan boshlang‘ich tezliksiz erkin tushmoqda. U yerga necha sekundda tushadi? (g = 10 m/s²)',
-        options: { A: '2 s', B: '3 s', C: '4.5 s', D: '9 s' },
-        correct: 'B',
-        explanation: 't = √(2h / g) = √(90 / 10) = 3 s.'
-      },
-      {
-        id: 'q2', topic: 'Mexanika', ownerId: 'teacher_demo_1',
-        question: 'Massasi 4 kg bo‘lgan jismga 20 N kuch ta’sir qilsa, tezlanish qanday bo‘ladi? (Ishqalanish 0)',
-        options: { A: '4 m/s²', B: '80 m/s²', C: '5 m/s²', D: '0.2 m/s²' },
-        correct: 'C',
-        explanation: 'Nyutonning 2-qonuni: a = F / m = 20 / 4 = 5 m/s².'
-      },
-      {
-        id: 'q3', topic: 'Elektr va magnetizm', ownerId: 'teacher_demo_1',
-        question: 'Qarshiligi 12 Ω o‘tkazgichda kuchlanish 36 V bo‘lsa, tok kuchini toping.',
-        options: { A: '3 A', B: '0.33 A', C: '432 A', D: '24 A' },
-        correct: 'A',
-        explanation: 'Om qonuni: I = U / R = 36 / 12 = 3 A.'
-      },
-      {
-        id: 'q4', topic: 'Optika', ownerId: 'teacher_demo_1',
-        question: 'Fokus masofasi 0.25 m bo‘lgan yig‘uvchi linzaning optik kuchini toping.',
-        options: { A: '0.25 dptr', B: '2.5 dptr', C: '4 dptr', D: '25 dptr' },
-        correct: 'C',
-        explanation: 'D = 1 / F = 1 / 0.25 = 4 dioptriya.'
-      },
-      {
-        id: 'q5', topic: 'Termodinamika', ownerId: 'teacher_demo_1',
-        question: 'Izotermik jarayonda ideal gazning qaysi parametri o‘zgarmas qoladi?',
-        options: { A: 'Bosim (P)', B: 'Hajm (V)', C: 'Harorat (T)', D: 'Zichlik (ρ)' },
-        correct: 'C',
-        explanation: 'Izotermik jarayon o‘zgarmas haroratda (T = const) kechadi.'
-      }
+    const ASSIGNMENT_TYPES = [
+      'Oddiy amaliy masala', 'Murakkab hisoblash masalasi', 'Formulalar bilan ishlash',
+      'Grafik va diagramma tahlili', 'Keys-stadi', 'Mustaqil ish',
+      'Seminar topshirig‘i', 'Laboratoriya hisoboti'
     ];
 
-    const DEFAULT_GROUPS = [
+    const DEFAULT_LABS = [
       {
-        id: 'grp_demo_1',
-        ownerId: 'teacher_demo_1',
-        name: 'FIZ-21-01',
+        id: 'lab_mech_1',
+        ownerId: 'system',
+        groupId: '',
+        category: 'Mexanika',
         subject: 'Umumiy fizika',
-        faculty: 'Fizika va matematika fakulteti',
-        course: '2',
-        description: 'Mexanika va molekulyar fizika mustaqil guruhi',
-        inviteCode: 'GRP-FIZ2101',
-        students: []
-      }
-    ];
-
-    const DEFAULT_TESTS = [
-      {
-        id: 'pub_t1',
-        ownerId: 'teacher_demo_1',
-        title: 'Mexanika — 1-oraliq nazorat testi',
-        controlType: 'Oraliq nazorat',
-        subject: 'Umumiy fizika',
-        topic: 'Mexanika',
-        faculty: 'Fizika va matematika fakulteti',
-        groupId: 'grp_demo_1',
-        academicGroup: 'FIZ-21-01',
-        durationMin: 20,
-        deadline: '2026-12-31T23:59',
-        status: 'open', // open | closed | archived
-        questionIds: ['q1', 'q2']
-      }
-    ];
-
-    const DEFAULT_LAB_TASKS = [
-      {
-        id: 'lab_t1',
-        ownerId: 'teacher_demo_1',
-        labId: 'free-fall',
+        topic: 'Erkin tushish',
         title: 'Erkin tushish tezlanishini aniqlash',
-        academicGroup: 'FIZ-21-01',
-        deadline: '2026-12-31',
-        description: 'Balandlikni o‘zgartirib, tushish vaqtini 3 ta qiymat uchun yozib oling.'
+        theory: 'Yerning tortishish maydonida havoning qarshiligi hisobga olinmaganda barcha jismlar bir xil g ≈ 9.8 m/s² tezlanish bilan tushadi.',
+        objective: 'Turli balandliklardan tushish vaqtini o‘lchab, tezlanish va oxirgi tezlikni hisoblash.',
+        equipment: 'Elektron sekundomer, o‘lchov tasmasi, po‘lat sharik, fotodatchik.',
+        procedure: '1. Balandlik h ni tanlang. 2. Tajribani ishga tushiring. 3. Vaqt t va tezlik v ni qayd eting.',
+        simulatorType: 'free-fall',
+        formulas: 'h = ½·g·t²  |  v = g·t',
+        controlQuestions: ['Erkin tushish tezlanishi jism massasiga bog‘liqmi?', 'Balandlik 4 marta ortsa, tushish vaqti necha marta ortadi?'],
+        isArchived: false
+      },
+      {
+        id: 'lab_dyn_1',
+        ownerId: 'system',
+        groupId: '',
+        category: 'Dinamika',
+        subject: 'Umumiy fizika',
+        topic: 'Nyutonning 2-qonuni',
+        title: 'Gorizontal tekislikda jism harakati va ishqalanish',
+        theory: 'Jismning tezlanishi unga ta’sir etuvchi natijaviy kuchga to‘g‘ri proporsional, massasiga teskari proporsional.',
+        objective: 'Tortish kuchi, massa va ishqalanish koeffitsiyentining tezlanishga ta’sirini o‘rganish.',
+        equipment: 'Dinamometr, aravacha, yuklar to‘plami, tribometr.',
+        procedure: '1. Massa m va kuch F ni o‘rnating. 2. Ishqalanish koeffitsiyentini o‘zgartiring. 3. Tezlanish grafigini kuzating.',
+        simulatorType: 'newtons-laws',
+        formulas: 'F_ishq = μ·m·g  |  a = (F - F_ishq) / m',
+        controlQuestions: ['Qachon jism tekis harakatlanadi?', 'Ishqalanish koeffitsiyenti oshsa tezlanish qanday o‘zgaradi?'],
+        isArchived: false
+      },
+      {
+        id: 'lab_elec_1',
+        ownerId: 'system',
+        groupId: '',
+        category: 'Elektr va magnetizm',
+        subject: 'Elektromagnetizm',
+        topic: 'Zanjirning bir qismi uchun Om qonuni',
+        title: 'Om qonuni va qarshilik bog‘liqligi',
+        theory: 'O‘tkazgichdan o‘tayotgan tok kuchi uning uchlaridagi kuchlanishga to‘g‘ri, qarshiligiga teskari proporsional.',
+        objective: 'Kuchlanish va qarshilikni o‘zgartirib tok kuchi hamda quvvatni aniqlash.',
+        equipment: 'Tok manbai, ampermetr, voltmetr, reostat, ulash simlari.',
+        procedure: '1. Kuchlanish U ni tanlang. 2. Qarshilik R ni o‘zgartiring. 3. Tok kuchi I va quvvat P ni yozib oling.',
+        simulatorType: 'ohms-law',
+        formulas: 'I = U / R  |  P = U·I',
+        controlQuestions: ['Qarshilik 2 marta kamaysa tok kuchi qanday o‘zgaradi?', 'Qisqa tutashuv nimadan kelib chiqadi?'],
+        isArchived: false
+      },
+      {
+        id: 'lab_osc_1',
+        ownerId: 'system',
+        groupId: '',
+        category: 'Tebranish va to‘lqinlar',
+        subject: 'Mexanika va tebranishlar',
+        topic: 'Matematik mayatnik',
+        title: 'Matematik mayatnik tebranish davrini o‘rganish',
+        theory: 'Kichik burchaklarda matematik mayatnikning tebranish davri ip uzunligining kvadrat ildiziga to‘g‘ri proporsional.',
+        objective: 'Mayatnik uzunligi L ni o‘zgartirib tebranish davri T va chastota ν ni aniqlash.',
+        equipment: 'Shtativ, cho‘zilmas ip, sharcha, sekundomer.',
+        procedure: '1. Ip uzunligi L ni tanlang. 2. Tebranish davrini o‘lchang. 3. Chastotani hisoblang.',
+        simulatorType: 'pendulum',
+        formulas: 'T = 2π·√(L / g)  |  ν = 1 / T',
+        controlQuestions: ['Tebranish davri sharcha massasiga bog‘liqmi?', 'Oy sirtida mayatnik sekinroq tebranadimi yoki tezroq?'],
+        isArchived: false
+      },
+      {
+        id: 'lab_opt_1',
+        ownerId: 'system',
+        groupId: '',
+        category: 'Optika',
+        subject: 'Optika',
+        topic: 'Yorug‘likning sinish qonuni',
+        title: 'Muhitning sindirish ko‘rsatkichini aniqlash',
+        theory: 'Yorug‘lik nuri bir muhitdan ikkinchisiga o‘tganda tushish burchagi sinusi bilan sinish burchagi sinusi nisbati o‘zgarmas bo‘ladi.',
+        objective: 'Tushish burchagini o‘zgartirib sinish burchagini hisoblash.',
+        equipment: 'Lazer manbai, yarim silindrik shisha/suv idish, transportir.',
+        procedure: '1. Tushish burchagini tanlang. 2. Muhit sindirish ko‘rsatkichi n₂ ni o‘rnating. 3. Sinish burchagini qayd eting.',
+        simulatorType: 'refraction',
+        formulas: 'n₁·sin(θ₁) = n₂·sin(θ₂)',
+        controlQuestions: ['To‘la ichki qaytish qachon yuz beradi?', 'Suvning sindirish ko‘rsatkichi nechaga teng?'],
+        isArchived: false
       }
     ];
 
-    const STUDENT_TABS = ['dashboard', 'tests', 'lab', 'tutor'];
-    const TEACHER_TABS = [
-      't_dashboard', 't_groups', 't_create_test', 't_my_tests', 't_labs', 't_grading', 't_stats'
-    ];
-    const ADMIN_TABS = [
-      'a_dashboard', 'a_users', 'a_groups', 'a_universities', 'a_content', 'a_audit', 'a_backup'
-    ];
-
-    function getApiBase() {
-      if (window.PHYSAI_CONFIG?.apiBaseUrl) return window.PHYSAI_CONFIG.apiBaseUrl.replace(/\/$/, '');
-      if (window.location.protocol.startsWith('http')) return window.location.origin;
-      return '';
-    }
-
-    function buildApiUrl(path) {
-      const base = getApiBase();
-      return base ? `${base}${path}` : path;
-    }
-
-    function initTelegramWebApp() {
-      const tg = window.Telegram?.WebApp;
-      if (tg) {
-        tg.ready();
-        tg.expand();
-        return { initData: tg.initData || '', tgUser: tg.initDataUnsafe?.user || null };
-      }
-      return { initData: '', tgUser: null };
-    }
-
-    const tgCtx = initTelegramWebApp();
-
-    function getSessionKey() {
-      if (tgCtx.tgUser?.id) return 'tg_' + tgCtx.tgUser.id;
-      let localUid = localStorage.getItem('physai_device_uid');
-      if (!localUid) {
-        localUid = 'dev_' + Math.random().toString(36).slice(2, 10);
-        localStorage.setItem('physai_device_uid', localUid);
-      }
-      return localUid;
-    }
-
-    const sessionKey = getSessionKey();
-
-    function safeReadJson(key, fallback) {
+    function safeRead(key, fallback) {
       try {
         const raw = localStorage.getItem(key);
         return raw ? JSON.parse(raw) : fallback;
@@ -528,15 +433,161 @@
         return fallback;
       }
     }
-
-    function safeWriteJson(key, val) {
+    function safeWrite(key, val) {
       localStorage.setItem(key, JSON.stringify(val));
     }
 
-    function logAudit(action, target, details = '') {
-      const logs = safeReadJson('physai_audit_logs_v1', []);
-      logs.unshift({
-        id: 'aud_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+    // 13-MODUL: Eski ma'lumotlarni o'chirmasdan zaxiralash va xavfsiz migratsiya
+    function runSafeMigrationAndBackup() {
+      const migratedFlag = localStorage.getItem('physai_v2_migrated_at');
+      const legacyUsers = safeRead('physai_users_v1', {});
+      const legacyGroups = safeRead('physai_groups_v1', []);
+      const legacyTests = safeRead('physai_tests_v1', []);
+      const legacyQuestions = safeRead('physai_questions_v1', []);
+      const legacySubs = safeRead('physai_submissions_v1', []);
+
+      if (!migratedFlag) {
+        const preBackup = {
+          createdAt: new Date().toISOString(),
+          reason: 'Pre-v2-upgrade auto snapshot',
+          users: legacyUsers,
+          groups: legacyGroups,
+          tests: legacyTests,
+          questions: legacyQuestions,
+          submissions: legacySubs
+        };
+        safeWrite('physai_pre_migration_backup_v2', preBackup);
+        localStorage.setItem('physai_v2_migrated_at', new Date().toISOString());
+      }
+
+      // Eski yozuvlarga yetishmayotgan yangi maydonlarni qo'shamiz, eski ID va ballarni saqlaymiz
+      Object.keys(legacyUsers).forEach(uid => {
+        const u = legacyUsers[uid];
+        if (u.role === 'admin') u.role = 'super_admin';
+        u.totalRating = Number(u.totalRating ?? u.points ?? 0);
+        u.studentCode = u.studentCode || u.studentId || ('ST-' + uid.slice(-5).toUpperCase());
+        u.createdAt = u.createdAt || new Date().toISOString().slice(0, 10);
+        u.isArchived = Boolean(u.isArchived);
+      });
+      safeWrite('physai_users_v1', legacyUsers);
+
+      legacyTests.forEach(t => {
+        if (!t.status || t.status === 'open') t.status = 'published';
+        t.sourceType = t.sourceType || 'manual';
+      });
+      safeWrite('physai_tests_v1', legacyTests);
+    }
+
+    runSafeMigrationAndBackup();
+
+    const tg = window.Telegram?.WebApp;
+    if (tg) { tg.ready(); tg.expand(); }
+    const tgUser = tg?.initDataUnsafe?.user || null;
+    const tgInitData = tg?.initData || '';
+
+    function getSessionKey() {
+      if (tgUser?.id) return 'tg_' + tgUser.id;
+      let uid = localStorage.getItem('physai_device_uid');
+      if (!uid) {
+        uid = 'dev_' + Math.random().toString(36).slice(2, 10);
+        localStorage.setItem('physai_device_uid', uid);
+      }
+      return uid;
+    }
+
+    const sessionKey = getSessionKey();
+    const urlParams = new URLSearchParams(window.location.search);
+    const isOwnerEntryRequested = urlParams.get('portal') === 'owner';
+
+    const state = {
+      sessionKey,
+      isRegistered: false,
+      editingProfile: false,
+      formRole: 'student', // Oddiy interfeysda faqat 'student' yoki 'teacher'
+      ownerModalOpen: isOwnerEntryRequested,
+      authLoading: false,
+      formError: '',
+      notice: '',
+      currentUser: null,
+      tab: 'dashboard',
+      // Data collections
+      usersMap: safeRead('physai_users_v1', {}),
+      groups: safeRead('physai_groups_v1', []),
+      tests: safeRead('physai_tests_v1', []),
+      questions: safeRead('physai_questions_v1', []),
+      submissions: safeRead('physai_submissions_v1', []),
+      assignments: safeRead('physai_assignments_v2', []),
+      assignmentSubs: safeRead('physai_assignment_subs_v2', []),
+      labs: safeRead('physai_labs_v2', DEFAULT_LABS),
+      labReports: safeRead('physai_lab_reports_v2', []),
+      ratingLogs: safeRead('physai_rating_logs_v2', []),
+      auditLogs: safeRead('physai_audit_logs_v1', []),
+      // Draft / UI states
+      draftTestId: null,
+      draftQuestions: [],
+      editingLabId: null,
+      activeLabId: 'lab_mech_1',
+      labParams: { h: 50, g: 9.8, f: 30, m: 5, mu: 0.2, u: 12, r: 4, l: 1.5, angle: 40, n2: 1.33 },
+      quiz: { active: false, testId: null, idx: 0, answers: {}, submitted: false },
+      chat: [{ sender: 'system', text: 'Assalomu alaykum! Men PhysAI Yordamchisiman. Mavzuni tushuntirish, masalani bosqichma-bosqich yechish va laboratoriya natijalarini tahlil qilishda yordam beraman.' }],
+      tutorDraft: '',
+      aiLoading: false,
+      searchFilters: { query: '', group: '', faculty: '', major: '', course: '', university: '', date: '', page: 1 },
+      showArchived: false
+    };
+
+    const existingUser = state.usersMap[sessionKey];
+    if (existingUser && existingUser.firstName && existingUser.lastName) {
+      state.currentUser = existingUser;
+      state.isRegistered = true;
+      state.tab = existingUser.role === 'super_admin' ? 'sa_dashboard' : 'dashboard';
+    } else {
+      const uniMap = safeRead('physai_universities_v1', DEFAULT_UNIVERSITIES);
+      const u0 = Object.keys(uniMap)[0];
+      const f0 = Object.keys(uniMap[u0])[0];
+      state.currentUser = {
+        id: sessionKey,
+        telegramId: tgUser?.id ? String(tgUser.id) : '',
+        firstName: tgUser?.first_name || '',
+        lastName: tgUser?.last_name || '',
+        role: 'student',
+        accountStatus: 'active',
+        university: u0,
+        faculty: f0,
+        department: uniMap[u0][f0].departments[0] || '',
+        major: uniMap[u0][f0].majors[0] || '',
+        stage: 'Bakalavr',
+        course: '1',
+        academicGroup: '',
+        studentCode: 'ST-' + sessionKey.slice(-5).toUpperCase(),
+        position: 'Katta o‘qituvchi',
+        subjects: 'Umumiy fizika',
+        totalRating: 0,
+        isArchived: false,
+        createdAt: new Date().toISOString().slice(0, 10)
+      };
+    }
+
+    function persistAll() {
+      if (state.currentUser && state.isRegistered) {
+        state.usersMap[state.sessionKey] = { ...state.currentUser };
+      }
+      safeWrite('physai_users_v1', state.usersMap);
+      safeWrite('physai_groups_v1', state.groups);
+      safeWrite('physai_tests_v1', state.tests);
+      safeWrite('physai_questions_v1', state.questions);
+      safeWrite('physai_submissions_v1', state.submissions);
+      safeWrite('physai_assignments_v2', state.assignments);
+      safeWrite('physai_assignment_subs_v2', state.assignmentSubs);
+      safeWrite('physai_labs_v2', state.labs);
+      safeWrite('physai_lab_reports_v2', state.labReports);
+      safeWrite('physai_rating_logs_v2', state.ratingLogs);
+      safeWrite('physai_audit_logs_v1', state.auditLogs);
+    }
+
+    function addAudit(action, target, details = '') {
+      state.auditLogs.unshift({
+        id: 'aud_' + Date.now(),
         actorId: state.sessionKey,
         actorName: getFullName(state.currentUser),
         actorRole: state.currentUser?.role || 'guest',
@@ -545,529 +596,931 @@
         details,
         createdAt: new Date().toLocaleString('uz-UZ')
       });
-      safeWriteJson('physai_audit_logs_v1', logs.slice(0, 300));
+      state.auditLogs = state.auditLogs.slice(0, 500);
+      safeWrite('physai_audit_logs_v1', state.auditLogs);
     }
 
-    function registerBotUserVisit(u) {
-      const botUsers = safeReadJson('physai_bot_users_v1', {});
-      botUsers[state.sessionKey] = {
-        id: state.sessionKey,
-        tgId: tgCtx.tgUser?.id || null,
-        username: tgCtx.tgUser?.username || '',
-        name: getFullName(u),
-        role: u.role,
-        lastSeen: new Date().toLocaleString('uz-UZ')
-      };
-      safeWriteJson('physai_bot_users_v1', botUsers);
-    }
-
-    function getUniversitiesMap() {
-      return safeReadJson('physai_universities_v1', DEFAULT_UNIVERSITIES);
-    }
-
-    function saveUniversitiesMap(map) {
-      safeWriteJson('physai_universities_v1', map);
-    }
-
-    function loadUsersMap() {
-      return safeReadJson('physai_users_v1', {});
-    }
-
-    function saveUsersMap(map) {
-      safeWriteJson('physai_users_v1', map);
-    }
-
-    function migrateUserRecord(raw, key) {
-      if (!raw) return null;
-      const uniMap = getUniversitiesMap();
-      const defaultUni = Object.keys(uniMap)[0] || 'Urganch davlat pedagogika instituti';
-      const university = (raw.university && uniMap[raw.university]) ? raw.university : defaultUni;
-      const faculties = Object.keys(uniMap[university] || {});
-      const faculty = faculties.includes(raw.faculty) ? raw.faculty : (faculties[0] || '');
-      const fMeta = (uniMap[university] && uniMap[university][faculty]) || { majors: [], departments: [] };
-      const role = ['student', 'teacher', 'admin'].includes(raw.role) ? raw.role : 'student';
-
-      return {
-        id: key,
-        firstName: raw.firstName || '',
-        lastName: raw.lastName || '',
-        role,
-        accountStatus: raw.accountStatus || 'active', // active | blocked
-        teacherApproved: role === 'teacher' ? (raw.teacherApproved ?? true) : true,
-        university,
-        faculty,
-        department: raw.department || fMeta.departments[0] || '',
-        major: raw.major || fMeta.majors[0] || '',
-        stage: raw.stage || 'Bakalavr',
-        course: raw.course || '1',
-        academicGroup: raw.academicGroup || '',
-        studentId: raw.studentId || '',
-        position: raw.position || 'Katta o‘qituvchi',
-        subjects: raw.subjects || 'Umumiy fizika',
-        academicDegree: raw.academicDegree || '',
-        points: raw.points ?? 0,
-        completed: raw.completed ?? 0
-      };
-    }
-
-    function isProfileComplete(u) {
-      if (!u || !u.firstName || !u.lastName || !u.university || !u.faculty) return false;
-      if (u.role === 'admin') return true;
-      if (u.role === 'teacher') return Boolean(u.department && u.position && u.subjects);
-      return Boolean(u.major && u.stage && u.course && u.academicGroup);
-    }
-
-    const initialUniMap = getUniversitiesMap();
-    const existingUser = migrateUserRecord(loadUsersMap()[sessionKey], sessionKey);
-    const defaultUni = Object.keys(initialUniMap)[0];
-    const defaultFac = Object.keys(initialUniMap[defaultUni])[0];
-    const defaultFacObj = initialUniMap[defaultUni][defaultFac];
-    const initialRole = existingUser?.role || 'student';
-
-    const state = {
-      sessionKey,
-      isRegistered: Boolean(existingUser && isProfileComplete(existingUser)),
-      editingProfile: false,
-      formRole: initialRole,
-      formError: '',
-      securityNotice: '',
-      currentUser: existingUser || {
-        id: sessionKey,
-        firstName: tgCtx.tgUser?.first_name || '',
-        lastName: tgCtx.tgUser?.last_name || '',
-        role: 'student',
-        accountStatus: 'active',
-        teacherApproved: true,
-        university: defaultUni,
-        faculty: defaultFac,
-        department: defaultFacObj.departments[0] || '',
-        major: defaultFacObj.majors[0] || '',
-        stage: 'Bakalavr',
-        course: '1',
-        academicGroup: '',
-        studentId: '',
-        position: 'Katta o‘qituvchi',
-        subjects: 'Umumiy fizika',
-        academicDegree: '',
-        points: 0,
-        completed: 0
-      },
-      tab: initialRole === 'admin' ? 'a_dashboard' : (initialRole === 'teacher' ? 't_dashboard' : 'dashboard'),
-      questions: safeReadJson('physai_questions_v1', DEFAULT_QUESTIONS),
-      groups: safeReadJson('physai_groups_v1', DEFAULT_GROUPS),
-      publishedTests: safeReadJson('physai_tests_v1', DEFAULT_TESTS),
-      labTasks: safeReadJson('physai_lab_tasks_v1', DEFAULT_LAB_TASKS),
-      submissions: safeReadJson('physai_submissions_v1', []),
-      activeLab: 'free-fall',
-      labParams: { h: 50, g: 9.8, f: 30, m: 5, mu: 0.2, l: 1.5, u: 12, r: 4, mode: 'series', r1: 6, r2: 6, angle: 40, n2: 1.33 },
-      quiz: { active: false, testId: null, idx: 0, answers: {}, submitted: false },
-      chat: [{ sender: 'system', text: 'Assalomu alaykum! Men PhysAI Repetitoriman. Fizika qonunlari, formulalar va masalalarni tushuntiraman.' }],
-      tutorDraft: '',
-      aiLoading: false,
-      selectedBankIds: [],
-      aiDraftMsg: '',
-      editingTestId: null,
-      adminMsg: ''
-    };
-
-    function saveAllData() {
-      const usersMap = loadUsersMap();
-      usersMap[state.sessionKey] = { ...state.currentUser };
-      saveUsersMap(usersMap);
-      safeWriteJson('physai_questions_v1', state.questions);
-      safeWriteJson('physai_groups_v1', state.groups);
-      safeWriteJson('physai_tests_v1', state.publishedTests);
-      safeWriteJson('physai_lab_tasks_v1', state.labTasks);
-      safeWriteJson('physai_submissions_v1', state.submissions);
-      registerBotUserVisit(state.currentUser);
-    }
-
-    function getFullName(u = state.currentUser) {
+    function getFullName(u) {
       return `${u?.firstName || ''} ${u?.lastName || ''}`.trim() || 'Foydalanuvchi';
     }
 
-    function getDefaultTabForRole(role) {
-      if (role === 'admin') return 'a_dashboard';
-      if (role === 'teacher') return 't_dashboard';
-      return 'dashboard';
+    function getApiUrl(path) {
+      return window.location.protocol.startsWith('http') ? `${window.location.origin}${path}` : path;
     }
 
-    function canAccessTab(tabId) {
-      const role = state.currentUser?.role;
-      if (role === 'admin') return ADMIN_TABS.includes(tabId);
-      if (role === 'teacher') return TEACHER_TABS.includes(tabId);
-      return STUDENT_TABS.includes(tabId);
-    }
-
-    function guardAction(allowedRoles, label) {
-      const list = Array.isArray(allowedRoles) ? allowedRoles : [allowedRoles];
-      if (!list.includes(state.currentUser?.role)) {
-        state.securityNotice = `Ruxsat berilmadi: "${label}" uchun ruxsatingiz yo‘q.`;
+    // Yashirin Super Admin kombinatsiyasi: Ctrl + Shift + A
+    document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
+        state.ownerModalOpen = true;
         render();
-        return false;
       }
-      if (state.currentUser?.accountStatus === 'blocked') {
-        state.securityNotice = 'Hisobingiz administrator tomonidan bloklangan.';
-        render();
-        return false;
-      }
-      state.securityNotice = '';
-      return true;
-    }
+    });
 
-    function onUniChange(newUni) {
-      const uniMap = getUniversitiesMap();
-      const facs = Object.keys(uniMap[newUni] || {});
-      const fac = facs[0] || '';
-      const meta = (uniMap[newUni] && uniMap[newUni][fac]) || { majors: [], departments: [] };
-      state.currentUser.university = newUni;
-      state.currentUser.faculty = fac;
-      state.currentUser.major = meta.majors[0] || '';
-      state.currentUser.department = meta.departments[0] || '';
-      render();
-    }
-
-    function onFacultyChange(newFac) {
-      const uniMap = getUniversitiesMap();
-      const meta = (uniMap[state.currentUser.university] && uniMap[state.currentUser.university][newFac]) || { majors: [], departments: [] };
-      state.currentUser.faculty = newFac;
-      state.currentUser.major = meta.majors[0] || '';
-      state.currentUser.department = meta.departments[0] || '';
-      render();
-    }
-
-    function handleProfileSubmit(e) {
+    // --- 1. RO'YXATDAN O'TISH VA SERVER ORQALI KOD TEKSHIRUVI ---
+    async function submitRegistration(e) {
       e.preventDefault();
-      const firstName = document.getElementById('profFirstName').value.trim();
-      const lastName = document.getElementById('profLastName').value.trim();
-      const university = document.getElementById('profUniversity').value.trim();
-      const faculty = document.getElementById('profFaculty').value.trim();
-      const role = state.editingProfile ? state.currentUser.role : state.formRole;
+      if (state.authLoading) return;
 
-      if (!firstName || !lastName || !university || !faculty) {
-        state.formError = 'Majburiy maydonlarni to‘ldiring.';
+      const firstName = document.getElementById('regFirstName').value.trim();
+      const lastName = document.getElementById('regLastName').value.trim();
+      const university = document.getElementById('regUni').value;
+      const faculty = document.getElementById('regFac').value;
+      const role = state.editingProfile ? state.currentUser.role : state.formRole;
+      const inviteCode = document.getElementById('regInviteCode')?.value.trim() || '';
+
+      if (!firstName || !lastName) {
+        state.formError = 'Ism va familiyani kiriting.';
         render();
         return;
       }
 
-      let extra = {};
-      if (role === 'student') {
-        const major = document.getElementById('profMajor').value.trim();
-        const department = (document.getElementById('profDepartment')?.value || '').trim();
-        const stage = document.getElementById('profStage').value.trim();
-        const course = document.getElementById('profCourse').value.trim();
-        const academicGroup = document.getElementById('profGroup').value.trim();
-        const studentId = document.getElementById('profStudentId').value.trim();
-        if (!major || !stage || !course || !academicGroup) {
-          state.formError = 'Yo‘nalish, bosqich, kurs va akademik guruhni kiriting.';
+      if (!state.editingProfile && role === 'teacher') {
+        if (!inviteCode) {
+          state.formError = 'Ustoz sifatida kirish uchun maxsus ustoz kodini kiriting.';
           render();
           return;
         }
-        extra = { major, department, stage, course, academicGroup, studentId, teacherApproved: true };
-      } else if (role === 'teacher') {
-        const department = document.getElementById('profTeacherDept').value.trim();
-        const position = document.getElementById('profPosition').value.trim();
-        const subjects = document.getElementById('profSubjects').value.trim();
-        const academicDegree = document.getElementById('profDegree').value.trim();
-        if (!department || !position || !subjects) {
-          state.formError = 'Kafedra, lavozim va o‘qitadigan fanlarni kiriting.';
+        state.authLoading = true;
+        state.formError = '';
+        render();
+
+        try {
+          const res = await fetch(getApiUrl('/api/auth/verify-role'), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              requestedRole: 'teacher',
+              inviteCode,
+              telegramUserId: tgUser?.id || state.sessionKey,
+              initData: tgInitData
+            })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.authorized) {
+            state.authLoading = false;
+            state.formError = data.error || 'Ustoz kodi tasdiqlanmadi.';
+            render();
+            return;
+          }
+        } catch {
+          state.authLoading = false;
+          state.formError = 'Server bilan aloqa o‘rnatilmadi. Internetni tekshiring.';
           render();
           return;
         }
-        let teacherApproved = state.currentUser.teacherApproved ?? true;
-        if (!state.editingProfile) {
-          const code = document.getElementById('profInviteCode').value.trim();
-          if (code !== window.PHYSAI_CONFIG.teacherInviteCode) {
-            state.formError = 'O‘qituvchi taklif kodi noto‘g‘ri. (Kod: PHYSAITEACH2026)';
-            render();
-            return;
-          }
-          teacherApproved = true;
-        }
-        extra = { department, position, subjects, academicDegree, teacherApproved };
-      } else if (role === 'admin') {
-        if (!state.editingProfile) {
-          const code = document.getElementById('profAdminCode').value.trim();
-          if (code !== window.PHYSAI_CONFIG.adminInviteCode) {
-            state.formError = 'Administrator kodi noto‘g‘ri. (Kod: PHYSAIADMIN2026)';
-            render();
-            return;
-          }
-        }
-        extra = { teacherApproved: true };
+        state.authLoading = false;
       }
 
-      const prevRole = state.currentUser.role;
-      state.currentUser = {
+      const updated = {
         ...state.currentUser,
         id: state.sessionKey,
         firstName,
         lastName,
         role,
         university,
-        faculty,
-        ...extra
+        faculty
       };
+
+      if (role === 'student') {
+        updated.major = document.getElementById('regMajor')?.value || '';
+        updated.course = document.getElementById('regCourse')?.value || '1';
+        updated.academicGroup = document.getElementById('regGroup')?.value.trim() || '';
+        updated.studentCode = document.getElementById('regStudentCode')?.value.trim() || updated.studentCode;
+        if (!updated.academicGroup) {
+          state.formError = 'Akademik guruh nomini kiriting.';
+          render();
+          return;
+        }
+      } else if (role === 'teacher') {
+        updated.department = document.getElementById('regDept')?.value || '';
+        updated.position = document.getElementById('regPosition')?.value || 'Katta o‘qituvchi';
+        updated.subjects = document.getElementById('regSubjects')?.value.trim() || 'Umumiy fizika';
+      }
+
+      state.currentUser = updated;
       state.isRegistered = true;
       state.editingProfile = false;
       state.formError = '';
-      state.tab = getDefaultTabForRole(role);
-      saveAllData();
-      logAudit(prevRole !== role ? 'ROLE_SET' : 'PROFILE_SAVE', state.sessionKey, `${firstName} ${lastName} (${role})`);
+      state.tab = role === 'super_admin' ? 'sa_dashboard' : 'dashboard';
+      persistAll();
+      addAudit('USER_REGISTER_UPDATE', state.sessionKey, `${firstName} ${lastName} (${role})`);
       render();
     }
 
-    function openProfileEditor() {
-      state.editingProfile = true;
-      state.formRole = state.currentUser.role || 'student';
+    async function submitSuperAdminLogin(e) {
+      e.preventDefault();
+      const adminCode = document.getElementById('ownerSecretCode').value.trim();
+      if (!adminCode) return;
+
+      state.authLoading = true;
       state.formError = '';
       render();
+
+      try {
+        const res = await fetch(getApiUrl('/api/auth/verify-role'), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            requestedRole: 'super_admin',
+            inviteCode: adminCode,
+            telegramUserId: tgUser?.id || '',
+            initData: tgInitData
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.authorized) {
+          state.authLoading = false;
+          state.formError = data.error || 'Ruxsat berilmadi.';
+          render();
+          return;
+        }
+
+        state.currentUser = {
+          ...state.currentUser,
+          id: state.sessionKey,
+          firstName: state.currentUser.firstName || tgUser?.first_name || 'Bot',
+          lastName: state.currentUser.lastName || tgUser?.last_name || 'Egasi',
+          role: 'super_admin',
+          accountStatus: 'active'
+        };
+        state.isRegistered = true;
+        state.ownerModalOpen = false;
+        state.authLoading = false;
+        state.tab = 'sa_dashboard';
+        persistAll();
+        addAudit('SUPER_ADMIN_LOGIN', state.sessionKey, 'Bot egasi tizimga kirdi');
+        render();
+      } catch {
+        state.authLoading = false;
+        state.formError = 'Server tekshiruvida xatolik yuz berdi.';
+        render();
+      }
     }
 
     function renderOnboarding() {
       const u = state.currentUser;
-      const isEditing = state.editingProfile;
-      const activeRole = isEditing ? u.role : state.formRole;
-      const uniMap = getUniversitiesMap();
-      const uniList = Object.keys(uniMap);
-      const facList = Object.keys(uniMap[u.university] || {});
-      const facMeta = (uniMap[u.university] && uniMap[u.university][u.faculty]) || { majors: [], departments: [] };
+      const role = state.editingProfile ? u.role : state.formRole;
+      const uniMap = safeRead('physai_universities_v1', DEFAULT_UNIVERSITIES);
+      const unis = Object.keys(uniMap);
+      const facs = Object.keys(uniMap[u.university] || uniMap[unis[0]]);
+      const fMeta = (uniMap[u.university] && uniMap[u.university][u.faculty]) || { majors: [], departments: [] };
 
       document.getElementById('root').innerHTML = `
         <div class="onboarding-wrap">
           <div class="onboarding-card">
-            <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem;">
-              <div class="brand-icon">⚛️</div>
-              <div>
-                <h2 style="font-size:1.25rem;font-weight:800;">${isEditing ? 'Profilni tahrirlash' : 'PhysAI — Ro‘yxatdan o‘tish'}</h2>
-                <p style="font-size:0.8rem;color:var(--slate-400);">Universitet ta’lim va boshqaruv platformasi</p>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+              <div style="display:flex;align-items:center;gap:0.7rem;">
+                <div class="brand-icon" ondblclick="state.ownerModalOpen=true;render()">⚛️</div>
+                <div>
+                  <h2 style="font-size:1.22rem;font-weight:800;">${state.editingProfile ? 'Profilni tahrirlash' : 'PhysAI — Ro‘yxatdan o‘tish'}</h2>
+                  <p style="font-size:0.78rem;color:var(--slate-400);">Universitet fizika ta’lim platformasi</p>
+                </div>
               </div>
             </div>
-            ${state.formError ? `<div style="background:rgba(239,68,68,0.14);border:1px solid rgba(239,68,68,0.4);color:#fca5a5;padding:0.65rem 0.8rem;border-radius:10px;margin-bottom:0.9rem;font-size:0.84rem;">${state.formError}</div>` : ''}
-            <form onsubmit="handleProfileSubmit(event)" style="display:flex;flex-direction:column;gap:0.8rem;">
-              <div>
-                <label class="field-label">Rolni tanlang</label>
-                ${isEditing
-                  ? `<div style="background:var(--navy-950);border:1px solid var(--border);border-radius:10px;padding:0.65rem 0.85rem;"><strong>${activeRole === 'admin' ? '🛡️ Administrator' : (activeRole === 'teacher' ? '👨‍🏫 Professor-o‘qituvchi' : '🎓 Talaba')}</strong></div>`
-                  : `<div class="role-choice">
-                      <button type="button" class="${activeRole==='student'?'active':''}" onclick="state.formRole='student';render()">🎓 Talaba</button>
-                      <button type="button" class="${activeRole==='teacher'?'active':''}" onclick="state.formRole='teacher';render()">👨‍🏫 O‘qituvchi</button>
-                      <button type="button" class="${activeRole==='admin'?'active':''}" onclick="state.formRole='admin';render()">🛡️ Administrator</button>
-                    </div>`}
-              </div>
-              <div class="grid-2" style="gap:0.7rem;margin-bottom:0;">
-                <div><label class="field-label">Ism *</label><input id="profFirstName" class="input" value="${u.firstName||''}" required /></div>
-                <div><label class="field-label">Familiya *</label><input id="profLastName" class="input" value="${u.lastName||''}" required /></div>
-              </div>
-              <div class="grid-2" style="gap:0.7rem;margin-bottom:0;">
-                <div><label class="field-label">Universitet *</label><select id="profUniversity" class="select" onchange="onUniChange(this.value)">${uniList.map(x=>`<option ${u.university===x?'selected':''}>${x}</option>`).join('')}</select></div>
-                <div><label class="field-label">Fakultet *</label><select id="profFaculty" class="select" onchange="onFacultyChange(this.value)">${facList.map(x=>`<option ${u.faculty===x?'selected':''}>${x}</option>`).join('')}</select></div>
-              </div>
-              ${activeRole === 'student' ? `
-                <div class="grid-2" style="gap:0.7rem;margin-bottom:0;">
-                  <div><label class="field-label">Ta’lim yo‘nalishi *</label><select id="profMajor" class="select">${(facMeta.majors||[]).map(m=>`<option ${u.major===m?'selected':''}>${m}</option>`).join('')}</select></div>
-                  <div><label class="field-label">Kafedra</label><select id="profDepartment" class="select"><option value="">Tanlanmagan</option>${(facMeta.departments||[]).map(d=>`<option ${u.department===d?'selected':''}>${d}</option>`).join('')}</select></div>
+
+            ${state.formError ? `<div style="background:rgba(239,68,68,0.14);border:1px solid rgba(239,68,68,0.4);color:#fca5a5;padding:0.65rem 0.8rem;border-radius:10px;margin-bottom:0.85rem;font-size:0.83rem;">${state.formError}</div>` : ''}
+
+            ${state.ownerModalOpen ? `
+              <form onsubmit="submitSuperAdminLogin(event)" style="display:flex;flex-direction:column;gap:0.8rem;">
+                <div class="badge badge-warn">Yashirin boshqaruv kirishi (Faqat asosiy bot egasi uchun)</div>
+                <div>
+                  <label class="field-label">Maxfiy kirish kodi *</label>
+                  <input id="ownerSecretCode" type="password" class="input" placeholder="••••••••••" required />
                 </div>
-                <div class="grid-2" style="gap:0.7rem;margin-bottom:0;">
-                  <div><label class="field-label">Bosqich *</label><select id="profStage" class="select">${['Bakalavr','Magistratura','Doktorantura'].map(s=>`<option ${u.stage===s?'selected':''}>${s}</option>`).join('')}</select></div>
-                  <div><label class="field-label">Kurs *</label><select id="profCourse" class="select">${['1','2','3','4','5+'].map(c=>`<option value="${c}" ${String(u.course)===c?'selected':''}>${c}-kurs</option>`).join('')}</select></div>
+                <div style="display:flex;gap:0.6rem;">
+                  <button type="button" class="btn btn-outline" style="flex:1;" onclick="state.ownerModalOpen=false;state.formError='';render()">Orqaga</button>
+                  <button type="submit" class="btn btn-primary" style="flex:2;" ${state.authLoading?'disabled':''}>${state.authLoading?'Tekshirilmoqda...':'Tasdiqlash'}</button>
                 </div>
-                <div class="grid-2" style="gap:0.7rem;margin-bottom:0;">
-                  <div><label class="field-label">Akademik guruh *</label><input id="profGroup" class="input" placeholder="FIZ-21-01" value="${u.academicGroup||''}" required /></div>
-                  <div><label class="field-label">Talaba ID</label><input id="profStudentId" class="input" value="${u.studentId||''}" /></div>
+              </form>
+            ` : `
+              <form onsubmit="submitRegistration(event)" style="display:flex;flex-direction:column;gap:0.75rem;">
+                ${!state.editingProfile ? `
+                  <div>
+                    <label class="field-label">Maqomingizni tanlang</label>
+                    <div class="role-choice">
+                      <button type="button" class="${role==='student'?'active':''}" onclick="state.formRole='student';state.formError='';render()">🎓 Talaba</button>
+                      <button type="button" class="${role==='teacher'?'active':''}" onclick="state.formRole='teacher';state.formError='';render()">👨‍🏫 Ustoz</button>
+                    </div>
+                  </div>
+                ` : ''}
+
+                <div class="grid-2" style="gap:0.65rem;margin-bottom:0;">
+                  <div><label class="field-label">Ism *</label><input id="regFirstName" class="input" value="${u.firstName||''}" required /></div>
+                  <div><label class="field-label">Familiya *</label><input id="regLastName" class="input" value="${u.lastName||''}" required /></div>
                 </div>
-              ` : activeRole === 'teacher' ? `
-                <div class="grid-2" style="gap:0.7rem;margin-bottom:0;">
-                  <div><label class="field-label">Kafedra *</label><select id="profTeacherDept" class="select">${(facMeta.departments||[]).map(d=>`<option ${u.department===d?'selected':''}>${d}</option>`).join('')}</select></div>
-                  <div><label class="field-label">Lavozim *</label><select id="profPosition" class="select">${['Assistent','O‘qituvchi','Katta o‘qituvchi','Dotsent','Professor','Kafedra mudiri'].map(p=>`<option ${u.position===p?'selected':''}>${p}</option>`).join('')}</select></div>
+
+                <div class="grid-2" style="gap:0.65rem;margin-bottom:0;">
+                  <div>
+                    <label class="field-label">Universitet *</label>
+                    <select id="regUni" class="select" onchange="state.currentUser.university=this.value;render()">
+                      ${unis.map(x => `<option ${u.university===x?'selected':''}>${x}</option>`).join('')}
+                    </select>
+                  </div>
+                  <div>
+                    <label class="field-label">Fakultet *</label>
+                    <select id="regFac" class="select" onchange="state.currentUser.faculty=this.value;render()">
+                      ${facs.map(x => `<option ${u.faculty===x?'selected':''}>${x}</option>`).join('')}
+                    </select>
+                  </div>
                 </div>
-                <div class="grid-2" style="gap:0.7rem;margin-bottom:0;">
-                  <div><label class="field-label">O‘qitadigan fanlari *</label><input id="profSubjects" class="input" value="${u.subjects||'Umumiy fizika'}" required /></div>
-                  <div><label class="field-label">Ilmiy daraja</label><input id="profDegree" class="input" value="${u.academicDegree||''}" /></div>
+
+                ${role === 'student' ? `
+                  <div class="grid-2" style="gap:0.65rem;margin-bottom:0;">
+                    <div><label class="field-label">Yo‘nalish *</label><select id="regMajor" class="select">${(fMeta.majors||[]).map(m=>`<option ${u.major===m?'selected':''}>${m}</option>`).join('')}</select></div>
+                    <div><label class="field-label">Kurs *</label><select id="regCourse" class="select">${['1','2','3','4'].map(c=>`<option value="${c}" ${String(u.course)===c?'selected':''}>${c}-kurs</option>`).join('')}</select></div>
+                  </div>
+                  <div class="grid-2" style="gap:0.65rem;margin-bottom:0;">
+                    <div><label class="field-label">Akademik guruh *</label><input id="regGroup" class="input" placeholder="Masalan: FIZ-21-01" value="${u.academicGroup||''}" required /></div>
+                    <div><label class="field-label">Talaba ID raqami</label><input id="regStudentCode" class="input" value="${u.studentCode||''}" /></div>
+                  </div>
+                ` : role === 'teacher' ? `
+                  <div class="grid-2" style="gap:0.65rem;margin-bottom:0;">
+                    <div><label class="field-label">Kafedra *</label><select id="regDept" class="select">${(fMeta.departments||[]).map(d=>`<option ${u.department===d?'selected':''}>${d}</option>`).join('')}</select></div>
+                    <div><label class="field-label">Lavozim *</label><select id="regPosition" class="select">${['Assistent','O‘qituvchi','Katta o‘qituvchi','Dotsent','Professor'].map(p=>`<option ${u.position===p?'selected':''}>${p}</option>`).join('')}</select></div>
+                  </div>
+                  <div><label class="field-label">O‘qitadigan fanlar *</label><input id="regSubjects" class="input" value="${u.subjects||'Umumiy fizika'}" required /></div>
+                  ${!state.editingProfile ? `
+                    <div>
+                      <label class="field-label">Ustoz maxsus kirish kodi *</label>
+                      <input id="regInviteCode" type="password" class="input" placeholder="Ustoz kodini kiriting" required />
+                    </div>
+                  ` : ''}
+                ` : ''}
+
+                <div style="display:flex;gap:0.6rem;margin-top:0.35rem;">
+                  ${state.editingProfile ? `<button type="button" class="btn btn-outline" style="flex:1;" onclick="state.editingProfile=false;render()">Bekor qilish</button>` : ''}
+                  <button type="submit" class="btn btn-primary" style="flex:2;" ${state.authLoading?'disabled':''}>${state.authLoading?'Tekshirilmoqda...':'Davom etish →'}</button>
                 </div>
-                ${!isEditing ? `<div><label class="field-label">O‘qituvchi taklif kodi *</label><input id="profInviteCode" type="password" class="input" required /><small style="color:var(--slate-400);font-size:0.73rem;">Kod: <b>PHYSAITEACH2026</b></small></div>` : ''}
-              ` : `
-                ${!isEditing ? `<div><label class="field-label">Administrator kodi *</label><input id="profAdminCode" type="password" class="input" required /><small style="color:var(--slate-400);font-size:0.73rem;">Kod: <b>PHYSAIADMIN2026</b></small></div>` : ''}
-              `}
-              <div style="display:flex;gap:0.6rem;margin-top:0.35rem;">
-                ${isEditing ? `<button type="button" class="btn btn-outline" style="flex:1;" onclick="state.editingProfile=false;render()">Bekor qilish</button>` : ''}
-                <button type="submit" class="btn btn-primary" style="flex:2;">${isEditing ? 'Saqlash' : 'Kirish →'}</button>
-              </div>
-            </form>
+              </form>
+            `}
           </div>
         </div>
       `;
     }
 
-    function toggleMobileMenu() {
-      document.getElementById('sidebar')?.classList.toggle('open');
-      document.getElementById('overlay')?.classList.toggle('open');
+    // --- 9. MENYULAR VA ROLGA MOS KABINET ---
+    function getNavMenus(role) {
+      if (role === 'super_admin') {
+        return [
+          ['sa_dashboard', '🛡️ Boshqaruv markazi'],
+          ['sa_users', '👥 Foydalanuvchilar va Qidiruv'],
+          ['sa_groups', '🏫 Barcha guruhlar'],
+          ['sa_rating', '🏆 Umumiy reyting va Ballar'],
+          ['sa_subjects', '📚 Fanlar va Laboratoriyalar'],
+          ['sa_audit', '📜 Faoliyat tarixi va Arxiv'],
+          ['sa_backup', '💾 Zaxira va Migratsiya']
+        ];
+      }
+      if (role === 'teacher') {
+        return [
+          ['dashboard', '🏠 Bosh sahifa'],
+          ['groups', '👥 Mening guruhlarim'],
+          ['tests', '📝 Testlar (Min 20 savol)'],
+          ['assignments', '📐 Amaliy topshiriqlar'],
+          ['labs', '🔬 Laboratoriyalar'],
+          ['results', '✅ Natijalar'],
+          ['rating', '🏆 Reyting'],
+          ['tutor', '🤖 AI yordamchi'],
+          ['profile', '👤 Profil']
+        ];
+      }
+      return [
+        ['dashboard', '🏠 Bosh sahifa'],
+        ['groups', '👥 Mening guruhlarim'],
+        ['tests', '📝 Testlar'],
+        ['assignments', '📐 Amaliy topshiriqlar'],
+        ['labs', '🔬 Laboratoriyalar'],
+        ['results', '📊 Natijalarim'],
+        ['rating', '🏆 Reytingim'],
+        ['tutor', '🤖 AI yordamchi'],
+        ['profile', '👤 Profil']
+      ];
     }
 
     function navigate(tab) {
-      if (!canAccessTab(tab)) return;
-      state.securityNotice = '';
       state.tab = tab;
+      state.notice = '';
       state.quiz.active = false;
       document.getElementById('sidebar')?.classList.remove('open');
       document.getElementById('overlay')?.classList.remove('open');
       render();
     }
 
-    function renderShell(mainHtml) {
+    function renderShell(contentHtml) {
       const u = state.currentUser;
-      const role = u.role;
-
-      if (u.accountStatus === 'blocked' && role !== 'admin') {
+      if (u.accountStatus === 'blocked' && u.role !== 'super_admin') {
         document.getElementById('root').innerHTML = `
-          <div class="onboarding-wrap">
-            <div class="onboarding-card" style="text-align:center;">
-              <h2 style="font-size:1.3rem;margin-bottom:0.5rem;">🚫 Hisob vaqtincha bloklangan</h2>
-              <p style="color:var(--slate-400);margin-bottom:1rem;">Administrator bilan bog‘laning yoki profilni tekshiring.</p>
-              <button class="btn btn-outline" onclick="openProfileEditor()">Profil sozlamalari</button>
-            </div>
-          </div>
+          <div class="onboarding-wrap"><div class="onboarding-card" style="text-align:center;">
+            <h2>🚫 Hisobingiz bloklangan</h2>
+            <p style="color:var(--slate-400);margin:0.6rem 0 1rem;">Platforma ma’muriyati bilan bog‘laning.</p>
+          </div></div>
         `;
         return;
       }
 
-      if (role === 'teacher' && u.teacherApproved === false) {
-        document.getElementById('root').innerHTML = `
-          <div class="onboarding-wrap">
-            <div class="onboarding-card" style="text-align:center;">
-              <h2 style="font-size:1.3rem;margin-bottom:0.5rem;">⏳ O‘qituvchi hisobi tasdiqlanishini kutmoqda</h2>
-              <p style="color:var(--slate-400);margin-bottom:1rem;">Administrator tasdiqlaganidan so‘ng guruh va test boshqaruvi faollashadi.</p>
-              <button class="btn btn-outline" onclick="openProfileEditor()">Profilni tahrirlash</button>
-            </div>
-          </div>
-        `;
-        return;
-      }
-
-      const navItems = role === 'admin'
-        ? [
-            ['a_dashboard', '🛡️ Admin paneli'],
-            ['a_users', '👤 Foydalanuvchilar'],
-            ['a_groups', '👥 Barcha guruhlar'],
-            ['a_universities', '🏛 Universitetlar'],
-            ['a_content', '📚 Test va Lab nazorati'],
-            ['a_audit', '📜 Audit loglar'],
-            ['a_backup', '💾 Zaxira va hisobot']
-          ]
-        : role === 'teacher'
-          ? [
-              ['t_dashboard', '📊 Boshqaruv paneli'],
-              ['t_groups', '👥 Mening guruhlarim'],
-              ['t_create_test', '➕ Test yaratish'],
-              ['t_my_tests', '🗂 Testlarim'],
-              ['t_labs', '🔬 Laboratoriya topshiriqlari'],
-              ['t_grading', '✅ Natijalar va baholash'],
-              ['t_stats', '📈 Statistika']
-            ]
-          : [
-              ['dashboard', '📊 Talaba paneli'],
-              ['tests', '📝 Fizika testlari'],
-              ['lab', '🔬 Virtual laboratoriya'],
-              ['tutor', '🤖 AI Repetitor']
-            ];
-
-      const roleBadgeText = role === 'admin' ? '🛡️ Administrator' : (role === 'teacher' ? '👨‍🏫 O‘qituvchi' : '🎓 Talaba');
+      const menus = getNavMenus(u.role);
+      const roleLabel = u.role === 'super_admin' ? '🛡️ Super Admin' : (u.role === 'teacher' ? '👨‍🏫 Ustoz' : '🎓 Talaba');
 
       document.getElementById('root').innerHTML = `
         <div class="mobile-topbar">
           <strong>⚛️ PhysAI</strong>
-          <div style="display:flex;gap:0.4rem;">
-            <button class="btn btn-outline btn-sm" onclick="openProfileEditor()">✏️ Tahrirlash</button>
-            <button class="btn btn-outline btn-sm" onclick="toggleMobileMenu()">Menyu</button>
-          </div>
+          <button class="btn btn-outline btn-sm" onclick="document.getElementById('sidebar').classList.toggle('open');document.getElementById('overlay').classList.toggle('open')">Menyu</button>
         </div>
-        <div id="overlay" class="overlay" onclick="toggleMobileMenu()"></div>
+        <div id="overlay" class="overlay" onclick="document.getElementById('sidebar').classList.remove('open');this.classList.remove('open')"></div>
         <div class="app-shell">
           <aside id="sidebar" class="sidebar">
             <div>
               <div class="brand">
                 <div class="brand-icon">⚛️</div>
-                <div>
-                  <h1>PhysAI</h1>
-                  <span>${roleBadgeText}</span>
-                </div>
+                <div><h1>PhysAI</h1><span>${roleLabel}</span></div>
               </div>
               <nav class="nav-list">
-                ${navItems.map(([id, label]) => `
-                  <button class="nav-btn ${state.tab === id ? 'active' : ''}" onclick="navigate('${id}')">${label}</button>
+                ${menus.map(([id, label]) => `
+                  <button class="nav-btn ${state.tab===id?'active':''}" onclick="navigate('${id}')">${label}</button>
                 `).join('')}
               </nav>
             </div>
             <div class="profile-box">
               <div class="profile-name">${getFullName(u)}</div>
-              <div class="profile-sub">${roleBadgeText} • ${u.faculty || ''}</div>
-              <div class="profile-sub">${role === 'student' ? `${u.course}-kurs • ${u.academicGroup || ''}` : (u.department || '')}</div>
-              <button class="btn btn-outline btn-sm" style="width:100%;margin-top:0.65rem;" onclick="openProfileEditor()">✏️ Profil / Rol</button>
+              <div class="profile-sub">${roleLabel} • ${u.academicGroup || u.department || ''}</div>
+              <div class="profile-sub">Reyting: <b>${Number(u.totalRating || 0)} ball</b></div>
             </div>
           </aside>
           <main class="main-area">
-            ${state.securityNotice ? `<div style="background:rgba(239,68,68,0.14);border:1px solid rgba(239,68,68,0.4);color:#fca5a5;padding:0.75rem 1rem;border-radius:12px;margin-bottom:1rem;">${state.securityNotice}</div>` : ''}
-            ${mainHtml}
+            ${state.notice ? `<div class="card" style="border-color:var(--cyan-400);color:var(--cyan-400);padding:0.75rem 1rem;">${state.notice}</div>` : ''}
+            ${contentHtml}
           </main>
         </div>
       `;
     }
 
-    function getStudentVisibleTests() {
-      const u = state.currentUser;
-      const myGroupName = (u.academicGroup || '').trim().toLowerCase();
-      const myGroupIds = state.groups
-        .filter(g => (g.students || []).includes(state.sessionKey) || g.name.trim().toLowerCase() === myGroupName)
-        .map(g => g.id);
+    // --- 5 & 12. GURUHLAR VA TALABALARNI QIDIRISH ---
+    function createTeacherGroup(e) {
+      e.preventDefault();
+      if (state.currentUser.role !== 'teacher' && state.currentUser.role !== 'super_admin') return;
+      const grp = {
+        id: 'grp_' + Date.now(),
+        ownerId: state.sessionKey,
+        university: document.getElementById('grpUni').value,
+        faculty: document.getElementById('grpFac').value,
+        major: document.getElementById('grpMajor').value.trim(),
+        course: document.getElementById('grpCourse').value,
+        name: document.getElementById('grpName').value.trim(),
+        subject: document.getElementById('grpSubject').value.trim(),
+        inviteCode: 'GRP-' + Math.random().toString(36).slice(2, 7).toUpperCase(),
+        students: [],
+        isArchived: false
+      };
+      if (!grp.name) return;
+      state.groups.unshift(grp);
+      persistAll();
+      addAudit('GROUP_CREATE', grp.id, `${grp.name} (${grp.subject})`);
+      state.notice = `Guruh yaratildi. Taklif kodi: ${grp.inviteCode}`;
+      render();
+    }
 
-      return state.publishedTests.filter(t => {
-        if (t.status !== 'open') return false;
-        if (t.deadline && new Date(t.deadline).getTime() < Date.now()) return false;
-        if (t.groupId && myGroupIds.includes(t.groupId)) return true;
-        if (t.academicGroup && t.academicGroup.trim().toLowerCase() === myGroupName) return true;
-        return !t.groupId && !t.academicGroup;
+    function joinGroupByCode(e) {
+      e.preventDefault();
+      const code = document.getElementById('studentJoinCode').value.trim().toUpperCase();
+      const grp = state.groups.find(g => !g.isArchived && (g.inviteCode || '').toUpperCase() === code);
+      if (!grp) {
+        state.notice = 'Guruh kodi topilmadi yoki guruh arxivlangan.';
+        render();
+        return;
+      }
+      grp.students = grp.students || [];
+      if (!grp.students.includes(state.sessionKey)) grp.students.push(state.sessionKey);
+      state.currentUser.academicGroup = grp.name;
+      persistAll();
+      addAudit('STUDENT_JOIN_GROUP', grp.id, getFullName(state.currentUser));
+      state.notice = `"${grp.name}" (${grp.subject}) guruhiga muvaffaqiyatli qo‘shildingiz!`;
+      render();
+    }
+
+    function getFilteredStudents(scopeOwnerId = null) {
+      const f = state.searchFilters;
+      const allUsers = Object.values(state.usersMap).filter(u => u.role === 'student' && !u.isArchived);
+      let allowedStudents = allUsers;
+
+      if (scopeOwnerId) {
+        const myGroups = state.groups.filter(g => g.ownerId === scopeOwnerId && !g.isArchived);
+        const myGroupNames = new Set(myGroups.map(g => g.name.toLowerCase()));
+        const myStudentIds = new Set(myGroups.flatMap(g => g.students || []));
+        allowedStudents = allUsers.filter(s => myStudentIds.has(s.id) || myGroupNames.has((s.academicGroup || '').toLowerCase()));
+      }
+
+      return allowedStudents.filter(s => {
+        if (f.query) {
+          const q = f.query.toLowerCase();
+          const match = getFullName(s).toLowerCase().includes(q) || (s.studentCode || '').toLowerCase().includes(q) || s.id.toLowerCase().includes(q);
+          if (!match) return false;
+        }
+        if (f.group && !(s.academicGroup || '').toLowerCase().includes(f.group.toLowerCase())) return false;
+        if (f.faculty && !(s.faculty || '').toLowerCase().includes(f.faculty.toLowerCase())) return false;
+        if (f.major && !(s.major || '').toLowerCase().includes(f.major.toLowerCase())) return false;
+        if (f.course && String(s.course) !== String(f.course)) return false;
+        if (f.university && !(s.university || '').toLowerCase().includes(f.university.toLowerCase())) return false;
+        if (f.date && (s.createdAt || '') !== f.date) return false;
+        return true;
       });
     }
 
-    function renderStudentDashboard() {
-      const u = state.currentUser;
-      const mySubs = state.submissions.filter(s => s.studentIdKey === state.sessionKey);
-      const avgScore = mySubs.length
-        ? Math.round(mySubs.reduce((acc, s) => acc + (s.percent || 0), 0) / mySubs.length)
-        : 0;
-      const openTests = getStudentVisibleTests();
+    function renderGroupsAndSearch() {
+      const isTeacher = state.currentUser.role === 'teacher';
+      const myGroups = isTeacher
+        ? state.groups.filter(g => g.ownerId === state.sessionKey && g.isArchived === state.showArchived)
+        : state.groups.filter(g => !g.isArchived && ((g.students || []).includes(state.sessionKey) || g.name.toLowerCase() === (state.currentUser.academicGroup || '').toLowerCase()));
+
+      if (!isTeacher) {
+        renderShell(`
+          <div class="page-header"><h2 class="page-title">Mening guruhlarim</h2></div>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title"><span>Maxsus kod orqali guruhga qo‘shilish</span></div>
+              <form onsubmit="joinGroupByCode(event)" style="display:flex;gap:0.6rem;">
+                <input id="studentJoinCode" class="input" placeholder="Masalan: GRP-AB12C" required />
+                <button type="submit" class="btn btn-primary">Qo‘shilish</button>
+              </form>
+            </div>
+            <div class="card">
+              <div class="card-title"><span>Biriktirilgan guruhlar (${myGroups.length})</span></div>
+              ${myGroups.length ? myGroups.map(g => `
+                <div style="padding:0.6rem 0;border-bottom:1px solid rgba(255,255,255,0.07);">
+                  <b>${g.name}</b> — ${g.subject} <span class="badge">${g.course}-kurs</span>
+                </div>
+              `).join('') : `<p style="color:var(--slate-400);">Hali guruhga qo‘shilmagansiz.</p>`}
+            </div>
+          </div>
+        `);
+        return;
+      }
+
+      const filteredStudents = getFilteredStudents(state.sessionKey);
+      const pageSize = 10;
+      const totalPages = Math.max(1, Math.ceil(filteredStudents.length / pageSize));
+      const page = Math.min(state.searchFilters.page, totalPages);
+      const pagedStudents = filteredStudents.slice((page - 1) * pageSize, page * pageSize);
 
       renderShell(`
         <div class="page-header">
-          <div>
-            <h2 class="page-title">Xush kelibsiz, ${u.firstName}!</h2>
-            <p class="page-subtitle">${u.university} • ${u.faculty} • ${u.major}</p>
-          </div>
-          <span class="badge">${u.course}-kurs • ${u.academicGroup}</span>
+          <div><h2 class="page-title">Mening guruhlarim va Talabalar qidiruvi</h2><p class="page-subtitle">Har bir ustoz faqat o‘z guruhlarini boshqaradi</p></div>
+          <button class="btn btn-outline btn-sm" onclick="state.showArchived=!state.showArchived;render()">${state.showArchived ? 'Faol guruhlar' : '📦 Arxivlangan guruhlar'}</button>
         </div>
 
-        <div class="grid-4">
-          <div class="card"><div style="color:var(--slate-400);font-size:0.78rem;">Jami ball</div><div style="font-size:1.6rem;font-weight:800;color:var(--cyan-400);">${u.points || 0}</div></div>
-          <div class="card"><div style="color:var(--slate-400);font-size:0.78rem;">Topshirilgan testlar</div><div style="font-size:1.6rem;font-weight:800;">${mySubs.length}</div></div>
-          <div class="card"><div style="color:var(--slate-400);font-size:0.78rem;">O‘rtacha natija</div><div style="font-size:1.6rem;font-weight:800;color:var(--success);">${avgScore}%</div></div>
-          <div class="card"><div style="color:var(--slate-400);font-size:0.78rem;">Faol testlar</div><div style="font-size:1.6rem;font-weight:800;">${openTests.length}</div></div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title"><span>Yangi mustaqil guruh yaratish</span></div>
+            <form onsubmit="createTeacherGroup(event)" style="display:flex;flex-direction:column;gap:0.65rem;">
+              <div class="grid-2" style="gap:0.5rem;margin-bottom:0;">
+                <div><label class="field-label">Universitet</label><input id="grpUni" class="input" value="${state.currentUser.university}" required /></div>
+                <div><label class="field-label">Fakultet</label><input id="grpFac" class="input" value="${state.currentUser.faculty}" required /></div>
+              </div>
+              <div class="grid-2" style="gap:0.5rem;margin-bottom:0;">
+                <div><label class="field-label">Yo‘nalish</label><input id="grpMajor" class="input" placeholder="Fizika" /></div>
+                <div><label class="field-label">Kurs</label><select id="grpCourse" class="select">${['1','2','3','4'].map(c=>`<option>${c}</option>`).join('')}</select></div>
+              </div>
+              <div class="grid-2" style="gap:0.5rem;margin-bottom:0;">
+                <div><label class="field-label">Guruh nomi *</label><input id="grpName" class="input" placeholder="FIZ-22-01" required /></div>
+                <div><label class="field-label">Fan *</label><input id="grpSubject" class="input" value="${state.currentUser.subjects || 'Umumiy fizika'}" required /></div>
+              </div>
+              <button type="submit" class="btn btn-primary">Guruh yaratish</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span>Guruhlarim (${myGroups.length})</span></div>
+            ${myGroups.length ? myGroups.map(g => `
+              <div style="padding:0.65rem 0;border-bottom:1px solid rgba(255,255,255,0.07);display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+                <div>
+                  <b>${g.name}</b> (${g.subject}) <span class="badge">Kod: ${g.inviteCode}</span>
+                  <div style="font-size:0.78rem;color:var(--slate-400);">${g.faculty} • ${g.course}-kurs</div>
+                </div>
+                <button class="btn btn-outline btn-sm" onclick="g=state.groups.find(x=>x.id==='${g.id}');g.isArchived=!g.isArchived;persistAll();render()">${g.isArchived?'Faollashtirish':'Arxivlash'}</button>
+              </div>
+            `).join('') : `<p style="color:var(--slate-400);">Guruhlar topilmadi.</p>`}
+          </div>
         </div>
 
         <div class="card">
-          <div class="card-title"><span>Natijalar tarixi</span></div>
+          <div class="card-title"><span>Guruhimdagi talabalarni qidirish (${filteredStudents.length} ta)</span></div>
+          <div class="grid-4" style="gap:0.55rem;">
+            <input class="input" placeholder="Ism-familiya yoki Talaba ID" value="${state.searchFilters.query}" oninput="state.searchFilters.query=this.value;state.searchFilters.page=1;render()" />
+            <input class="input" placeholder="Guruh nomi" value="${state.searchFilters.group}" oninput="state.searchFilters.group=this.value;state.searchFilters.page=1;render()" />
+            <input class="input" placeholder="Fakultet / Yo‘nalish" value="${state.searchFilters.faculty}" oninput="state.searchFilters.faculty=this.value;state.searchFilters.page=1;render()" />
+            <select class="select" onchange="state.searchFilters.course=this.value;state.searchFilters.page=1;render()">
+              <option value="">Barcha kurslar</option>
+              ${['1','2','3','4'].map(c=>`<option value="${c}" ${state.searchFilters.course===c?'selected':''}>${c}-kurs</option>`).join('')}
+            </select>
+          </div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Test nomi</th><th>Sana</th><th>Ball</th><th>Foiz</th><th>Baho</th></tr></thead>
+              <thead><tr><th>Talaba</th><th>ID</th><th>Guruh / Kurs</th><th>Testlar</th><th>Reyting</th></tr></thead>
               <tbody>
-                ${mySubs.length ? mySubs.slice().reverse().map(s => `
+                ${pagedStudents.length ? pagedStudents.map(s => {
+                  const subCnt = state.submissions.filter(x => x.studentIdKey === s.id).length;
+                  return `
+                    <tr>
+                      <td><b>${getFullName(s)}</b><div style="font-size:0.74rem;color:var(--slate-400);">${s.faculty || ''}</div></td>
+                      <td><code>${s.studentCode || s.id}</code></td>
+                      <td>${s.academicGroup || '-'} (${s.course}-kurs)</td>
+                      <td>${subCnt} ta</td>
+                      <td><span class="badge badge-success">${s.totalRating || 0} ball</span></td>
+                    </tr>
+                  `;
+                }).join('') : `<tr><td colspan="5" style="color:var(--slate-400);">Mos talabalar topilmadi.</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:0.75rem;">
+            <span style="font-size:0.78rem;color:var(--slate-400);">Sahifa ${page} / ${totalPages}</span>
+            <div style="display:flex;gap:0.4rem;">
+              <button class="btn btn-outline btn-sm" ${page<=1?'disabled':''} onclick="state.searchFilters.page--;render()">← Oldingi</button>
+              <button class="btn btn-outline btn-sm" ${page>=totalPages?'disabled':''} onclick="state.searchFilters.page++;render()">Keyingi →</button>
+            </div>
+          </div>
+        </div>
+      `);
+    }
+
+    // --- 2. TESTLAR VA KAMIDA 20 TA SAVOL QOIDASI + EXCEL YUKLASH ---
+    function addManualQuestionToDraft(e) {
+      e.preventDefault();
+      const q = {
+        id: 'q_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+        question: document.getElementById('mqText').value.trim(),
+        options: {
+          A: document.getElementById('mqA').value.trim(),
+          B: document.getElementById('mqB').value.trim(),
+          C: document.getElementById('mqC').value.trim(),
+          D: document.getElementById('mqD').value.trim()
+        },
+        correct: document.getElementById('mqCorrect').value,
+        explanation: document.getElementById('mqExp').value.trim(),
+        sourceType: 'manual'
+      };
+      if (!q.question || !q.options.A || !q.options.B) return;
+      state.draftQuestions.push(q);
+      e.target.reset();
+      render();
+    }
+
+    function addBulkQuestionsToDraft() {
+      const raw = document.getElementById('bulkQuestionsText').value.trim();
+      if (!raw) return;
+      // Format: Savol | A | B | C | D | To'g'ri(A/B/C/D) | Izoh
+      const lines = raw.split('\n').map(l => l.trim()).filter(Boolean);
+      let added = 0;
+      lines.forEach(line => {
+        const parts = line.split('|').map(p => p.trim());
+        if (parts.length >= 6) {
+          state.draftQuestions.push({
+            id: 'q_blk_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+            question: parts[0],
+            options: { A: parts[1], B: parts[2], C: parts[3], D: parts[4] },
+            correct: ['A','B','C','D'].includes(parts[5].toUpperCase()) ? parts[5].toUpperCase() : 'A',
+            explanation: parts[6] || '',
+            sourceType: 'manual'
+          });
+          added++;
+        }
+      });
+      document.getElementById('bulkQuestionsText').value = '';
+      state.notice = `${added} ta savol birdaniga qo‘shildi.`;
+      render();
+    }
+
+    function importQuestionsFromExcel(e) {
+      const file = e.target.files?.[0];
+      if (!file || typeof XLSX === 'undefined') return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const wb = XLSX.read(reader.result, { type: 'array' });
+        const sheet = wb.Sheets[wb.SheetNames[0]];
+        const rows = XLSX.utils.sheet_to_json(sheet);
+        let added = 0;
+        rows.forEach(r => {
+          const qText = r.Savol || r.Question || r.savol || '';
+          const a = r.A || r.a || '';
+          const b = r.B || r.b || '';
+          const c = r.C || r.c || '';
+          const d = r.D || r.d || '';
+          const corr = String(r.Togri || r.Correct || r.Javob || 'A').trim().toUpperCase();
+          if (qText && a && b) {
+            state.draftQuestions.push({
+              id: 'q_xls_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+              question: String(qText),
+              options: { A: String(a), B: String(b), C: String(c), D: String(d) },
+              correct: ['A','B','C','D'].includes(corr) ? corr : 'A',
+              explanation: String(r.Izoh || r.Explanation || ''),
+              sourceType: 'excel'
+            });
+            added++;
+          }
+        });
+        state.notice = `Excel fayldan ${added} ta savol yuklandi.`;
+        render();
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    async function generateAiDraftQuestion() {
+      const topic = document.getElementById('dtTopic')?.value || 'Mexanika';
+      const difficulty = document.getElementById('dtDiff')?.value || 'Bakalavr';
+      state.aiLoading = true;
+      render();
+
+      try {
+        const res = await fetch(getApiUrl('/api/ai/generate-question'), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ topic, difficulty })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.question) {
+          state.draftQuestions.push({
+            id: 'q_ai_' + Date.now(),
+            question: data.question,
+            options: data.options || { A: '', B: '', C: '', D: '' },
+            correct: data.correct || 'A',
+            explanation: data.explanation || '',
+            sourceType: 'ai'
+          });
+          state.notice = 'AI savol qo‘shildi. Uni tahrirlashingiz mumkin.';
+        } else {
+          state.notice = data.error || 'AI savol yaratishda xatolik.';
+        }
+      } catch {
+        state.notice = 'AI serveri bilan aloqa o‘rnatilmadi.';
+      }
+      state.aiLoading = false;
+      render();
+    }
+
+    function saveOrPublishTeacherTest(mode) {
+      // mode: 'draft' | 'published'
+      const title = document.getElementById('dtTitle').value.trim();
+      const subject = document.getElementById('dtSubject').value.trim() || 'Umumiy fizika';
+      const topic = document.getElementById('dtTopic').value;
+      const difficulty = document.getElementById('dtDiff').value;
+      const durationMin = Number(document.getElementById('dtDuration').value || 30);
+      const deadline = document.getElementById('dtDeadline').value || '';
+      const groupId = document.getElementById('dtGroup').value;
+
+      if (!title) {
+        state.notice = 'Test nomini kiriting.';
+        render();
+        return;
+      }
+
+      // QAT'IY SHART: Yakuniy test e'lon qilish uchun kamida 20 ta savol shart!
+      if (mode === 'published' && state.draftQuestions.length < 20) {
+        const missing = 20 - state.draftQuestions.length;
+        state.notice = `⚠️ Yakuniy test e’lon qilish uchun kamida 20 ta savol shart! Hozir ${state.draftQuestions.length} ta savol bor — yana ${missing} ta savol yetishmayapti. Hozircha "Qoralama saqlash" tugmasidan foydalaning.`;
+        render();
+        return;
+      }
+
+      const grp = state.groups.find(g => g.id === groupId);
+      const qIds = [];
+      state.draftQuestions.forEach(dq => {
+        const qRecord = { ...dq, ownerId: state.sessionKey, topic, subject, difficulty };
+        const existingIdx = state.questions.findIndex(x => x.id === qRecord.id);
+        if (existingIdx !== -1) state.questions[existingIdx] = qRecord;
+        else state.questions.unshift(qRecord);
+        qIds.push(qRecord.id);
+      });
+
+      const testObj = {
+        id: state.draftTestId || ('pub_t_' + Date.now()),
+        ownerId: state.sessionKey,
+        title,
+        subject,
+        topic,
+        difficulty,
+        durationMin,
+        deadline,
+        groupId,
+        academicGroup: grp ? grp.name : '',
+        status: mode,
+        questionIds: qIds,
+        createdAt: new Date().toLocaleDateString('uz-UZ')
+      };
+
+      const idx = state.tests.findIndex(t => t.id === testObj.id);
+      if (idx !== -1) state.tests[idx] = testObj;
+      else state.tests.unshift(testObj);
+
+      state.draftTestId = null;
+      state.draftQuestions = [];
+      persistAll();
+      addAudit(mode === 'published' ? 'TEST_PUBLISH' : 'TEST_DRAFT_SAVE', testObj.id, `${title} (${qIds.length} savol)`);
+      state.notice = mode === 'published' ? 'Test muvaffaqiyatli e’lon qilindi!' : 'Test qoralama (draft) sifatida saqlandi.';
+      render();
+    }
+
+    function loadTestIntoEditor(testId, asCopy = false) {
+      const t = state.tests.find(x => x.id === testId && x.ownerId === state.sessionKey);
+      if (!t) return;
+      state.draftTestId = asCopy ? null : t.id;
+      const qs = state.questions.filter(q => (t.questionIds || []).includes(q.id));
+      state.draftQuestions = qs.map(q => ({
+        ...q,
+        id: asCopy ? ('q_cp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5)) : q.id
+      }));
+      state.notice = asCopy ? `"${t.title}" nusxalandi.` : `"${t.title}" tahrirlash uchun yuklandi.`;
+      render();
+    }
+
+    function renderTestsModule() {
+      const isTeacher = state.currentUser.role === 'teacher';
+
+      if (!isTeacher) {
+        // Talaba test ishlash qismi
+        const myGroup = (state.currentUser.academicGroup || '').toLowerCase();
+        const availableTests = state.tests.filter(t =>
+          t.status === 'published' &&
+          (!t.deadline || new Date(t.deadline).getTime() >= Date.now()) &&
+          (!t.academicGroup || t.academicGroup.toLowerCase() === myGroup)
+        );
+
+        if (state.quiz.active) {
+          const t = state.tests.find(x => x.id === state.quiz.testId);
+          const qs = state.questions.filter(q => (t?.questionIds || []).includes(q.id));
+          if (state.quiz.submitted) {
+            const last = state.submissions[state.submissions.length - 1];
+            renderShell(`
+              <div class="card">
+                <h2>Test yakunlandi: ${t?.title || ''}</h2>
+                <p style="margin:0.8rem 0;">Natija: <b>${last?.score}/${last?.total} (${last?.percent}%)</b> — <span class="badge badge-success">${last?.gradeLabel}</span></p>
+                <button class="btn btn-primary" onclick="state.quiz.active=false;render()">Testlarga qaytish</button>
+              </div>
+            `);
+            return;
+          }
+          const q = qs[state.quiz.idx] || qs[0];
+          const chosen = state.quiz.answers[q.id] || '';
+          renderShell(`
+            <div class="page-header">
+              <div><h2 class="page-title">${t?.title}</h2><p class="page-subtitle">Savol ${state.quiz.idx + 1} / ${qs.length}</p></div>
+              <button class="btn btn-outline" onclick="state.quiz.active=false;render()">Chiqish</button>
+            </div>
+            <div class="card">
+              <div style="font-weight:700;margin-bottom:0.9rem;">${q.question}</div>
+              ${Object.entries(q.options || {}).map(([k, val]) => `
+                <button class="option-btn ${chosen===k?'selected':''}" onclick="state.quiz.answers['${q.id}']='${k}';render()"><b>${k}.</b> <span>${val}</span></button>
+              `).join('')}
+              <div style="display:flex;justify-content:space-between;margin-top:0.9rem;">
+                <div>
+                  <button class="btn btn-outline" ${state.quiz.idx===0?'disabled':''} onclick="state.quiz.idx--;render()">← Oldingi</button>
+                  <button class="btn btn-outline" ${state.quiz.idx>=qs.length-1?'disabled':''} onclick="state.quiz.idx++;render()">Keyingi →</button>
+                </div>
+                <button class="btn btn-primary" onclick="
+                  const t=state.tests.find(x=>x.id===state.quiz.testId);
+                  const qs=state.questions.filter(q=>(t.questionIds||[]).includes(q.id));
+                  let corr=0; qs.forEach(q=>{ if(state.quiz.answers[q.id]===q.correct) corr++; });
+                  const pct=Math.round((corr/Math.max(1,qs.length))*100);
+                  const grade=pct>=86?'5 (A‘lo)':pct>=71?'4 (Yaxshi)':pct>=56?'3 (Qoniqarli)':'2 (Qoniqarsiz)';
+                  state.currentUser.totalRating=(Number(state.currentUser.totalRating)||0)+(corr*5);
+                  state.submissions.push({ id:'sub_'+Date.now(), testId:t.id, testTitle:t.title, teacherId:t.ownerId, studentIdKey:state.sessionKey, studentName:getFullName(state.currentUser), academicGroup:state.currentUser.academicGroup, score:corr, total:qs.length, percent:pct, gradeLabel:grade, createdAt:new Date().toLocaleString('uz-UZ') });
+                  state.quiz.submitted=true; persistAll(); render();
+                ">Yakunlash</button>
+              </div>
+            </div>
+          `);
+          return;
+        }
+
+        renderShell(`
+          <div class="page-header"><h2 class="page-title">Testlar</h2></div>
+          <div class="grid-2">
+            ${availableTests.length ? availableTests.map(t => `
+              <div class="card">
+                <div class="card-title"><span>${t.title}</span><span class="badge">${(t.questionIds||[]).length} savol</span></div>
+                <p style="font-size:0.82rem;color:var(--slate-400);margin-bottom:0.8rem;">Fan: ${t.subject} • Davomiyligi: ${t.durationMin} daq</p>
+                <button class="btn btn-primary" onclick="state.quiz={active:true,testId:'${t.id}',idx:0,answers:{},submitted:false};render()">Testni boshlash →</button>
+              </div>
+            `).join('') : `<div class="card"><p style="color:var(--slate-400);">Guruhingiz uchun faol testlar yo‘q.</p></div>`}
+          </div>
+        `);
+        return;
+      }
+
+      // Ustoz test konstruktori (Kamida 20 ta savol qoidasi bilan)
+      const myGroups = state.groups.filter(g => g.ownerId === state.sessionKey && !g.isArchived);
+      const myTests = state.tests.filter(t => t.ownerId === state.sessionKey);
+      const qCount = state.draftQuestions.length;
+      const missingCount = Math.max(0, 20 - qCount);
+      const progressPct = Math.min(100, Math.round((qCount / 20) * 100));
+
+      renderShell(`
+        <div class="page-header">
+          <div><h2 class="page-title">Test yaratish va boshqarish</h2><p class="page-subtitle">Har bir yakuniy testda kamida 20 ta savol bo‘lishi shart</p></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Savollar to‘ldirilish holati: ${qCount} / 20 ta</span>
+            <span class="badge ${missingCount===0?'badge-success':'badge-warn'}">
+              ${missingCount === 0 ? '✅ E’lon qilishga tayyor' : `⚠️ Yana ${missingCount} ta savol yetishmayapti`}
+            </span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="width:${progressPct}%;"></div></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title"><span>1. Test parametrlari</span></div>
+            <div style="display:flex;flex-direction:column;gap:0.65rem;">
+              <div><label class="field-label">Test nomi *</label><input id="dtTitle" class="input" placeholder="Mexanika — Yakuniy nazorat" /></div>
+              <div class="grid-2" style="gap:0.5rem;margin-bottom:0;">
+                <div><label class="field-label">Fan nomi</label><input id="dtSubject" class="input" value="${state.currentUser.subjects || 'Umumiy fizika'}" /></div>
+                <div><label class="field-label">Mavzu</label><select id="dtTopic" class="select">${TOPICS.map(x=>`<option>${x}</option>`).join('')}</select></div>
+              </div>
+              <div class="grid-2" style="gap:0.5rem;margin-bottom:0;">
+                <div><label class="field-label">Qiyinlik darajasi</label><select id="dtDiff" class="select"><option>Oson</option><option selected>Bakalavr (O‘rta)</option><option>Murakkab</option></select></div>
+                <div><label class="field-label">Davomiyligi (daq)</label><input id="dtDuration" type="number" class="input" value="30" min="5" /></div>
+              </div>
+              <div class="grid-2" style="gap:0.5rem;margin-bottom:0;">
+                <div><label class="field-label">Topshirish muddati</label><input id="dtDeadline" type="datetime-local" class="input" /></div>
+                <div>
+                  <label class="field-label">Qaysi guruhga</label>
+                  <select id="dtGroup" class="select">
+                    <option value="">Barcha guruhlarim</option>
+                    ${myGroups.map(g=>`<option value="${g.id}">${g.name} (${g.subject})</option>`).join('')}
+                  </select>
+                </div>
+              </div>
+              <div style="display:flex;gap:0.55rem;flex-wrap:wrap;margin-top:0.3rem;">
+                <button type="button" class="btn btn-outline" onclick="saveOrPublishTeacherTest('draft')">📝 Qoralama saqlash</button>
+                <button type="button" class="btn btn-primary" ${missingCount>0?'disabled':''} onclick="saveOrPublishTeacherTest('published')">🚀 E’lon qilish (${qCount}/20)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span>2. Savol qo‘shish (Qo‘lda / Excel / AI)</span></div>
+            <form onsubmit="addManualQuestionToDraft(event)" style="display:flex;flex-direction:column;gap:0.5rem;margin-bottom:0.9rem;">
+              <input id="mqText" class="input" placeholder="Savol matnini kiriting..." required />
+              <div class="grid-2" style="gap:0.45rem;margin-bottom:0;">
+                <input id="mqA" class="input" placeholder="A variant *" required />
+                <input id="mqB" class="input" placeholder="B variant *" required />
+                <input id="mqC" class="input" placeholder="C variant" />
+                <input id="mqD" class="input" placeholder="D variant" />
+              </div>
+              <div class="grid-2" style="gap:0.45rem;margin-bottom:0;">
+                <select id="mqCorrect" class="select"><option value="A">To‘g‘ri: A</option><option value="B">To‘g‘ri: B</option><option value="C">To‘g‘ri: C</option><option value="D">To‘g‘ri: D</option></select>
+                <input id="mqExp" class="input" placeholder="Yechim izohi" />
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">+ Qo‘lda savol qo‘shish</button>
+            </form>
+
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.75rem;">
+              <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+                📥 Excel (.xlsx) yuklash
+                <input type="file" accept=".xlsx,.xls" style="display:none;" onchange="importQuestionsFromExcel(event)" />
+              </label>
+              <button type="button" class="btn btn-outline btn-sm" ${state.aiLoading?'disabled':''} onclick="generateAiDraftQuestion()">
+                ${state.aiLoading ? '⏳ AI yaratmoqda...' : '🤖 AI savol yaratish'}
+              </button>
+            </div>
+
+            <details>
+              <summary style="font-size:0.8rem;color:var(--cyan-400);cursor:pointer;">Bir nechta savolni birdaniga qo‘shish (matn orqali)</summary>
+              <textarea id="bulkQuestionsText" class="textarea" rows="3" placeholder="Har bir qator: Savol | A | B | C | D | A | Izoh" style="margin-top:0.45rem;"></textarea>
+              <button type="button" class="btn btn-outline btn-sm" style="margin-top:0.4rem;" onclick="addBulkQuestionsToDraft()">Ro‘yxatdan qo‘shish</button>
+            </details>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>Joriy test savollari (${qCount} ta)</span></div>
+          ${state.draftQuestions.length ? state.draftQuestions.map((q, idx) => `
+            <div style="padding:0.55rem 0;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;justify-content:space-between;gap:0.5rem;align-items:center;">
+              <div style="font-size:0.83rem;"><b>${idx+1}.</b> ${q.question} <span class="badge">${q.correct}</span> <span class="badge">${q.sourceType}</span></div>
+              <button class="btn btn-danger btn-sm" onclick="state.draftQuestions.splice(${idx},1);render()">Olib tashlash</button>
+            </div>
+          `).join('') : `<p style="color:var(--slate-400);font-size:0.84rem;">Hali savol qo‘shilmagan.</p>`}
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>Mening testlarim (${myTests.length})</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Nomi</th><th>Guruh</th><th>Savollar</th><th>Holat</th><th>Amallar</th></tr></thead>
+              <tbody>
+                ${myTests.map(t => `
                   <tr>
-                    <td>${s.testTitle}</td>
-                    <td>${s.createdAt}</td>
-                    <td>${s.score}/${s.total}</td>
-                    <td>${s.percent}%</td>
-                    <td><span class="badge badge-success">${s.gradeLabel}</span></td>
+                    <td><b>${t.title}</b></td>
+                    <td>${t.academicGroup || 'Barchasi'}</td>
+                    <td>${(t.questionIds||[]).length} ta</td>
+                    <td><span class="badge ${t.status==='published'?'badge-success':'badge-warn'}">${t.status}</span></td>
+                    <td style="display:flex;gap:0.35rem;flex-wrap:wrap;">
+                      <button class="btn btn-outline btn-sm" onclick="loadTestIntoEditor('${t.id}', false)">Tahrir</button>
+                      <button class="btn btn-outline btn-sm" onclick="loadTestIntoEditor('${t.id}', true)">Nusxa</button>
+                      <button class="btn btn-danger btn-sm" onclick="x=state.tests.find(i=>i.id==='${t.id}');x.status='archived';persistAll();render()">Arxiv</button>
+                    </td>
                   </tr>
-                `).join('') : `<tr><td colspan="5" style="color:var(--slate-400);">Hali test topshirilmagan.</td></tr>`}
+                `).join('')}
               </tbody>
             </table>
           </div>
@@ -1075,639 +1528,508 @@
       `);
     }
 
-    function startTest(testId) {
-      if (!guardAction('student', 'Test topshirish')) return;
-      const t = state.publishedTests.find(x => x.id === testId);
-      if (!t || t.status !== 'open') return;
-      if (t.deadline && new Date(t.deadline).getTime() < Date.now()) {
-        state.securityNotice = 'Bu testning topshirish muddati tugagan.';
-        render();
-        return;
-      }
-      state.quiz = { active: true, testId: t.id, idx: 0, answers: {}, submitted: false };
-      state.tab = 'tests';
-      render();
-    }
-
-    function selectQuizOption(qId, optKey) {
-      state.quiz.answers[qId] = optKey;
-      render();
-    }
-
-    function submitQuiz() {
-      if (!guardAction('student', 'Test javobini yuborish')) return;
-      const t = state.publishedTests.find(x => x.id === state.quiz.testId);
-      if (!t) return;
-      if (t.status !== 'open' || (t.deadline && new Date(t.deadline).getTime() < Date.now())) {
-        state.securityNotice = 'Test yopilgan yoki muddati tugagan.';
-        state.quiz.active = false;
-        render();
-        return;
-      }
-      const qs = state.questions.filter(q => (t.questionIds || []).includes(q.id));
-      let correctCount = 0;
-      qs.forEach(q => {
-        if (state.quiz.answers[q.id] === q.correct) correctCount++;
-      });
-      const total = Math.max(1, qs.length);
-      const percent = Math.round((correctCount / total) * 100);
-      const gradeLabel = percent >= 86 ? '5 (A‘lo)' : percent >= 71 ? '4 (Yaxshi)' : percent >= 56 ? '3 (Qoniqarli)' : '2 (Qoniqarsiz)';
-      const earnedPoints = correctCount * 10;
-
-      state.currentUser.points = (state.currentUser.points || 0) + earnedPoints;
-      state.currentUser.completed = (state.currentUser.completed || 0) + 1;
-
-      const subRecord = {
-        id: 'sub_' + Date.now(),
-        testId: t.id,
-        testTitle: t.title,
-        teacherId: t.ownerId,
-        studentIdKey: state.sessionKey,
-        studentName: getFullName(state.currentUser),
-        academicGroup: state.currentUser.academicGroup || '-',
-        score: correctCount,
-        total,
-        percent,
-        gradeLabel,
-        createdAt: new Date().toLocaleString('uz-UZ')
+    // --- 3. AMALIY TOPSHIRIQLAR VA AI BAHOLASH ---
+    function createPracticalAssignment(e) {
+      e.preventDefault();
+      const item = {
+        id: 'asg_' + Date.now(),
+        ownerId: state.sessionKey,
+        title: document.getElementById('asgTitle').value.trim(),
+        type: document.getElementById('asgType').value,
+        subject: document.getElementById('asgSubject').value.trim(),
+        topic: document.getElementById('asgTopic').value,
+        condition: document.getElementById('asgCond').value.trim(),
+        givenData: document.getElementById('asgGiven').value.trim(),
+        expectedResult: document.getElementById('asgExpected').value.trim(),
+        rubric: document.getElementById('asgRubric').value.trim(),
+        maxScore: Number(document.getElementById('asgMax').value || 100),
+        deadline: document.getElementById('asgDeadline').value || '',
+        groupId: document.getElementById('asgGroup').value,
+        isArchived: false
       };
-      state.submissions.push(subRecord);
-      state.quiz.submitted = true;
-      saveAllData();
-      logAudit('TEST_SUBMIT', t.id, `${getFullName(state.currentUser)} -> ${percent}% (${gradeLabel})`);
+      if (!item.title || !item.condition) return;
+      state.assignments.unshift(item);
+      persistAll();
+      addAudit('ASSIGNMENT_CREATE', item.id, item.title);
+      state.notice = 'Amaliy topshiriq yaratildi.';
       render();
     }
 
-    function renderStudentTests() {
-      const openTests = getStudentVisibleTests();
-      const myLabTasks = state.labTasks.filter(l => !l.academicGroup || l.academicGroup.trim().toLowerCase() === (state.currentUser.academicGroup || '').trim().toLowerCase());
+    async function submitPracticalAnswer(asgId) {
+      const asg = state.assignments.find(a => a.id === asgId);
+      const ansText = document.getElementById(`ansText_${asgId}`)?.value.trim() || '';
+      const fileInput = document.getElementById(`ansFile_${asgId}`);
+      const fileName = fileInput?.files?.[0]?.name || '';
+      if (!ansText && !fileName) return;
 
-      if (state.quiz.active) {
-        const t = state.publishedTests.find(x => x.id === state.quiz.testId);
-        const qs = state.questions.filter(q => (t?.questionIds || []).includes(q.id));
+      state.aiLoading = true;
+      render();
 
-        if (state.quiz.submitted) {
-          const lastSub = state.submissions[state.submissions.length - 1];
-          renderShell(`
-            <div class="page-header"><h2 class="page-title">Test yakunlandi</h2></div>
-            <div class="card">
-              <h3 style="font-size:1.2rem;margin-bottom:0.5rem;">${t?.title || 'Test'}</h3>
-              <p style="margin-bottom:0.8rem;">To‘g‘ri javoblar: <b>${lastSub?.score || 0} / ${lastSub?.total || qs.length}</b> (${lastSub?.percent || 0}%) — <span class="badge badge-success">${lastSub?.gradeLabel || ''}</span></p>
-              <button class="btn btn-primary" onclick="state.quiz.active=false;render()">Testlarga qaytish</button>
-            </div>
-          `);
-          return;
-        }
+      let aiEval = null;
+      try {
+        const res = await fetch(getApiUrl('/api/ai/evaluate-assignment'), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            taskTitle: asg.title,
+            condition: asg.condition,
+            givenData: asg.givenData,
+            expectedResult: asg.expectedResult,
+            rubric: asg.rubric,
+            maxScore: asg.maxScore,
+            studentAnswer: ansText || `Yuklangan fayl: ${fileName}`
+          })
+        });
+        if (res.ok) aiEval = await res.json();
+      } catch { /* fallback */ }
 
-        const q = qs[state.quiz.idx] || qs[0];
-        if (!q) {
-          renderShell(`<div class="card"><p>Savollar topilmadi.</p><button class="btn btn-outline" onclick="state.quiz.active=false;render()">Orqaga</button></div>`);
-          return;
-        }
+      state.assignmentSubs.unshift({
+        id: 'asub_' + Date.now(),
+        assignmentId: asg.id,
+        assignmentTitle: asg.title,
+        teacherId: asg.ownerId,
+        studentId: state.sessionKey,
+        studentName: getFullName(state.currentUser),
+        answerText: ansText,
+        fileName,
+        aiEval,
+        finalScore: aiEval ? aiEval.suggestedScore : null,
+        submittedAt: new Date().toLocaleString('uz-UZ')
+      });
 
-        const chosen = state.quiz.answers[q.id] || '';
+      state.aiLoading = false;
+      persistAll();
+      addAudit('ASSIGNMENT_SUBMIT', asg.id, getFullName(state.currentUser));
+      state.notice = 'Javob yuborildi va AI tomonidan tahlil qilindi!';
+      render();
+    }
+
+    function renderAssignmentsModule() {
+      const isTeacher = state.currentUser.role === 'teacher';
+      if (!isTeacher) {
+        const myGrpIds = new Set(state.groups.filter(g => (g.students||[]).includes(state.sessionKey) || g.name.toLowerCase()===(state.currentUser.academicGroup||'').toLowerCase()).map(g=>g.id));
+        const list = state.assignments.filter(a => !a.isArchived && (!a.groupId || myGrpIds.has(a.groupId)));
+        const mySubs = state.assignmentSubs.filter(s => s.studentId === state.sessionKey);
+
         renderShell(`
-          <div class="page-header">
-            <div>
-              <h2 class="page-title">${t?.title || 'Test'}</h2>
-              <p class="page-subtitle">Savol ${state.quiz.idx + 1} / ${qs.length}</p>
-            </div>
-            <button class="btn btn-outline" onclick="state.quiz.active=false;render()">Chiqish</button>
-          </div>
-          <div class="card">
-            <div style="font-size:1.05rem;font-weight:700;margin-bottom:1rem;">${q.question}</div>
-            ${Object.entries(q.options || {}).map(([k, val]) => `
-              <button type="button" class="option-btn ${chosen === k ? 'selected' : ''}" onclick="selectQuizOption('${q.id}', '${k}')">
-                <b>${k}.</b> <span>${val}</span>
-              </button>
-            `).join('')}
-            <div style="display:flex;justify-content:space-between;gap:0.6rem;margin-top:1rem;flex-wrap:wrap;">
-              <div style="display:flex;gap:0.5rem;">
-                <button type="button" class="btn btn-outline" ${state.quiz.idx === 0 ? 'disabled' : ''} onclick="state.quiz.idx--;render()">← Oldingi</button>
-                <button type="button" class="btn btn-outline" ${state.quiz.idx >= qs.length - 1 ? 'disabled' : ''} onclick="state.quiz.idx++;render()">Keyingi →</button>
+          <div class="page-header"><h2 class="page-title">Amaliy topshiriqlar</h2></div>
+          ${list.length ? list.map(a => `
+            <div class="card">
+              <div class="card-title"><span>${a.title}</span><span class="badge">${a.type} • Maks: ${a.maxScore} ball</span></div>
+              <p style="font-size:0.84rem;margin-bottom:0.4rem;"><b>Shart:</b> ${a.condition}</p>
+              ${a.givenData ? `<p style="font-size:0.82rem;color:var(--slate-300);"><b>Berilgan:</b> ${a.givenData}</p>` : ''}
+              ${a.expectedResult ? `<p style="font-size:0.82rem;color:var(--slate-300);margin-bottom:0.65rem;"><b>Talab qilinadi:</b> ${a.expectedResult}</p>` : ''}
+              <textarea id="ansText_${a.id}" class="textarea" rows="3" placeholder="Yechim va hisob-kitoblarni yozing..."></textarea>
+              <div style="display:flex;gap:0.6rem;align-items:center;margin-top:0.55rem;flex-wrap:wrap;">
+                <input id="ansFile_${a.id}" type="file" class="input" style="max-width:260px;" />
+                <button class="btn btn-primary" ${state.aiLoading?'disabled':''} onclick="submitPracticalAnswer('${a.id}')">${state.aiLoading?'AI tekshirmoqda...':'Yuborish va AI tahlil'}</button>
               </div>
-              <button type="button" class="btn btn-primary" onclick="submitQuiz()">Testni yakunlash</button>
             </div>
+          `).join('') : `<div class="card"><p style="color:var(--slate-400);">Faol amaliy topshiriqlar yo‘q.</p></div>`}
+
+          <div class="card">
+            <div class="card-title"><span>Yuborilgan ishlarim va AI tahlili</span></div>
+            ${mySubs.map(s => `
+              <div style="padding:0.7rem 0;border-bottom:1px solid rgba(255,255,255,0.07);">
+                <b>${s.assignmentTitle}</b> — <span class="badge badge-success">Ball: ${s.finalScore ?? 'Kutilmoqda'}</span>
+                ${s.aiEval ? `
+                  <div style="font-size:0.82rem;color:var(--slate-300);margin-top:0.35rem;"><b>AI xulosasi:</b> ${s.aiEval.feedback}</div>
+                  <div style="font-size:0.8rem;color:var(--cyan-400);margin-top:0.2rem;"><b>To‘g‘ri yechim yo‘li:</b> ${s.aiEval.stepByStepSolution}</div>
+                ` : ''}
+              </div>
+            `).join('') || `<p style="color:var(--slate-400);font-size:0.84rem;">Hali ish yuborilmagan.</p>`}
           </div>
         `);
         return;
       }
 
-      renderShell(`
-        <div class="page-header">
-          <div>
-            <h2 class="page-title">Fizika testlari</h2>
-            <p class="page-subtitle">Guruhingiz uchun ochiq nazorat testlari</p>
-          </div>
-        </div>
-        <div class="grid-2">
-          ${openTests.length ? openTests.map(t => `
-            <div class="card">
-              <div class="card-title"><span>${t.title}</span><span class="badge">${t.topic || 'Fizika'}</span></div>
-              <p style="color:var(--slate-400);font-size:0.83rem;margin-bottom:0.75rem;">
-                Guruh: <b>${t.academicGroup || 'Umumiy'}</b> • Davomiyligi: ${t.durationMin || 20} daq
-                ${t.deadline ? ` • Muddat: ${t.deadline.replace('T', ' ')}` : ''}
-              </p>
-              <button class="btn btn-primary" onclick="startTest('${t.id}')">Testni boshlash →</button>
-            </div>
-          `).join('') : `<div class="card"><p style="color:var(--slate-400);">Hozircha ochiq testlar yo‘q.</p></div>`}
-        </div>
+      const myGroups = state.groups.filter(g => g.ownerId === state.sessionKey && !g.isArchived);
+      const mySubs = state.assignmentSubs.filter(s => s.teacherId === state.sessionKey);
 
-        <div class="card">
-          <div class="card-title"><span>Laboratoriya topshiriqlari</span></div>
-          ${myLabTasks.length ? myLabTasks.map(l => `
-            <div style="padding:0.65rem 0;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
-              <div>
-                <b>${l.title}</b> <span class="badge">${l.academicGroup || 'Guruh'}</span>
-                <div style="font-size:0.82rem;color:var(--slate-400);">${l.description || ''}</div>
+      renderShell(`
+        <div class="page-header"><h2 class="page-title">Amaliy masalalar va topshiriqlar</h2></div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title"><span>Yangi amaliy topshiriq yaratish</span></div>
+            <form onsubmit="createPracticalAssignment(event)" style="display:flex;flex-direction:column;gap:0.6rem;">
+              <input id="asgTitle" class="input" placeholder="Topshiriq nomi *" required />
+              <div class="grid-2" style="gap:0.5rem;margin-bottom:0;">
+                <select id="asgType" class="select">${ASSIGNMENT_TYPES.map(t=>`<option>${t}</option>`).join('')}</select>
+                <select id="asgTopic" class="select">${TOPICS.map(t=>`<option>${t}</option>`).join('')}</select>
               </div>
-              <button class="btn btn-outline btn-sm" onclick="state.activeLab='${l.labId || 'free-fall'}';navigate('lab')">Simulyatsiyani ochish</button>
-            </div>
-          `).join('') : `<p style="color:var(--slate-400);font-size:0.84rem;">Topshiriqlar yo‘q.</p>`}
+              <input id="asgSubject" class="input" value="${state.currentUser.subjects || 'Umumiy fizika'}" />
+              <textarea id="asgCond" class="textarea" rows="2" placeholder="Masala sharti *" required></textarea>
+              <input id="asgGiven" class="input" placeholder="Berilgan ma’lumotlar (m=2 kg, v=10 m/s...)" />
+              <input id="asgExpected" class="input" placeholder="Talab qilinadigan natija" />
+              <input id="asgRubric" class="input" placeholder="Baholash mezoni (AI va ustoz uchun)" required />
+              <div class="grid-3" style="gap:0.45rem;margin-bottom:0;">
+                <input id="asgMax" type="number" class="input" value="100" />
+                <input id="asgDeadline" type="datetime-local" class="input" />
+                <select id="asgGroup" class="select"><option value="">Barcha guruhlar</option>${myGroups.map(g=>`<option value="${g.id}">${g.name}</option>`).join('')}</select>
+              </div>
+              <button type="submit" class="btn btn-primary">Topshiriqni saqlash</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span>Talabalar yuborgan ishlar (${mySubs.length})</span></div>
+            ${mySubs.map(s => `
+              <div style="padding:0.7rem 0;border-bottom:1px solid rgba(255,255,255,0.07);">
+                <b>${s.studentName}</b> — ${s.assignmentTitle}
+                <div style="font-size:0.8rem;color:var(--slate-300);margin:0.25rem 0;">Javob: ${s.answerText || s.fileName}</div>
+                ${s.aiEval ? `<div style="font-size:0.78rem;color:var(--cyan-400);">AI tavsiya balli: ${s.aiEval.suggestedScore} • ${s.aiEval.feedback}</div>` : ''}
+                <div style="display:flex;gap:0.4rem;margin-top:0.4rem;">
+                  <input id="fScore_${s.id}" type="number" class="input" style="max-width:110px;" value="${s.finalScore ?? 0}" />
+                  <button class="btn btn-success btn-sm" onclick="
+                    const item=state.assignmentSubs.find(x=>x.id==='${s.id}');
+                    item.finalScore=Number(document.getElementById('fScore_${s.id}').value);
+                    const st=state.usersMap[item.studentId]; if(st) st.totalRating=(Number(st.totalRating)||0)+item.finalScore;
+                    persistAll(); state.notice='Yakuniy baho saqlandi'; render();
+                  ">Yakuniy bahoni tasdiqlash</button>
+                </div>
+              </div>
+            `).join('') || `<p style="color:var(--slate-400);">Hali javoblar yo‘q.</p>`}
+          </div>
         </div>
       `);
     }
 
-    function renderLab() {
-      const lab = LABS.find(l => l.id === state.activeLab) || LABS[0];
-      const p = state.labParams;
-      let calcSummary = '';
+    // --- 4. VIRTUAL LABORATORIYALAR (11 BO'LIM + GRAFIK/ANIMATSIYA + USTOZ KONSTRUKTORI) ---
+    function drawLabCanvas(lab, p) {
+      const canvas = document.getElementById('labSimCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width = 560;
+      const h = canvas.height = 180;
+      ctx.clearRect(0, 0, w, h);
 
-      if (lab.id === 'free-fall') {
-        const tFall = Math.sqrt((2 * p.h) / p.g).toFixed(2);
-        const vFinal = (p.g * Number(tFall)).toFixed(2);
-        calcSummary = `Tushish vaqti: <b>${tFall} s</b>, yerga urilish tezligi: <b>${vFinal} m/s</b>`;
-      } else if (lab.id === 'newtons-laws') {
-        const fFrict = p.mu * p.m * 9.8;
-        const accel = ((p.f - fFrict) / p.m).toFixed(2);
-        calcSummary = `Ishqalanish kuchi: <b>${fFrict.toFixed(1)} N</b>, tezlanish: <b>${accel} m/s²</b>`;
-      } else if (lab.id === 'pendulum') {
-        const period = (2 * Math.PI * Math.sqrt(p.l / 9.8)).toFixed(2);
-        calcSummary = `Tebranish davri: <b>${period} s</b>`;
-      } else if (lab.id === 'ohms-law') {
-        const current = (p.u / Math.max(0.1, p.r)).toFixed(2);
-        calcSummary = `Tok kuchi: <b>${current} A</b>`;
-      } else if (lab.id === 'circuits') {
-        const rTot = p.mode === 'parallel'
-          ? ((p.r1 * p.r2) / (p.r1 + p.r2)).toFixed(2)
-          : (Number(p.r1) + Number(p.r2)).toFixed(2);
-        calcSummary = `Umumiy qarshilik (${p.mode === 'parallel' ? 'parallel' : 'ketma-ket'}): <b>${rTot} Ω</b>`;
-      } else if (lab.id === 'refraction') {
-        const rad1 = (p.angle * Math.PI) / 180;
-        const sin2 = Math.min(1, Math.sin(rad1) / p.n2);
-        const deg2 = ((Math.asin(sin2) * 180) / Math.PI).toFixed(1);
-        calcSummary = `Sinish burchagi: <b>${deg2}°</b>`;
+      // Koordinata panjarasi
+      ctx.strokeStyle = 'rgba(34, 211, 238, 0.14)';
+      ctx.lineWidth = 1;
+      for (let x = 20; x < w; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+      for (let y = 20; y < h; y += 30) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
+      ctx.strokeStyle = '#22d3ee';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+
+      if (lab.simulatorType === 'free-fall') {
+        const tMax = Math.sqrt((2 * p.h) / p.g);
+        for (let px = 0; px <= 500; px += 5) {
+          const t = (px / 500) * tMax;
+          const dist = 0.5 * p.g * t * t;
+          const py = 20 + (dist / Math.max(1, p.h)) * 140;
+          if (px === 0) ctx.moveTo(30 + px, py);
+          else ctx.lineTo(30 + px, py);
+        }
+      } else if (lab.simulatorType === 'pendulum') {
+        const period = 2 * Math.PI * Math.sqrt(p.l / 9.8);
+        for (let px = 0; px <= 500; px += 4) {
+          const t = (px / 500) * 6;
+          const py = 90 - Math.sin((2 * Math.PI * t) / period) * 55;
+          if (px === 0) ctx.moveTo(30 + px, py);
+          else ctx.lineTo(30 + px, py);
+        }
+      } else {
+        for (let px = 0; px <= 500; px += 10) {
+          const py = 150 - (px / 500) * 115;
+          if (px === 0) ctx.moveTo(30 + px, py);
+          else ctx.lineTo(30 + px, py);
+        }
+      }
+      ctx.stroke();
+    }
+
+    function saveLabReport() {
+      const lab = state.labs.find(l => l.id === state.activeLabId) || state.labs[0];
+      const conclusion = document.getElementById('labConclusionInput')?.value.trim() || '';
+      state.labReports.unshift({
+        id: 'lrep_' + Date.now(),
+        labId: lab.id,
+        labTitle: lab.title,
+        studentId: state.sessionKey,
+        studentName: getFullName(state.currentUser),
+        params: { ...state.labParams },
+        conclusion,
+        submittedAt: new Date().toLocaleString('uz-UZ')
+      });
+      state.currentUser.totalRating = (Number(state.currentUser.totalRating) || 0) + 15;
+      persistAll();
+      addAudit('LAB_REPORT_SUBMIT', lab.id, getFullName(state.currentUser));
+      state.notice = 'Laboratoriya hisoboti saqlandi (+15 reyting balli)!';
+      render();
+    }
+
+    function saveTeacherLab(e) {
+      e.preventDefault();
+      const newLab = {
+        id: 'lab_custom_' + Date.now(),
+        ownerId: state.sessionKey,
+        groupId: document.getElementById('clGroup').value,
+        category: document.getElementById('clCategory').value,
+        subject: document.getElementById('clSubject').value.trim(),
+        topic: document.getElementById('clTopic').value.trim(),
+        title: document.getElementById('clTitle').value.trim(),
+        theory: document.getElementById('clTheory').value.trim(),
+        objective: document.getElementById('clObjective').value.trim(),
+        equipment: document.getElementById('clEquipment').value.trim(),
+        procedure: document.getElementById('clProcedure').value.trim(),
+        simulatorType: document.getElementById('clSimType').value,
+        formulas: document.getElementById('clFormulas').value.trim(),
+        controlQuestions: document.getElementById('clQuestions').value.split('\n').map(x=>x.trim()).filter(Boolean),
+        isArchived: false
+      };
+      if (!newLab.title) return;
+      state.labs.unshift(newLab);
+      state.activeLabId = newLab.id;
+      persistAll();
+      addAudit('LAB_CREATE', newLab.id, newLab.title);
+      state.notice = 'Yangi 11 bo‘limli laboratoriya yaratildi!';
+      render();
+    }
+
+    function renderLabsModule() {
+      const lab = state.labs.find(l => l.id === state.activeLabId) || state.labs[0];
+      const p = state.labParams;
+      let resultText = '';
+      if (lab.simulatorType === 'free-fall') {
+        const t = Math.sqrt((2 * p.h) / p.g).toFixed(2);
+        resultText = `Tushish vaqti t = ${t} s | Oxirgi tezlik v = ${(p.g * Number(t)).toFixed(2)} m/s`;
+      } else if (lab.simulatorType === 'newtons-laws') {
+        const a = Math.max(0, (p.f - p.mu * p.m * 9.8) / p.m).toFixed(2);
+        resultText = `Tezlanish a = ${a} m/s² | Ishqalanish kuchi = ${(p.mu * p.m * 9.8).toFixed(1)} N`;
+      } else if (lab.simulatorType === 'ohms-law') {
+        const i = (p.u / Math.max(0.1, p.r)).toFixed(2);
+        resultText = `Tok kuchi I = ${i} A | Quvvat P = ${(p.u * Number(i)).toFixed(2)} Vt`;
+      } else if (lab.simulatorType === 'pendulum') {
+        const T = (2 * Math.PI * Math.sqrt(p.l / 9.8)).toFixed(2);
+        resultText = `Tebranish davri T = ${T} s | Chastota ν = ${(1 / Number(T)).toFixed(2)} Hz`;
+      } else {
+        const sin2 = Math.min(1, Math.sin((p.angle * Math.PI) / 180) / p.n2);
+        resultText = `Sinish burchagi θ₂ = ${((Math.asin(sin2) * 180) / Math.PI).toFixed(1)}°`;
       }
 
+      const isTeacher = state.currentUser.role === 'teacher' || state.currentUser.role === 'super_admin';
+      const myGroups = state.groups.filter(g => g.ownerId === state.sessionKey && !g.isArchived);
+
       renderShell(`
-        <div class="page-header">
-          <div>
-            <h2 class="page-title">Virtual laboratoriya</h2>
-            <p class="page-subtitle">Interaktiv fizik tajribalar</p>
-          </div>
-        </div>
+        <div class="page-header"><h2 class="page-title">Virtual laboratoriyalar</h2></div>
         <div style="display:flex;gap:0.45rem;flex-wrap:wrap;margin-bottom:1rem;">
-          ${LABS.map(item => `
-            <button class="btn btn-sm ${item.id === lab.id ? 'btn-primary' : 'btn-outline'}" onclick="state.activeLab='${item.id}';render()">${item.title}</button>
+          ${state.labs.filter(l=>!l.isArchived).map(item => `
+            <button class="btn btn-sm ${item.id===lab.id?'btn-primary':'btn-outline'}" onclick="state.activeLabId='${item.id}';render()">${item.category}: ${item.title}</button>
           `).join('')}
         </div>
+
         <div class="card">
-          <div class="card-title"><span>${lab.title}</span><span class="badge">${lab.formula}</span></div>
-          <p style="font-size:0.95rem;margin-bottom:1rem;">${calcSummary}</p>
-          <div class="grid-2" style="gap:0.8rem;margin-bottom:0;">
-            ${lab.id === 'free-fall' ? `
-              <div><label class="field-label">Balandlik h (m): ${p.h}</label><input type="range" min="5" max="200" value="${p.h}" oninput="state.labParams.h=Number(this.value);render()" style="width:100%;" /></div>
-              <div><label class="field-label">Tezlanish g (m/s²): ${p.g}</label><input type="range" min="1.6" max="25" step="0.1" value="${p.g}" oninput="state.labParams.g=Number(this.value);render()" style="width:100%;" /></div>
-            ` : ''}
-            ${lab.id === 'newtons-laws' ? `
-              <div><label class="field-label">Kuch F (N): ${p.f}</label><input type="range" min="0" max="150" value="${p.f}" oninput="state.labParams.f=Number(this.value);render()" style="width:100%;" /></div>
-              <div><label class="field-label">Massa m (kg): ${p.m}</label><input type="range" min="1" max="50" value="${p.m}" oninput="state.labParams.m=Number(this.value);render()" style="width:100%;" /></div>
-            ` : ''}
-            ${lab.id === 'pendulum' ? `
-              <div><label class="field-label">Uzunlik L (m): ${p.l}</label><input type="range" min="0.2" max="5" step="0.1" value="${p.l}" oninput="state.labParams.l=Number(this.value);render()" style="width:100%;" /></div>
-            ` : ''}
-            ${lab.id === 'ohms-law' ? `
-              <div><label class="field-label">Kuchlanish U (V): ${p.u}</label><input type="range" min="1" max="220" value="${p.u}" oninput="state.labParams.u=Number(this.value);render()" style="width:100%;" /></div>
-              <div><label class="field-label">Qarshilik R (Ω): ${p.r}</label><input type="range" min="1" max="100" value="${p.r}" oninput="state.labParams.r=Number(this.value);render()" style="width:100%;" /></div>
-            ` : ''}
-            ${lab.id === 'circuits' ? `
-              <div><label class="field-label">Ulanish turi</label><select class="select" onchange="state.labParams.mode=this.value;render()"><option value="series" ${p.mode==='series'?'selected':''}>Ketma-ket</option><option value="parallel" ${p.mode==='parallel'?'selected':''}>Parallel</option></select></div>
-              <div><label class="field-label">R₁ (${p.r1} Ω) va R₂ (${p.r2} Ω)</label><input type="range" min="1" max="50" value="${p.r1}" oninput="state.labParams.r1=Number(this.value);render()" style="width:100%;" /></div>
-            ` : ''}
-            ${lab.id === 'refraction' ? `
-              <div><label class="field-label">Tushish burchagi θ₁ (°): ${p.angle}</label><input type="range" min="0" max="80" value="${p.angle}" oninput="state.labParams.angle=Number(this.value);render()" style="width:100%;" /></div>
-              <div><label class="field-label">Sindirish ko‘rsatkichi n₂: ${p.n2}</label><input type="range" min="1" max="2.5" step="0.01" value="${p.n2}" oninput="state.labParams.n2=Number(this.value);render()" style="width:100%;" /></div>
-            ` : ''}
+          <div class="card-title"><span>1. ${lab.title}</span><span class="badge">2. ${lab.subject} • ${lab.topic}</span></div>
+          <div class="grid-2" style="font-size:0.83rem;">
+            <div>
+              <p style="margin-bottom:0.4rem;"><b>3. Nazariy ma’lumot:</b> ${lab.theory}</p>
+              <p style="margin-bottom:0.4rem;"><b>4. Maqsad:</b> ${lab.objective}</p>
+              <p style="margin-bottom:0.4rem;"><b>5. Kerakli jihozlar:</b> ${lab.equipment}</p>
+              <p style="margin-bottom:0.4rem;"><b>6. Bajarish tartibi:</b> ${lab.procedure}</p>
+              <p><b>9. Hisoblash formulalari:</b> <code>${lab.formulas}</code></p>
+            </div>
+            <div>
+              <b>7. Interaktiv tajriba va 8. Natijalar:</b>
+              <div style="background:var(--navy-950);padding:0.65rem;border-radius:10px;border:1px solid var(--border);margin:0.45rem 0;color:var(--cyan-400);font-weight:700;">${resultText}</div>
+              <canvas id="labSimCanvas" class="lab-canvas"></canvas>
+              <div class="grid-2" style="gap:0.5rem;margin-bottom:0.5rem;">
+                <div><label class="field-label">Balandlik h / Kuch F: ${p.h} / ${p.f}</label><input type="range" min="5" max="150" value="${p.h}" oninput="state.labParams.h=Number(this.value);state.labParams.f=Number(this.value);render()" style="width:100%;" /></div>
+                <div><label class="field-label">Massa m / Qarshilik R: ${p.m} / ${p.r}</label><input type="range" min="1" max="50" value="${p.m}" oninput="state.labParams.m=Number(this.value);state.labParams.r=Number(this.value);render()" style="width:100%;" /></div>
+              </div>
+              <button class="btn btn-outline btn-sm" onclick="state.labParams={h:50,g:9.8,f:30,m:5,mu:0.2,u:12,r:4,l:1.5,angle:40,n2:1.33};render()">🔄 Tajribani boshidan boshlash</button>
+            </div>
+          </div>
+
+          <div style="margin-top:0.85rem;padding-top:0.75rem;border-top:1px solid rgba(255,255,255,0.08);">
+            <div style="font-size:0.83rem;margin-bottom:0.5rem;"><b>10. Nazorat savollari:</b> ${(lab.controlQuestions||[]).join(' | ')}</div>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+              <input id="labConclusionInput" class="input" style="flex:1;" placeholder="11. Hisobot xulosangizni yozing..." />
+              <button class="btn btn-primary" onclick="saveLabReport()">Hisobot topshirish</button>
+            </div>
+          </div>
+        </div>
+
+        ${isTeacher ? `
+          <div class="card">
+            <div class="card-title"><span>Yangi laboratoriya yaratish (11 bo‘limli)</span></div>
+            <form onsubmit="saveTeacherLab(event)" style="display:flex;flex-direction:column;gap:0.55rem;">
+              <div class="grid-3" style="gap:0.5rem;margin-bottom:0;">
+                <input id="clTitle" class="input" placeholder="1. Laboratoriya nomi *" required />
+                <select id="clCategory" class="select">${TOPICS.map(t=>`<option>${t}</option>`).join('')}</select>
+                <select id="clSimType" class="select"><option value="free-fall">Erkin tushish grafigi</option><option value="newtons-laws">Dinamika/Kuch</option><option value="ohms-law">Elektr/Om qonuni</option><option value="pendulum">Tebranish/Mayatnik</option><option value="refraction">Optika/Sinish</option></select>
+              </div>
+              <div class="grid-3" style="gap:0.5rem;margin-bottom:0;">
+                <input id="clSubject" class="input" value="${state.currentUser.subjects || 'Umumiy fizika'}" />
+                <input id="clTopic" class="input" placeholder="Mavzu *" required />
+                <select id="clGroup" class="select"><option value="">Barcha guruhlar</option>${myGroups.map(g=>`<option value="${g.id}">${g.name}</option>`).join('')}</select>
+              </div>
+              <textarea id="clTheory" class="textarea" rows="2" placeholder="3. Nazariy ma’lumot *" required></textarea>
+              <div class="grid-2" style="gap:0.5rem;margin-bottom:0;">
+                <input id="clObjective" class="input" placeholder="4. Maqsad" />
+                <input id="clEquipment" class="input" placeholder="5. Kerakli jihozlar" />
+              </div>
+              <div class="grid-2" style="gap:0.5rem;margin-bottom:0;">
+                <input id="clProcedure" class="input" placeholder="6. Bajarish tartibi" />
+                <input id="clFormulas" class="input" placeholder="9. Hisoblash formulalari" />
+              </div>
+              <textarea id="clQuestions" class="textarea" rows="2" placeholder="10. Nazorat savollari (har qatorda bittadan)"></textarea>
+              <button type="submit" class="btn btn-primary">Laboratoriyani saqlash</button>
+            </form>
+          </div>
+        ` : ''}
+      `);
+      drawLabCanvas(lab, p);
+    }
+
+    // --- 6. YAGONA REYTING VA SUPER ADMIN BALL O'ZGARTIRISH TARIXI ---
+    function renderRatingModule() {
+      const students = Object.values(state.usersMap)
+        .filter(u => u.role === 'student' && !u.isArchived)
+        .sort((a, b) => (Number(b.totalRating) || 0) - (Number(a.totalRating) || 0));
+
+      const myRank = students.findIndex(s => s.id === state.sessionKey) + 1;
+
+      renderShell(`
+        <div class="page-header">
+          <div><h2 class="page-title">Umumiy reyting jadvali</h2><p class="page-subtitle">Testlar, amaliy topshiriqlar va laboratoriya hisobotlari asosida</p></div>
+          ${myRank > 0 ? `<span class="badge badge-success">Sizning o‘rningiz: #${myRank}</span>` : ''}
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>Talaba</th><th>Guruh</th><th>Fakultet</th><th>Umumiy ball</th></tr></thead>
+              <tbody>
+                ${students.length ? students.map((s, idx) => `
+                  <tr>
+                    <td><b>${idx + 1}</b></td>
+                    <td>${getFullName(s)}</td>
+                    <td>${s.academicGroup || '-'}</td>
+                    <td>${s.faculty || '-'}</td>
+                    <td><span class="badge badge-success">${Number(s.totalRating || 0)} ball</span></td>
+                  </tr>
+                `).join('') : `<tr><td colspan="5" style="color:var(--slate-400);">Reyting ma’lumotlari hali shakllanmagan.</td></tr>`}
+              </tbody>
+            </table>
           </div>
         </div>
       `);
     }
 
-    function syncTutorDraft(val) {
-      state.tutorDraft = val;
-    }
-
-    function scrollChatToBottom() {
-      const box = document.getElementById('tutorChatBox');
-      if (box) box.scrollTop = box.scrollHeight;
-    }
-
+    // --- 8. AI YORDAMCHI (MAVJUD ISHLAYOTGAN TIZIM SAQLANADI) ---
     async function sendTutorMessage(e) {
       if (e) e.preventDefault();
       if (state.aiLoading) return;
-
-      const inputEl = document.getElementById('tutorInput');
-      const prompt = (inputEl ? inputEl.value : state.tutorDraft || '').trim();
+      const input = document.getElementById('tutorInput');
+      const prompt = (input ? input.value : state.tutorDraft).trim();
       if (!prompt) return;
 
       state.tutorDraft = '';
-      if (inputEl) inputEl.value = '';
-
+      if (input) input.value = '';
       state.chat.push({ sender: 'user', text: prompt });
       state.aiLoading = true;
       render();
-      scrollChatToBottom();
 
       try {
-        const res = await fetch(buildApiUrl('/api/ai/tutor'), {
+        const res = await fetch(getApiUrl('/api/ai/tutor'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ message: prompt, question: prompt, prompt })
         });
-        const rawText = await res.text();
-        let data = {};
-        try { data = rawText ? JSON.parse(rawText) : {}; } catch { data = {}; }
-
-        if (!res.ok) {
-          state.chat.push({ sender: 'ai', text: `⚠️ ${data.error || `Server xatoligi (${res.status})`}` });
-        } else {
-          const replyText = (data.reply || data.answer || data.text || '').toString().trim();
-          state.chat.push({ sender: 'ai', text: replyText || 'Javob bo‘sh qaytdi.' });
-        }
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) state.chat.push({ sender: 'ai', text: `⚠️ ${data.error || 'AI xatolik'}` });
+        else state.chat.push({ sender: 'ai', text: (data.reply || data.answer || '').trim() || 'Javob qaytmadi.' });
       } catch {
         state.chat.push({ sender: 'ai', text: '⚠️ Server bilan aloqa o‘rnatilmadi.' });
-      } finally {
-        state.aiLoading = false;
-        render();
-        scrollChatToBottom();
       }
+      state.aiLoading = false;
+      render();
+      const box = document.getElementById('tutorChatBox');
+      if (box) box.scrollTop = box.scrollHeight;
     }
 
-    function renderTutor() {
+    function renderTutorModule() {
       renderShell(`
-        <div class="page-header">
-          <div>
-            <h2 class="page-title">AI Fizika Repetitori</h2>
-            <p class="page-subtitle">Nazariya, formulalar va masalalar yechimi</p>
-          </div>
-          <span class="badge">${state.aiLoading ? 'O‘ylamoqda...' : 'Tayyor'}</span>
-        </div>
+        <div class="page-header"><h2 class="page-title">AI Fizika Yordamchisi</h2><span class="badge">Faol</span></div>
         <div class="card">
           <div id="tutorChatBox" class="chat-box">
             ${state.chat.map(m => `<div class="chat-msg ${m.sender}">${m.text}</div>`).join('')}
             ${state.aiLoading ? `<div class="chat-msg ai">⏳ Javob tayyorlanmoqda...</div>` : ''}
           </div>
           <form onsubmit="sendTutorMessage(event)" style="display:flex;gap:0.6rem;">
-            <input
-              id="tutorInput"
-              class="input"
-              placeholder="Masalan: Om qonunini tushuntir..."
-              value="${state.tutorDraft.replace(/"/g, '&quot;')}"
-              oninput="syncTutorDraft(this.value)"
-              ${state.aiLoading ? 'disabled' : ''}
-            />
-            <button type="submit" class="btn btn-primary" ${state.aiLoading ? 'disabled' : ''}>
-              ${state.aiLoading ? 'Kutilmoqda...' : 'Yuborish'}
-            </button>
+            <input id="tutorInput" class="input" placeholder="Fizika savolini yozing..." value="${state.tutorDraft.replace(/"/g,'&quot;')}" oninput="state.tutorDraft=this.value" ${state.aiLoading?'disabled':''} />
+            <button type="submit" class="btn btn-primary" ${state.aiLoading?'disabled':''}>Yuborish</button>
           </form>
         </div>
       `);
-      scrollChatToBottom();
     }
 
-    // --- O'QITUVCHI MUSTAQIL BOSHQARUVI (Guruhlar, Testlar, Muddat/Arxiv, Lab, Baholash) ---
-
-    function getMyGroups() {
-      return state.groups.filter(g => g.ownerId === state.sessionKey);
-    }
-
-    function getMyTests() {
-      return state.publishedTests.filter(t => t.ownerId === state.sessionKey);
-    }
-
-    function createTeacherGroup(e) {
-      e.preventDefault();
-      if (!guardAction('teacher', 'Mustaqil guruh yaratish')) return;
-      const name = document.getElementById('newGrpName').value.trim();
-      const subject = document.getElementById('newGrpSubject').value.trim() || 'Umumiy fizika';
-      const course = document.getElementById('newGrpCourse').value.trim() || '1';
-      const description = document.getElementById('newGrpDesc').value.trim();
-      if (!name) return;
-
-      const grp = {
-        id: 'grp_' + Date.now(),
-        ownerId: state.sessionKey,
-        name,
-        subject,
-        faculty: state.currentUser.faculty,
-        course,
-        description,
-        inviteCode: 'GRP-' + Math.random().toString(36).slice(2, 7).toUpperCase(),
-        students: []
-      };
-      state.groups.unshift(grp);
-      saveAllData();
-      logAudit('GROUP_CREATE', grp.id, `${name} (${subject})`);
-      render();
-    }
-
-    function inviteStudentToGroup(groupId) {
-      if (!guardAction('teacher', 'Talaba taklif qilish')) return;
-      const grp = state.groups.find(g => g.id === groupId && g.ownerId === state.sessionKey);
-      if (!grp) return;
-      const input = document.getElementById(`invInput_${groupId}`);
-      const val = (input?.value || '').trim();
-      if (!val) return;
-      grp.students = grp.students || [];
-      if (!grp.students.includes(val)) grp.students.push(val);
-      if (input) input.value = '';
-      saveAllData();
-      logAudit('GROUP_INVITE', grp.id, val);
-      render();
-    }
-
-    async function generateAiQuestionForBank() {
-      if (!guardAction('teacher', 'AI savol yaratish')) return;
-      const topic = document.getElementById('aiTopicSelect')?.value || 'Mexanika';
-      const difficulty = document.getElementById('aiDiffSelect')?.value || 'Bakalavr';
-      state.aiDraftMsg = 'AI savol tayyorlamoqda...';
-      render();
-
-      try {
-        const res = await fetch(buildApiUrl('/api/ai/generate-question'), {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ topic, difficulty })
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.question) {
-          state.aiDraftMsg = `Xatolik: ${data.error || 'Savol yaratib bo‘lmadi.'}`;
-        } else {
-          const newQ = {
-            id: 'q_ai_' + Date.now(),
-            topic,
-            ownerId: state.sessionKey,
-            question: data.question,
-            options: data.options || { A: '', B: '', C: '', D: '' },
-            correct: data.correct || 'A',
-            explanation: data.explanation || ''
-          };
-          state.questions.unshift(newQ);
-          state.selectedBankIds = [newQ.id, ...state.selectedBankIds];
-          saveAllData();
-          logAudit('AI_QUESTION_GEN', newQ.id, topic);
-          state.aiDraftMsg = 'Yangi AI savol bazaga qo‘shildi!';
-        }
-      } catch {
-        state.aiDraftMsg = 'Server bilan aloqa o‘rnatilmadi.';
+    // --- 7, 12, 13. SUPER ADMIN YASHIRIN BOSHQARUV PANELI ---
+    function superAdminAdjustRating(studentId) {
+      if (state.currentUser.role !== 'super_admin') return;
+      const st = state.usersMap[studentId];
+      if (!st) return;
+      const newVal = Number(document.getElementById(`saScore_${studentId}`)?.value);
+      const reason = document.getElementById(`saReason_${studentId}`)?.value.trim();
+      if (Number.isNaN(newVal) || !reason) {
+        state.notice = 'Yangi ball va o‘zgartirish sababini kiriting.';
+        render();
+        return;
       }
+      const prev = Number(st.totalRating || 0);
+      st.totalRating = newVal;
+      state.ratingLogs.unshift({
+        id: 'rlog_' + Date.now(),
+        studentId,
+        studentName: getFullName(st),
+        changedBy: getFullName(state.currentUser),
+        previousScore: prev,
+        newScore: newVal,
+        reason,
+        changedAt: new Date().toLocaleString('uz-UZ')
+      });
+      persistAll();
+      addAudit('SUPER_ADMIN_RATING_EDIT', studentId, `${prev} -> ${newVal} (${reason})`);
+      state.notice = `${getFullName(st)} balli ${prev} dan ${newVal} ga o‘zgartirildi.`;
       render();
     }
 
-    function saveTeacherTest(e) {
-      e.preventDefault();
-      if (!guardAction('teacher', 'Test yaratish/tahrirlash')) return;
-      const title = document.getElementById('newTestTitle').value.trim();
-      const topic = document.getElementById('newTestTopic').value;
-      const groupId = document.getElementById('newTestGroupSelect').value;
-      const durationMin = Number(document.getElementById('newTestDuration').value || 20);
-      const deadline = document.getElementById('newTestDeadline').value || '';
-      const status = document.getElementById('newTestStatus').value || 'open';
-      const qIds = state.selectedBankIds.length ? state.selectedBankIds : state.questions.slice(0, 2).map(q => q.id);
-
-      const grp = getMyGroups().find(g => g.id === groupId);
-      const academicGroup = grp ? grp.name : (document.getElementById('newTestGroupFallback')?.value.trim() || 'FIZ-21-01');
-      if (!title) return;
-
-      if (state.editingTestId) {
-        const idx = state.publishedTests.findIndex(t => t.id === state.editingTestId && t.ownerId === state.sessionKey);
-        if (idx !== -1) {
-          state.publishedTests[idx] = {
-            ...state.publishedTests[idx],
-            title, topic, groupId, academicGroup, durationMin, deadline, status, questionIds: qIds
-          };
-          logAudit('TEST_EDIT', state.editingTestId, title);
-        }
-        state.editingTestId = null;
-      } else {
-        const newTest = {
-          id: 'pub_t_' + Date.now(),
-          ownerId: state.sessionKey,
-          title,
-          controlType: 'Nazorat ishi',
-          subject: grp?.subject || state.currentUser.subjects || 'Umumiy fizika',
-          topic,
-          faculty: state.currentUser.faculty,
-          groupId,
-          academicGroup,
-          durationMin,
-          deadline,
-          status,
-          questionIds: qIds
-        };
-        state.publishedTests.unshift(newTest);
-        logAudit('TEST_CREATE', newTest.id, `${title} -> ${academicGroup}`);
-      }
-
-      state.selectedBankIds = [];
-      saveAllData();
-      state.tab = 't_my_tests';
-      render();
-    }
-
-    function editTeacherTest(testId) {
-      if (!guardAction('teacher', 'Testni tahrirlash')) return;
-      const t = state.publishedTests.find(x => x.id === testId && x.ownerId === state.sessionKey);
-      if (!t) return;
-      state.editingTestId = t.id;
-      state.selectedBankIds = [...(t.questionIds || [])];
-      state.tab = 't_create_test';
-      render();
-    }
-
-    function setTestStatus(testId, status) {
-      if (!guardAction('teacher', 'Test holatini o‘zgartirish')) return;
-      const t = state.publishedTests.find(x => x.id === testId && x.ownerId === state.sessionKey);
-      if (!t) return;
-      t.status = status;
-      saveAllData();
-      logAudit('TEST_STATUS', testId, status);
-      render();
-    }
-
-    function createTeacherLabTask(e) {
-      e.preventDefault();
-      if (!guardAction('teacher', 'Laboratoriya topshirig‘i berish')) return;
-      const title = document.getElementById('labTaskTitle').value.trim();
-      const labId = document.getElementById('labTaskSim').value;
-      const academicGroup = document.getElementById('labTaskGroup').value.trim() || 'FIZ-21-01';
-      const deadline = document.getElementById('labTaskDeadline').value || '';
-      const description = document.getElementById('labTaskDesc').value.trim();
-      if (!title) return;
-
-      const task = {
-        id: 'lab_' + Date.now(),
-        ownerId: state.sessionKey,
-        title, labId, academicGroup, deadline, description
-      };
-      state.labTasks.unshift(task);
-      saveAllData();
-      logAudit('LAB_TASK_CREATE', task.id, `${title} -> ${academicGroup}`);
-      render();
-    }
-
-    function updateSubmissionGrade(subId) {
-      if (!guardAction('teacher', 'Natijani tekshirish/baholash')) return;
-      const sub = state.submissions.find(s => s.id === subId && s.teacherId === state.sessionKey);
-      if (!sub) return;
-      const sel = document.getElementById(`gradeSel_${subId}`);
-      if (!sel) return;
-      sub.gradeLabel = sel.value;
-      sub.reviewedAt = new Date().toLocaleString('uz-UZ');
-      saveAllData();
-      logAudit('GRADE_SET', subId, sub.gradeLabel);
-      render();
-    }
-
-    function renderTeacherPanel() {
-      const u = state.currentUser;
+    function renderSuperAdmin() {
+      if (state.currentUser.role !== 'super_admin') return;
       const tab = state.tab;
-      const myGroups = getMyGroups();
-      const myTests = getMyTests();
-      const mySubs = state.submissions.filter(s => s.teacherId === state.sessionKey);
-      const myLabTasks = state.labTasks.filter(l => l.ownerId === state.sessionKey);
+      const allUsers = Object.values(state.usersMap);
 
-      if (tab === 't_groups') {
+      if (tab === 'sa_users') {
+        const filtered = getFilteredStudents(null);
         renderShell(`
-          <div class="page-header"><h2 class="page-title">Mustaqil guruhlarim</h2></div>
-          <div class="grid-2">
-            <div class="card">
-              <div class="card-title"><span>Yangi guruh yaratish</span></div>
-              <form onsubmit="createTeacherGroup(event)" style="display:flex;flex-direction:column;gap:0.7rem;">
-                <div><label class="field-label">Guruh nomi *</label><input id="newGrpName" class="input" placeholder="FIZ-22-02" required /></div>
-                <div><label class="field-label">Fan nomi *</label><input id="newGrpSubject" class="input" value="${u.subjects || 'Umumiy fizika'}" required /></div>
-                <div><label class="field-label">Kurs</label><input id="newGrpCourse" class="input" value="2" /></div>
-                <div><label class="field-label">Tavsif</label><input id="newGrpDesc" class="input" placeholder="Guruh haqida qisqa ma’lumot" /></div>
-                <button type="submit" class="btn btn-primary">Guruh yaratish</button>
-              </form>
-            </div>
-            <div class="card">
-              <div class="card-title"><span>Mening guruhlarim (${myGroups.length})</span></div>
-              ${myGroups.length ? myGroups.map(g => `
-                <div style="padding:0.75rem 0;border-bottom:1px solid rgba(255,255,255,0.08);">
-                  <div style="display:flex;justify-content:space-between;align-items:center;">
-                    <b>${g.name}</b> <span class="badge">Kod: ${g.inviteCode}</span>
-                  </div>
-                  <div style="font-size:0.8rem;color:var(--slate-400);">${g.subject} • ${g.course}-kurs • Talabalar: ${(g.students || []).length}</div>
-                  <div style="display:flex;gap:0.4rem;margin-top:0.5rem;">
-                    <input id="invInput_${g.id}" class="input" placeholder="Talaba ID yoki ismi" style="padding:0.4rem 0.6rem;font-size:0.8rem;" />
-                    <button type="button" class="btn btn-outline btn-sm" onclick="inviteStudentToGroup('${g.id}')">Taklif</button>
-                  </div>
-                </div>
-              `).join('') : `<p style="color:var(--slate-400);">Hali guruh yaratilmagan.</p>`}
-            </div>
-          </div>
-        `);
-        return;
-      }
-
-      if (tab === 't_create_test') {
-        const editing = state.editingTestId ? myTests.find(x => x.id === state.editingTestId) : null;
-        renderShell(`
-          <div class="page-header">
-            <h2 class="page-title">${editing ? 'Testni tahrirlash' : 'Test yaratish'}</h2>
-            ${editing ? `<button class="btn btn-outline btn-sm" onclick="state.editingTestId=null;state.selectedBankIds=[];render()">Bekor qilish</button>` : ''}
-          </div>
-          <div class="grid-2">
-            <div class="card">
-              <form onsubmit="saveTeacherTest(event)" style="display:flex;flex-direction:column;gap:0.7rem;">
-                <div><label class="field-label">Test nomi *</label><input id="newTestTitle" class="input" value="${editing?.title || ''}" required /></div>
-                <div><label class="field-label">Bo‘lim</label><select id="newTestTopic" class="select">${TOPICS.map(x=>`<option ${editing?.topic===x?'selected':''}>${x}</option>`).join('')}</select></div>
-                <div>
-                  <label class="field-label">Guruh</label>
-                  <select id="newTestGroupSelect" class="select">
-                    ${myGroups.map(g => `<option value="${g.id}" ${editing?.groupId===g.id?'selected':''}>${g.name} (${g.subject})</option>`).join('')}
-                  </select>
-                </div>
-                <div><label class="field-label">Guruh (agar ro‘yxat bo‘sh bo‘lsa)</label><input id="newTestGroupFallback" class="input" value="${editing?.academicGroup || 'FIZ-21-01'}" /></div>
-                <div class="grid-2" style="gap:0.6rem;margin-bottom:0;">
-                  <div><label class="field-label">Davomiyligi (daq)</label><input id="newTestDuration" type="number" class="input" value="${editing?.durationMin || 20}" min="5" max="180" /></div>
-                  <div><label class="field-label">Muddat (deadline)</label><input id="newTestDeadline" type="datetime-local" class="input" value="${editing?.deadline || ''}" /></div>
-                </div>
-                <div>
-                  <label class="field-label">Holat</label>
-                  <select id="newTestStatus" class="select">
-                    <option value="open" ${(!editing || editing.status==='open')?'selected':''}>Ochiq</option>
-                    <option value="closed" ${editing?.status==='closed'?'selected':''}>Yopiq</option>
-                    <option value="archived" ${editing?.status==='archived'?'selected':''}>Arxivlangan</option>
-                  </select>
-                </div>
-                <button type="submit" class="btn btn-primary">${editing ? 'O‘zgarishlarni saqlash' : 'Testni saqlash'}</button>
-              </form>
-            </div>
-            <div class="card">
-              <div class="card-title"><span>AI savol generatori</span></div>
-              <div style="display:flex;gap:0.5rem;margin-bottom:0.7rem;flex-wrap:wrap;">
-                <select id="aiTopicSelect" class="select" style="flex:1;">${TOPICS.map(x=>`<option>${x}</option>`).join('')}</select>
-                <select id="aiDiffSelect" class="select" style="flex:1;"><option>Bakalavr</option><option>1-kurs</option><option>Murakkab</option></select>
-                <button type="button" class="btn btn-primary" onclick="generateAiQuestionForBank()">AI savol</button>
-              </div>
-              ${state.aiDraftMsg ? `<p style="font-size:0.82rem;color:var(--cyan-400);margin-bottom:0.5rem;">${state.aiDraftMsg}</p>` : ''}
-              <div style="max-height:260px;overflow-y:auto;">
-                ${state.questions.map(q => `
-                  <label style="display:flex;gap:0.5rem;align-items:flex-start;padding:0.45rem 0;border-bottom:1px solid rgba(255,255,255,0.06);font-size:0.82rem;">
-                    <input type="checkbox" ${state.selectedBankIds.includes(q.id)?'checked':''} onchange="
-                      if(this.checked){ state.selectedBankIds.push('${q.id}'); }
-                      else{ state.selectedBankIds = state.selectedBankIds.filter(id=>id!=='${q.id}'); }
-                    " />
-                    <span><b>[${q.topic}]</b> ${q.question}</span>
-                  </label>
-                `).join('')}
-              </div>
-            </div>
-          </div>
-        `);
-        return;
-      }
-
-      if (tab === 't_my_tests') {
-        renderShell(`
-          <div class="page-header">
-            <h2 class="page-title">Mening testlarim</h2>
-            <button class="btn btn-primary" onclick="state.editingTestId=null;navigate('t_create_test')">+ Yangi test</button>
-          </div>
+          <div class="page-header"><h2 class="page-title">Barcha foydalanuvchilar va Talabalar qidiruvi</h2></div>
           <div class="card">
+            <div class="grid-4" style="gap:0.5rem;">
+              <input class="input" placeholder="Ism, familiya yoki ID" value="${state.searchFilters.query}" oninput="state.searchFilters.query=this.value;render()" />
+              <input class="input" placeholder="Guruh" value="${state.searchFilters.group}" oninput="state.searchFilters.group=this.value;render()" />
+              <input class="input" placeholder="Fakultet" value="${state.searchFilters.faculty}" oninput="state.searchFilters.faculty=this.value;render()" />
+              <input type="date" class="input" value="${state.searchFilters.date}" onchange="state.searchFilters.date=this.value;render()" />
+            </div>
             <div class="table-wrap">
               <table>
-                <thead><tr><th>Nomi</th><th>Guruh</th><th>Muddat</th><th>Holat</th><th>Amallar</th></tr></thead>
+                <thead><tr><th>Foydalanuvchi</th><th>Rol</th><th>Guruh / Kafedra</th><th>Holat</th><th>Amal</th></tr></thead>
                 <tbody>
-                  ${myTests.length ? myTests.map(item => `
+                  ${allUsers.map(u => `
                     <tr>
-                      <td><b>${item.title}</b></td>
-                      <td>${item.academicGroup}</td>
-                      <td>${item.deadline ? item.deadline.replace('T', ' ') : 'Cheklanmagan'}</td>
+                      <td><b>${getFullName(u)}</b><div style="font-size:0.74rem;color:var(--slate-400);">${u.id} • ${u.createdAt || ''}</div></td>
+                      <td>${u.role}</td>
+                      <td>${u.academicGroup || u.department || '-'}</td>
+                      <td><span class="badge ${u.accountStatus==='blocked'?'badge-danger':'badge-success'}">${u.accountStatus}</span></td>
                       <td>
-                        <span class="badge ${item.status==='open'?'badge-success':(item.status==='archived'?'badge-warn':'badge-danger')}">
-                          ${item.status === 'open' ? 'Ochiq' : (item.status === 'archived' ? 'Arxiv' : 'Yopiq')}
-                        </span>
-                      </td>
-                      <td style="display:flex;gap:0.35rem;flex-wrap:wrap;">
-                        <button class="btn btn-outline btn-sm" onclick="editTeacherTest('${item.id}')">Tahrir</button>
-                        ${item.status !== 'closed' ? `<button class="btn btn-outline btn-sm" onclick="setTestStatus('${item.id}','closed')">Yopish</button>` : `<button class="btn btn-success btn-sm" onclick="setTestStatus('${item.id}','open')">Ochish</button>`}
-                        ${item.status !== 'archived' ? `<button class="btn btn-danger btn-sm" onclick="setTestStatus('${item.id}','archived')">Arxiv</button>` : ''}
+                        <button class="btn btn-outline btn-sm" onclick="
+                          const usr=state.usersMap['${u.id}'];
+                          usr.accountStatus=usr.accountStatus==='blocked'?'active':'blocked';
+                          persistAll(); addAudit('SA_USER_STATUS','${u.id}',usr.accountStatus); render();
+                        ">${u.accountStatus==='blocked'?'Faollashtirish':'Bloklash'}</button>
                       </td>
                     </tr>
-                  `).join('') : `<tr><td colspan="5" style="color:var(--slate-400);">Testlar yo‘q.</td></tr>`}
+                  `).join('')}
                 </tbody>
               </table>
             </div>
@@ -1716,60 +2038,58 @@
         return;
       }
 
-      if (tab === 't_labs') {
+      if (tab === 'sa_rating') {
+        const students = allUsers.filter(u => u.role === 'student');
         renderShell(`
-          <div class="page-header"><h2 class="page-title">Laboratoriya topshiriqlari</h2></div>
-          <div class="grid-2">
-            <div class="card">
-              <div class="card-title"><span>Yangi lab topshirig‘i</span></div>
-              <form onsubmit="createTeacherLabTask(event)" style="display:flex;flex-direction:column;gap:0.7rem;">
-                <div><label class="field-label">Topshiriq nomi *</label><input id="labTaskTitle" class="input" required /></div>
-                <div><label class="field-label">Simulyatsiya</label><select id="labTaskSim" class="select">${LABS.map(l=>`<option value="${l.id}">${l.title}</option>`).join('')}</select></div>
-                <div><label class="field-label">Guruh</label><input id="labTaskGroup" class="input" value="${myGroups[0]?.name || 'FIZ-21-01'}" /></div>
-                <div><label class="field-label">Muddat</label><input id="labTaskDeadline" type="date" class="input" /></div>
-                <div><label class="field-label">Ko‘rsatma</label><input id="labTaskDesc" class="input" /></div>
-                <button type="submit" class="btn btn-primary">Topshiriq berish</button>
-              </form>
-            </div>
-            <div class="card">
-              <div class="card-title"><span>Berilgan topshiriqlar (${myLabTasks.length})</span></div>
-              ${myLabTasks.length ? myLabTasks.map(l => `
-                <div style="padding:0.65rem 0;border-bottom:1px solid rgba(255,255,255,0.07);">
-                  <b>${l.title}</b> <span class="badge">${l.academicGroup}</span>
-                  <div style="font-size:0.8rem;color:var(--slate-400);">Muddat: ${l.deadline || '-'} • ${l.description || ''}</div>
-                </div>
-              `).join('') : `<p style="color:var(--slate-400);">Hali topshiriq berilmagan.</p>`}
-            </div>
-          </div>
-        `);
-        return;
-      }
-
-      if (tab === 't_grading' || tab === 't_stats') {
-        renderShell(`
-          <div class="page-header"><h2 class="page-title">${tab === 't_grading' ? 'Natijalar va baholash' : 'Statistika'}</h2></div>
+          <div class="page-header"><h2 class="page-title">Umumiy reyting va qo‘lda ball kiritish</h2></div>
           <div class="card">
             <div class="table-wrap">
               <table>
-                <thead><tr><th>Talaba</th><th>Guruh</th><th>Test</th><th>Natija</th><th>Baho</th><th>Tekshirish</th></tr></thead>
+                <thead><tr><th>Talaba</th><th>Joriy ball</th><th>Yangi ball</th><th>Sabab *</th><th>Saqlash</th></tr></thead>
                 <tbody>
-                  ${mySubs.length ? mySubs.map(s => `
+                  ${students.map(s => `
                     <tr>
-                      <td>${s.studentName}</td>
-                      <td>${s.academicGroup}</td>
-                      <td>${s.testTitle}</td>
-                      <td>${s.score}/${s.total} (${s.percent}%)</td>
-                      <td><span class="badge badge-success">${s.gradeLabel}</span></td>
-                      <td style="display:flex;gap:0.35rem;">
-                        <select id="gradeSel_${s.id}" class="select" style="width:auto;padding:0.3rem 0.5rem;font-size:0.78rem;">
-                          ${['5 (A‘lo)','4 (Yaxshi)','3 (Qoniqarli)','2 (Qoniqarsiz)'].map(g=>`<option ${s.gradeLabel===g?'selected':''}>${g}</option>`).join('')}
-                        </select>
-                        <button class="btn btn-outline btn-sm" onclick="updateSubmissionGrade('${s.id}')">Saqlash</button>
-                      </td>
+                      <td><b>${getFullName(s)}</b> (${s.academicGroup || '-'})</td>
+                      <td>${Number(s.totalRating || 0)}</td>
+                      <td><input id="saScore_${s.id}" type="number" class="input" style="width:95px;" value="${Number(s.totalRating || 0)}" /></td>
+                      <td><input id="saReason_${s.id}" class="input" placeholder="Olimpiada / Qo‘shimcha ball..." /></td>
+                      <td><button class="btn btn-primary btn-sm" onclick="superAdminAdjustRating('${s.id}')">Saqlash</button></td>
                     </tr>
-                  `).join('') : `<tr><td colspan="6" style="color:var(--slate-400);">Natijalar yo‘q.</td></tr>`}
+                  `).join('')}
                 </tbody>
               </table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title"><span>Ball o‘zgarishlari tarixi (${state.ratingLogs.length})</span></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Vaqt</th><th>Talaba</th><th>Oldingi → Yangi</th><th>Sabab</th><th>Kim o‘zgartirdi</th></tr></thead>
+                <tbody>
+                  ${state.ratingLogs.map(l => `
+                    <tr><td>${l.changedAt}</td><td>${l.studentName}</td><td>${l.previousScore} → <b>${l.newScore}</b></td><td>${l.reason}</td><td>${l.changedBy}</td></tr>
+                  `).join('') || `<tr><td colspan="5" style="color:var(--slate-400);">Tarix bo‘sh.</td></tr>`}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `);
+        return;
+      }
+
+      if (tab === 'sa_backup') {
+        renderShell(`
+          <div class="page-header"><h2 class="page-title">Zaxira nusxa (Backup) va Migratsiya nazorati</h2></div>
+          <div class="card">
+            <p style="font-size:0.85rem;color:var(--slate-300);margin-bottom:0.9rem;">
+              Migratsiya holati: <b>${localStorage.getItem('physai_v2_migrated_at') || 'Faol'}</b> • Barcha eski yozuvlar saqlangan.
+            </p>
+            <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+              <button class="btn btn-primary" onclick="
+                const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),users:state.usersMap,groups:state.groups,tests:state.tests,questions:state.questions,submissions:state.submissions,assignments:state.assignments,labs:state.labs,ratingLogs:state.ratingLogs,auditLogs:state.auditLogs},null,2)],{type:'application/json'});
+                const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='physai-full-backup-'+Date.now()+'.json'; a.click();
+                addAudit('SA_BACKUP_EXPORT','system','To‘liq zaxira yuklandi');
+              ">⬇️ To‘liq JSON zaxira yuklash</button>
             </div>
           </div>
         `);
@@ -1777,386 +2097,81 @@
       }
 
       renderShell(`
-        <div class="page-header">
-          <div>
-            <h2 class="page-title">${getFullName(u)}</h2>
-            <p class="page-subtitle">${u.university} • ${u.faculty} • ${u.department}</p>
-          </div>
-          <span class="badge">${u.position}</span>
-        </div>
+        <div class="page-header"><h2 class="page-title">Super Admin — Tizim nazorati</h2><span class="badge badge-warn">Bot egasi</span></div>
         <div class="grid-4">
-          <div class="card"><div style="color:var(--slate-400);font-size:0.78rem;">Mening guruhlarim</div><div style="font-size:1.6rem;font-weight:800;color:var(--cyan-400);">${myGroups.length}</div></div>
-          <div class="card"><div style="color:var(--slate-400);font-size:0.78rem;">Mening testlarim</div><div style="font-size:1.6rem;font-weight:800;">${myTests.length}</div></div>
-          <div class="card"><div style="color:var(--slate-400);font-size:0.78rem;">Tekshiriladigan natijalar</div><div style="font-size:1.6rem;font-weight:800;color:var(--success);">${mySubs.length}</div></div>
-          <div class="card"><div style="color:var(--slate-400);font-size:0.78rem;">Lab topshiriqlari</div><div style="font-size:1.6rem;font-weight:800;">${myLabTasks.length}</div></div>
+          <div class="card"><div style="color:var(--slate-400);font-size:0.78rem;">Jami foydalanuvchilar</div><div style="font-size:1.6rem;font-weight:800;color:var(--cyan-400);">${allUsers.length}</div></div>
+          <div class="card"><div style="color:var(--slate-400);font-size:0.78rem;">Guruhlar</div><div style="font-size:1.6rem;font-weight:800;">${state.groups.length}</div></div>
+          <div class="card"><div style="color:var(--slate-400);font-size:0.78rem;">Testlar / Savollar</div><div style="font-size:1.6rem;font-weight:800;color:var(--success);">${state.tests.length} / ${state.questions.length}</div></div>
+          <div class="card"><div style="color:var(--slate-400);font-size:0.78rem;">Audit yozuvlari</div><div style="font-size:1.6rem;font-weight:800;">${state.auditLogs.length}</div></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span>So‘nggi tizim faoliyati</span></div>
+          ${state.auditLogs.slice(0, 15).map(a => `<div style="padding:0.4rem 0;border-bottom:1px solid rgba(255,255,255,0.06);font-size:0.82rem;"><b>[${a.createdAt}]</b> ${a.actorName} (${a.actorRole}) — <span class="badge">${a.action}</span> ${a.details}</div>`).join('')}
         </div>
       `);
     }
 
-    // --- ADMINISTRATOR NAZORATI ---
-
-    function adminToggleUserBlock(userId) {
-      if (!guardAction('admin', 'Foydalanuvchini bloklash/ochish')) return;
-      const users = loadUsersMap();
-      if (!users[userId]) return;
-      users[userId].accountStatus = users[userId].accountStatus === 'blocked' ? 'active' : 'blocked';
-      if (userId === state.sessionKey) state.currentUser.accountStatus = users[userId].accountStatus;
-      saveUsersMap(users);
-      logAudit('ADMIN_USER_BLOCK', userId, users[userId].accountStatus);
-      state.adminMsg = `Foydalanuvchi holati yangilandi: ${users[userId].accountStatus}`;
-      render();
-    }
-
-    function adminToggleTeacherApprove(userId) {
-      if (!guardAction('admin', 'O‘qituvchini tasdiqlash')) return;
-      const users = loadUsersMap();
-      if (!users[userId]) return;
-      users[userId].teacherApproved = users[userId].teacherApproved === false ? true : false;
-      if (userId === state.sessionKey) state.currentUser.teacherApproved = users[userId].teacherApproved;
-      saveUsersMap(users);
-      logAudit('ADMIN_TEACHER_APPROVE', userId, String(users[userId].teacherApproved));
-      state.adminMsg = `O‘qituvchi tasdiq holati yangilandi.`;
-      render();
-    }
-
-    function adminChangeUserRole(userId, newRole) {
-      if (!guardAction('admin', 'Rolni boshqarish')) return;
-      const users = loadUsersMap();
-      if (!users[userId] || !['student', 'teacher', 'admin'].includes(newRole)) return;
-      users[userId].role = newRole;
-      users[userId].teacherApproved = true;
-      if (userId === state.sessionKey) {
-        state.currentUser.role = newRole;
-        state.tab = getDefaultTabForRole(newRole);
-      }
-      saveUsersMap(users);
-      logAudit('ADMIN_ROLE_CHANGE', userId, newRole);
-      render();
-    }
-
-    function adminAddUniversity(e) {
-      e.preventDefault();
-      if (!guardAction('admin', 'Universitet qo‘shish')) return;
-      const uniName = document.getElementById('admUniName').value.trim();
-      const facName = document.getElementById('admFacName').value.trim();
-      const majorName = document.getElementById('admMajorName').value.trim();
-      const deptName = document.getElementById('admDeptName').value.trim();
-      if (!uniName || !facName) return;
-
-      const map = getUniversitiesMap();
-      if (!map[uniName]) map[uniName] = {};
-      if (!map[uniName][facName]) map[uniName][facName] = { majors: [], departments: [] };
-      if (majorName && !map[uniName][facName].majors.includes(majorName)) map[uniName][facName].majors.push(majorName);
-      if (deptName && !map[uniName][facName].departments.includes(deptName)) map[uniName][facName].departments.push(deptName);
-      saveUniversitiesMap(map);
-      logAudit('ADMIN_UNI_SAVE', uniName, `${facName} / ${majorName}`);
-      state.adminMsg = 'Universitet ma’lumotlari saqlandi.';
-      render();
-    }
-
-    function adminExportBackupJson() {
-      if (!guardAction('admin', 'Zaxira nusxa olish')) return;
-      const payload = {
-        exportedAt: new Date().toISOString(),
-        universities: getUniversitiesMap(),
-        users: loadUsersMap(),
-        botUsers: safeReadJson('physai_bot_users_v1', {}),
-        groups: state.groups,
-        tests: state.publishedTests,
-        questions: state.questions,
-        labTasks: state.labTasks,
-        submissions: state.submissions,
-        auditLogs: safeReadJson('physai_audit_logs_v1', [])
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `physai-backup-${Date.now()}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      logAudit('ADMIN_BACKUP_EXPORT', 'system', 'JSON zaxira yuklab olindi');
-    }
-
-    function adminRestoreBackupJson(e) {
-      if (!guardAction('admin', 'Zaxiradan tiklash')) return;
-      const file = e.target.files?.[0];
-      if (!file) return;
-      if (!confirm('Zaxira fayldagi ma’lumotlar bilan joriy ma’lumotlar yangilansinmi?')) {
-        e.target.value = '';
-        return;
-      }
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const data = JSON.parse(String(reader.result || '{}'));
-          if (data.universities) saveUniversitiesMap(data.universities);
-          if (data.users) saveUsersMap(data.users);
-          if (data.botUsers) safeWriteJson('physai_bot_users_v1', data.botUsers);
-          if (Array.isArray(data.groups)) state.groups = data.groups;
-          if (Array.isArray(data.tests)) state.publishedTests = data.tests;
-          if (Array.isArray(data.questions)) state.questions = data.questions;
-          if (Array.isArray(data.labTasks)) state.labTasks = data.labTasks;
-          if (Array.isArray(data.submissions)) state.submissions = data.submissions;
-          if (Array.isArray(data.auditLogs)) safeWriteJson('physai_audit_logs_v1', data.auditLogs);
-          if (data.users && data.users[state.sessionKey]) {
-            state.currentUser = migrateUserRecord(data.users[state.sessionKey], state.sessionKey);
-          }
-          saveAllData();
-          logAudit('ADMIN_BACKUP_RESTORE', 'system', file.name);
-          state.adminMsg = 'Zaxira nusxa muvaffaqiyatli tiklandi.';
-        } catch {
-          state.adminMsg = 'Zaxira faylini o‘qishda xatolik.';
-        }
-        render();
-      };
-      reader.readAsText(file);
-    }
-
-    function adminExportReportExcel() {
-      if (!guardAction('admin', 'Hisobot olish')) return;
-      if (typeof XLSX === 'undefined') {
-        state.adminMsg = 'Excel kutubxonasi yuklanmagan.';
-        render();
-        return;
-      }
-      const rows = state.submissions.map(s => ({
-        Talaba: s.studentName,
-        Guruh: s.academicGroup,
-        Test: s.testTitle,
-        Ball: `${s.score}/${s.total}`,
-        Foiz: `${s.percent}%`,
-        Baho: s.gradeLabel,
-        Sana: s.createdAt
-      }));
-      const ws = XLSX.utils.json_to_sheet(rows.length ? rows : [{ Holat: 'Natijalar mavjud emas' }]);
-      const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, ws, 'Hisobot');
-      XLSX.writeFile(wb, `physai-hisobot-${Date.now()}.xlsx`);
-      logAudit('ADMIN_REPORT_EXPORT', 'submissions', `${rows.length} qator`);
-    }
-
-    function renderAdminPanel() {
-      if (!guardAction('admin', 'Administrator paneli')) return;
-      const tab = state.tab;
-      const usersList = Object.values(loadUsersMap());
-      const botUsersCount = Object.keys(safeReadJson('physai_bot_users_v1', {})).length;
-      const auditLogs = safeReadJson('physai_audit_logs_v1', []);
-      const uniMap = getUniversitiesMap();
-
-      const msgBanner = state.adminMsg
-        ? `<div class="card" style="border-color:var(--cyan-400);color:var(--cyan-400);padding:0.75rem 1rem;">${state.adminMsg}</div>`
-        : '';
-
-      if (tab === 'a_users') {
-        renderShell(`
-          <div class="page-header"><h2 class="page-title">Foydalanuvchilarni boshqarish</h2></div>
-          ${msgBanner}
-          <div class="card">
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>Foydalanuvchi</th><th>Rol</th><th>Holat</th><th>O‘qituvchi tasdig‘i</th><th>Amallar</th></tr></thead>
-                <tbody>
-                  ${usersList.map(usr => `
-                    <tr>
-                      <td><b>${getFullName(usr)}</b><div style="font-size:0.74rem;color:var(--slate-400);">${usr.id} • ${usr.academicGroup || usr.department || ''}</div></td>
-                      <td>
-                        <select class="select" style="width:auto;padding:0.28rem 0.45rem;font-size:0.78rem;" onchange="adminChangeUserRole('${usr.id}', this.value)">
-                          <option value="student" ${usr.role==='student'?'selected':''}>Talaba</option>
-                          <option value="teacher" ${usr.role==='teacher'?'selected':''}>O‘qituvchi</option>
-                          <option value="admin" ${usr.role==='admin'?'selected':''}>Admin</option>
-                        </select>
-                      </td>
-                      <td><span class="badge ${usr.accountStatus==='blocked'?'badge-danger':'badge-success'}">${usr.accountStatus==='blocked'?'Bloklangan':'Faol'}</span></td>
-                      <td>${usr.role==='teacher' ? `<span class="badge ${usr.teacherApproved!==false?'badge-success':'badge-warn'}">${usr.teacherApproved!==false?'Tasdiqlangan':'Kutilmoqda'}</span>` : '-'}</td>
-                      <td style="display:flex;gap:0.35rem;flex-wrap:wrap;">
-                        <button class="btn btn-outline btn-sm" onclick="adminToggleUserBlock('${usr.id}')">${usr.accountStatus==='blocked'?'Blokdan chiqarish':'Bloklash'}</button>
-                        ${usr.role==='teacher' ? `<button class="btn btn-success btn-sm" onclick="adminToggleTeacherApprove('${usr.id}')">${usr.teacherApproved!==false?'Tasdiqni bekor qilish':'Tasdiqlash'}</button>` : ''}
-                      </td>
-                    </tr>
-                  `).join('')}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        `);
-        return;
-      }
-
-      if (tab === 'a_groups') {
-        renderShell(`
-          <div class="page-header"><h2 class="page-title">Barcha guruhlar nazorati</h2></div>
-          <div class="card">
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>Guruh</th><th>Fan</th><th>O‘qituvchi ID</th><th>Talabalar soni</th><th>Taklif kodi</th></tr></thead>
-                <tbody>
-                  ${state.groups.map(g => `
-                    <tr>
-                      <td><b>${g.name}</b></td>
-                      <td>${g.subject}</td>
-                      <td>${g.ownerId}</td>
-                      <td>${(g.students || []).length}</td>
-                      <td><code>${g.inviteCode || '-'}</code></td>
-                    </tr>
-                  `).join('')}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        `);
-        return;
-      }
-
-      if (tab === 'a_universities') {
-        renderShell(`
-          <div class="page-header"><h2 class="page-title">Universitetlar boshqaruvi</h2></div>
-          ${msgBanner}
-          <div class="grid-2">
-            <div class="card">
-              <div class="card-title"><span>Universitet / Fakultet / Yo‘nalish qo‘shish</span></div>
-              <form onsubmit="adminAddUniversity(event)" style="display:flex;flex-direction:column;gap:0.7rem;">
-                <div><label class="field-label">Universitet *</label><input id="admUniName" class="input" value="${Object.keys(uniMap)[0] || ''}" required /></div>
-                <div><label class="field-label">Fakultet *</label><input id="admFacName" class="input" placeholder="Fizika va matematika fakulteti" required /></div>
-                <div><label class="field-label">Yo‘nalish</label><input id="admMajorName" class="input" placeholder="Yangi ta’lim yo‘nalishi" /></div>
-                <div><label class="field-label">Kafedra</label><input id="admDeptName" class="input" placeholder="Yangi kafedra" /></div>
-                <button type="submit" class="btn btn-primary">Saqlash</button>
-              </form>
-            </div>
-            <div class="card">
-              <div class="card-title"><span>Mavjud tuzilma</span></div>
-              ${Object.entries(uniMap).map(([uName, facs]) => `
-                <div style="margin-bottom:0.8rem;">
-                  <b>🏛 ${uName}</b>
-                  ${Object.entries(facs).map(([fName, meta]) => `
-                    <div style="padding-left:0.8rem;font-size:0.82rem;color:var(--slate-300);margin-top:0.3rem;">
-                      • <b>${fName}</b> — Yo‘nalishlar: ${(meta.majors||[]).join(', ') || '-'}
-                    </div>
-                  `).join('')}
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        `);
-        return;
-      }
-
-      if (tab === 'a_content') {
-        renderShell(`
-          <div class="page-header"><h2 class="page-title">Testlar va laboratoriyalar nazorati</h2></div>
-          <div class="card">
-            <div class="card-title"><span>Barcha testlar (${state.publishedTests.length})</span></div>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>Test nomi</th><th>Guruh</th><th>Muallif</th><th>Holat</th></tr></thead>
-                <tbody>
-                  ${state.publishedTests.map(t => `
-                    <tr>
-                      <td><b>${t.title}</b></td>
-                      <td>${t.academicGroup}</td>
-                      <td>${t.ownerId}</td>
-                      <td><span class="badge">${t.status}</span></td>
-                    </tr>
-                  `).join('')}
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <div class="card">
-            <div class="card-title"><span>Laboratoriya topshiriqlari (${state.labTasks.length})</span></div>
-            ${state.labTasks.map(l => `<div style="padding:0.45rem 0;border-bottom:1px solid rgba(255,255,255,0.06);font-size:0.84rem;"><b>${l.title}</b> — ${l.academicGroup} (${l.labId})</div>`).join('')}
-          </div>
-        `);
-        return;
-      }
-
-      if (tab === 'a_audit') {
-        renderShell(`
-          <div class="page-header"><h2 class="page-title">Faoliyat tarixi (Audit loglar)</h2></div>
-          <div class="card">
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>Vaqt</th><th>Foydalanuvchi</th><th>Rol</th><th>Amal</th><th>Obyekt / Tafsilot</th></tr></thead>
-                <tbody>
-                  ${auditLogs.length ? auditLogs.map(a => `
-                    <tr>
-                      <td>${a.createdAt}</td>
-                      <td>${a.actorName}</td>
-                      <td>${a.actorRole}</td>
-                      <td><span class="badge">${a.action}</span></td>
-                      <td>${a.target} — ${a.details || ''}</td>
-                    </tr>
-                  `).join('') : `<tr><td colspan="5" style="color:var(--slate-400);">Loglar hali yo‘q.</td></tr>`}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        `);
-        return;
-      }
-
-      if (tab === 'a_backup') {
-        renderShell(`
-          <div class="page-header"><h2 class="page-title">Zaxiralash, tiklash va hisobotlar</h2></div>
-          ${msgBanner}
-          <div class="grid-2">
-            <div class="card">
-              <div class="card-title"><span>Ma’lumotlar zaxirasi (Backup / Restore)</span></div>
-              <p style="font-size:0.84rem;color:var(--slate-400);margin-bottom:0.9rem;">Platforma ma’lumotlarini JSON formatda zaxiralang yoki tasdiq bilan tiklang.</p>
-              <div style="display:flex;gap:0.6rem;flex-wrap:wrap;align-items:center;">
-                <button class="btn btn-primary" onclick="adminExportBackupJson()">⬇️ Zaxira (JSON) yuklash</button>
-                <label class="btn btn-outline" style="cursor:pointer;">
-                  ⬆️ Zaxiradan tiklash
-                  <input type="file" accept="application/json" style="display:none;" onchange="adminRestoreBackupJson(event)" />
-                </label>
-              </div>
-            </div>
-            <div class="card">
-              <div class="card-title"><span>Natijalar hisoboti (Excel)</span></div>
-              <p style="font-size:0.84rem;color:var(--slate-400);margin-bottom:0.9rem;">Barcha test natijalari bo‘yicha Excel jadvalini yuklab oling.</p>
-              <button class="btn btn-success" onclick="adminExportReportExcel()">📊 Excel hisobotni yuklash</button>
-            </div>
-          </div>
-        `);
-        return;
-      }
-
-      renderShell(`
-        <div class="page-header">
-          <div>
-            <h2 class="page-title">Administrator boshqaruv paneli</h2>
-            <p class="page-subtitle">Tizim nazorati, foydalanuvchilar, bot statistikasi va audit</p>
-          </div>
-          <span class="badge">🛡️ Admin</span>
-        </div>
-        ${msgBanner}
-        <div class="grid-4">
-          <div class="card"><div style="color:var(--slate-400);font-size:0.78rem;">Foydalanuvchilar</div><div style="font-size:1.6rem;font-weight:800;color:var(--cyan-400);">${usersList.length}</div></div>
-          <div class="card"><div style="color:var(--slate-400);font-size:0.78rem;">Bot foydalanuvchilari</div><div style="font-size:1.6rem;font-weight:800;">${botUsersCount}</div></div>
-          <div class="card"><div style="color:var(--slate-400);font-size:0.78rem;">Guruhlar / Testlar</div><div style="font-size:1.6rem;font-weight:800;color:var(--success);">${state.groups.length} / ${state.publishedTests.length}</div></div>
-          <div class="card"><div style="color:var(--slate-400);font-size:0.78rem;">Audit yozuvlari</div><div style="font-size:1.6rem;font-weight:800;">${auditLogs.length}</div></div>
-        </div>
-      `);
-    }
-
+    // --- ASOSIY RENDER ---
     function render() {
-      registerBotUserVisit(state.currentUser);
-      if (!state.isRegistered || state.editingProfile) {
+      if (!state.isRegistered || state.editingProfile || state.ownerModalOpen) {
         renderOnboarding();
         return;
       }
-      if (!canAccessTab(state.tab)) {
-        state.tab = getDefaultTabForRole(state.currentUser.role);
+
+      const u = state.currentUser;
+      if (u.role === 'super_admin') {
+        renderSuperAdmin();
+        return;
       }
-      if (state.currentUser.role === 'admin') {
-        renderAdminPanel();
-      } else if (state.currentUser.role === 'teacher') {
-        renderTeacherPanel();
+
+      if (state.tab === 'groups') renderGroupsAndSearch();
+      else if (state.tab === 'tests') renderTestsModule();
+      else if (state.tab === 'assignments') renderAssignmentsModule();
+      else if (state.tab === 'labs') renderLabsModule();
+      else if (state.tab === 'rating') renderRatingModule();
+      else if (state.tab === 'tutor') renderTutorModule();
+      else if (state.tab === 'results') {
+        const subs = u.role === 'teacher'
+          ? state.submissions.filter(s => s.teacherId === state.sessionKey)
+          : state.submissions.filter(s => s.studentIdKey === state.sessionKey);
+        renderShell(`
+          <div class="page-header"><h2 class="page-title">${u.role==='teacher'?'Natijalar':'Natijalarim'}</h2></div>
+          <div class="card">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Talaba</th><th>Test</th><th>Ball</th><th>Foiz</th><th>Baho</th></tr></thead>
+                <tbody>
+                  ${subs.map(s => `<tr><td>${s.studentName}</td><td>${s.testTitle}</td><td>${s.score}/${s.total}</td><td>${s.percent}%</td><td><span class="badge badge-success">${s.gradeLabel}</span></td></tr>`).join('') || `<tr><td colspan="5" style="color:var(--slate-400);">Natijalar yo‘q.</td></tr>`}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `);
+      } else if (state.tab === 'profile') {
+        renderShell(`
+          <div class="page-header"><h2 class="page-title">Profil</h2></div>
+          <div class="card">
+            <p style="margin-bottom:0.4rem;"><b>F.I.Sh:</b> ${getFullName(u)}</p>
+            <p style="margin-bottom:0.4rem;"><b>Rol:</b> ${u.role === 'teacher' ? 'Ustoz' : 'Talaba'}</p>
+            <p style="margin-bottom:0.4rem;"><b>Universitet / Fakultet:</b> ${u.university} • ${u.faculty}</p>
+            <p style="margin-bottom:0.9rem;"><b>Guruh / Kafedra:</b> ${u.academicGroup || u.department || '-'}</p>
+            <button class="btn btn-primary" onclick="state.editingProfile=true;render()">✏️ Profilni tahrirlash</button>
+          </div>
+        `);
       } else {
-        if (state.tab === 'dashboard') renderStudentDashboard();
-        else if (state.tab === 'tests') renderStudentTests();
-        else if (state.tab === 'lab') renderLab();
-        else if (state.tab === 'tutor') renderTutor();
+        // Bosh sahifa
+        renderShell(`
+          <div class="page-header">
+            <div><h2 class="page-title">Xush kelibsiz, ${u.firstName}!</h2><p class="page-subtitle">${u.university} • ${u.faculty}</p></div>
+            <span class="badge">${u.role === 'teacher' ? '👨‍🏫 Ustoz kabineti' : '🎓 Talaba kabineti'}</span>
+          </div>
+          <div class="grid-4">
+            <div class="card"><div style="color:var(--slate-400);font-size:0.78rem;">Umumiy reyting</div><div style="font-size:1.6rem;font-weight:800;color:var(--cyan-400);">${Number(u.totalRating || 0)}</div></div>
+            <div class="card"><div style="color:var(--slate-400);font-size:0.78rem;">Faol testlar</div><div style="font-size:1.6rem;font-weight:800;">${state.tests.filter(t=>t.status==='published').length}</div></div>
+            <div class="card"><div style="color:var(--slate-400);font-size:0.78rem;">Amaliy topshiriqlar</div><div style="font-size:1.6rem;font-weight:800;color:var(--success);">${state.assignments.length}</div></div>
+            <div class="card"><div style="color:var(--slate-400);font-size:0.78rem;">Laboratoriyalar</div><div style="font-size:1.6rem;font-weight:800;">${state.labs.length}</div></div>
+          </div>
+        `);
       }
     }
 
